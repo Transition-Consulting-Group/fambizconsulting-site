@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insights | Transition Consulting Group</title>
+<meta name="description" content="Monthly insights on family business succession, communication, governance and the next generation from Transition Consulting Group.">
+<link rel="canonical" href="https://fambizconsulting.com/insights/">
+<meta property="og:title" content="Insights | Transition Consulting Group">
+<meta property="og:description" content="Monthly insights on family business succession, communication, governance and the next generation from Transition Consulting Group.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fambizconsulting.com/insights/">
+<meta property="og:image" content="https://fambizconsulting.com/assets/img/david-adam-side-by-side.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Inter:wght@400;500;600&amp;family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap">
+<a class="lockup" href="/" aria-label="Transition Consulting Group, home"><img src="/assets/img/tcg-mark.svg" alt="" width="56" height="56"><span class="lockup__text"><span class="lockup__name">Transition Consulting Group</span><span class="lockup__tag">Catalysts for Change in Family Business</span></span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="nav" id="site-nav" aria-label="Main">
+<a href="/services/">Services</a>
+<a href="/peer-alliance/">The Peer Alliance</a>
+<a href="/about/">About</a>
+<a href="/insights/" aria-current="page">Insights</a>
+<a href="/speaking-media/">Speaking &amp; Media</a>
+<a class="btn btn--solid" href="/contact/">Schedule a conversation</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<section class="page-hero bg-navy">
+<div class="wrap">
+<p class="kicker">Insights</p>
+<h1 class="h1">A new insight on family business, every month.</h1>
+<p class="lede">Practical reading for owners, the next generation, and the advisors who work with them.</p>
+</div>
+</section>
+<section class="section">
+<div class="wrap stack-lg">
+<h2 class="h2">Latest</h2>
+<div class="todo" role="note"><strong>To add before launch: the first monthly insight</strong>Each month&#8217;s new article goes here, newest first, sorted by topic: succession, communication and conflict, governance, next generation, family meetings.</div>
+<h2 class="h2" style="padding-top:32px">From the archive</h2>
+<div class="todo" role="note"><strong>To add before launch: the best 20&#8211;30 past articles</strong>Move the strongest pieces from the old blog and the <em>So You&#8217;re in the Family Business</em> article series, plus the Mitzi Perdue and Ernie Boch Jr. interviews. The rest redirect here at launch.</div>
+</div>
+</section>
+<section class="closing bg-deep" id="subscribe">
+<div class="wrap">
+<h2>Get each month&#8217;s insight by email.</h2>
+<p>One short read a month. No sales pitches, and you can unsubscribe any time.</p>
+<form class="inline-form" name="newsletter" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="newsletter">
+<input type="hidden" name="interest" value="newsletter">
+<p class="hidden-field"><label>Leave this empty <input name="bot-field"></label></p>
+<label class="sr-only" for="nl-newsletter">Email address</label>
+<input id="nl-newsletter" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+<button class="btn btn--light" type="submit">Subscribe</button>
+</form>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-grid">
+<div class="lockup"><img src="/assets/img/tcg-mark-reverse.svg" alt="" width="56" height="56"><span class="lockup__text"><span class="lockup__name">Transition Consulting Group</span><span class="lockup__tag">Catalysts for Change in Family Business</span></span></div>
+<div class="footer-col"><strong>David Karofsky</strong><span>Framingham, MA</span><a href="tel:+16176997899">(617) 699-7899</a><a href="mailto:David@FamBizConsulting.com">David@FamBizConsulting.com</a></div>
+<div class="footer-col"><strong>Adam Karofsky</strong><span>Santa Barbara, CA</span><a href="tel:+15083085591">(508) 308-5591</a><a href="mailto:Adam@FamBizConsulting.com">Adam@FamBizConsulting.com</a></div>
+<div class="footer-col"><strong>Monthly insights</strong><span>One short read a month on family business.</span><a href="/insights/#subscribe">Subscribe</a></div>
+</div>
+<div class="footer-base">
+<span>&copy; <span data-year>2026</span> Transition Consulting Group, Ltd.</span>
+<nav aria-label="Footer">
+<a href="/how-we-work/">How we work</a>
+<a href="/about/clients/">Clients</a>
+<a href="/book/">The book</a>
+<a href="/podcast/">Podcast</a>
+<a href="/health-check/">Health Check</a>
+<a href="/contact/">Contact</a>
+</nav>
+</div>
+</div>
+</footer>
+<script>
+(function () {
+  var t = document.querySelector('.nav-toggle'), n = document.getElementById('site-nav');
+  if (t && n) t.addEventListener('click', function () {
+    var open = n.classList.toggle('is-open');
+    t.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  var y = document.querySelector('[data-year]');
+  if (y) y.textContent = new Date().getFullYear();
+  var topic = new URLSearchParams(location.search).get('topic');
+  var sel = document.getElementById('topic');
+  if (topic && sel) { for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === topic) sel.selectedIndex = i; }
+})();
+</script>
+</body>
+</html>

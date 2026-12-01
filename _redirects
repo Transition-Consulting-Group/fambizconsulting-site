@@ -1,0 +1,46 @@
+# Old WordPress URLs -> new pages (301 = permanent). Netlify reads this file automatically.
+# Consulting services
+/family-business-consulting-services                                                   /services/                                         301
+/family-business-consulting-services/family-business-communication-strategies          /services/communication-and-conflict/              301
+/family-business-consulting-services/conflict-resolution-strategies                    /services/communication-and-conflict/              301
+/family-business-consulting-services/family-business-succession-planning               /services/succession-ownership-estate-planning/    301
+/family-business-consulting-services/estate-planning-strategies                        /services/succession-ownership-estate-planning/    301
+/family-business-consulting-services/entry-and-exit-criteria-for-the-family-business   /services/next-generation-and-leadership/          301
+/family-business-consulting-services/leadership-assessments-development                /services/next-generation-and-leadership/          301
+/family-business-consulting-services/family-enterprise-gatherings                      /services/family-meetings-and-retreats/            301
+/family-business-consulting-services/family-business-governance-strategies             /services/governance-strategy-family-councils/     301
+/family-business-consulting-services/strategic-planning-for-the-family-business        /services/governance-strategy-family-councils/     301
+/family-business-consulting-services/family-business-challenges                        /services/                                         301
+/family-business-consulting-services/*                                                 /services/                                         301
+# Peer groups
+/peer-forum-groups-for-family-businesses                     /peer-alliance/       301
+/peer-forum-groups-for-family-businesses/*                   /peer-alliance/       301
+# Resources
+/family-business-resource-center/book                        /book/                301
+/family-business-resource-center/book/*                      /book/                301
+/family-business-resource-center                             /insights/            301
+/family-business-resource-center/*                           /insights/            301
+# Media and events
+/media                                                       /speaking-media/      301
+/media/*                                                     /speaking-media/      301
+/family-business-events-and-seminars                         /speaking-media/      301
+/family-business-events-and-seminars/*                       /speaking-media/      301
+/conferences-and-workshops                                   /speaking-media/      301
+/conferences-and-workshops/*                                 /speaking-media/      301
+/webcasts                                                    /speaking-media/      301
+/webcasts/*                                                  /speaking-media/      301
+# About
+/about-transition-consulting-group                           /about/               301
+/about-transition-consulting-group/history                   /about/               301
+/about-transition-consulting-group/our-team                  /about/team/          301
+/about-transition-consulting-group/testimonials              /about/clients/       301
+/about-transition-consulting-group/when-to-call-tcg          /services/            301
+/about-transition-consulting-group/*                         /about/               301
+# Contact
+/contact-us                                                  /contact/             301
+/contact-us/*                                                /contact/             301
+# Old blog posts (e.g. /video-blog-24-hope-not-promise/) and old files
+/video-blog-*                                                /insights/            301
+/wp-content/*                                                /                     301
+/feed                                                        /insights/            301
+/feed/*                                                      /insights/            301
