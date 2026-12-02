@@ -184,9 +184,11 @@ em { font-style: italic; }
 
 /* Press strip */
 .press { background: var(--mist); border-bottom: 1px solid var(--rule-soft); }
-.press .wrap { padding-top: 28px; padding-bottom: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; color: var(--muted); }
+.press .wrap { padding-top: 32px; padding-bottom: 32px; display: flex; flex-direction: column; align-items: center; gap: 14px; color: var(--muted); text-align: center; }
+.press__list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 40px; max-width: 1060px; }
 .press__label { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
-.press__serif { font-family: var(--serif); font-size: 20px; }
+.press__serif { font-family: var(--serif); font-size: 20px; white-space: nowrap; }
+@media (max-width: 600px) { .press__list { gap: 8px 24px; } .press__serif { font-size: 18px; } }
 
 /* Grids */
 .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 64px; }
