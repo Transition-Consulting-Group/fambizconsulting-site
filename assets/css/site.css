@@ -343,6 +343,8 @@ em { font-style: italic; }
 .hc-form .btn { margin-top: 8px; }
 @media (max-width: 720px) { .opts--scale { grid-template-columns: repeat(3, minmax(0, 1fr)); } .form .opt { font-size: 13.5px; padding: 8px 6px; } }
 .hidden-field { position: absolute; left: -9999px; }
+.form-captcha { min-height: 78px; }
+.form-captcha iframe { max-width: 100%; }
 .inline-form { display: flex; flex-wrap: wrap; gap: 12px; max-width: 520px; }
 .inline-form input { flex: 1 1 240px; font: 16px var(--sans); padding: 12px 14px; border: 1px solid #A9B6C3; border-radius: var(--radius); min-height: 48px; }
 .bg-deep .inline-form input, .bg-navy .inline-form input { border-color: var(--sky-4); }
