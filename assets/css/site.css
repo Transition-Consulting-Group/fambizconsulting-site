@@ -518,3 +518,10 @@ em { font-style: italic; }
 .privacy ul { padding-left: 22px; }
 .privacy li + li { margin-top: 8px; }
 .privacy li { line-height: 1.65; }
+
+/* Our Services drop-down: How We Work, then a divider, then the six services */
+.nav-sub__divider { position: relative; display: block; height: 1px; margin: 4px 18px; background: var(--rule); }
+@media (max-width: 970px) { .nav-sub__divider { display: none; } }
+/* Wheel on a navy section (How We Work) */
+.section.bg-navy .page-hero--split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px 64px; align-items: center; }
+.section.bg-navy .page-hero--split > * + * { margin-top: 0; }
