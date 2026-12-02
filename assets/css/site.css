@@ -377,9 +377,7 @@ em { font-style: italic; }
 .qcar__arrow--next { right: 0; }
 .qcar__arrow:hover, .qcar__arrow:focus-visible { opacity: 1; color: var(--navy); }
 .qcar__arrow:focus-visible, .qcar__pause:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-.qcar.is-ready .qcar__controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 28px; height: 44px; }
-.qcar__progress { width: 120px; height: 2px; background: var(--rule-soft); }
-.qcar__progress span { display: block; height: 100%; width: 0; background: var(--sky-3, var(--blue)); }
+.qcar.is-ready .qcar__controls { display: flex; justify-content: center; margin-top: 20px; }
 .qcar__pause { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); opacity: 0.7; cursor: pointer; }
 .qcar__pause:hover { opacity: 1; color: var(--navy); }
 .qcar__pause .i-play, .qcar.is-paused .qcar__pause .i-pause { display: none; }
