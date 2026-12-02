@@ -177,6 +177,9 @@ em { font-style: italic; }
 
 /* Service tiles */
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.tiles--3x2 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 860px) { .tiles--3x2 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .tiles--3x2 { grid-template-columns: 1fr; } }
 .tile { background: #fff; padding: 32px 28px; display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: var(--ink); min-height: 220px; }
 .tile:hover { background: #FBFCFD; }
 .tile:hover .tile__title { text-decoration: underline; text-underline-offset: 4px; }
