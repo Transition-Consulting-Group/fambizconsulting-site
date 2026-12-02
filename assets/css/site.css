@@ -338,6 +338,7 @@ em { font-style: italic; }
 .site-footer { background: var(--navy-deep); color: var(--sky-2); border-top: 1px solid var(--line-dark); font-size: 15px; line-height: 1.7; }
 .site-footer .wrap { padding-top: 48px; padding-bottom: 32px; }
 .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px; }
+@media (min-width: 861px) { .footer-grid { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 64px; } }
 .site-footer .lockup img { width: 60px; height: 60px; }
 .site-footer .lockup__name { font-size: 16px; color: #fff; line-height: 1.15; }
 .site-footer .lockup__tag { font-size: 13px; color: var(--sky-2); line-height: 1.3; }
