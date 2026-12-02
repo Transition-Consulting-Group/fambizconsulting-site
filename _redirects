@@ -18,8 +18,8 @@
 # Resources
 /family-business-resource-center/book                        /book/                301
 /family-business-resource-center/book/*                      /book/                301
-/family-business-resource-center                             /insights/            301
-/family-business-resource-center/*                           /insights/            301
+/family-business-resource-center                             /                     302
+/family-business-resource-center/*                           /                     302
 # Media and events
 /media                                                       /speaking-media/      301
 /media/*                                                     /speaking-media/      301
@@ -40,7 +40,13 @@
 /contact-us                                                  /contact/             301
 /contact-us/*                                                /contact/             301
 # Old blog posts (e.g. /video-blog-24-hope-not-promise/) and old files
-/video-blog-*                                                /insights/            301
+/video-blog-*                                                /                     302
 /wp-content/*                                                /                     301
-/feed                                                        /insights/            301
-/feed/*                                                      /insights/            301
+/feed                                                        /                     302
+/feed/*                                                      /                     302
+
+# Insights and Health Check pages are on hold until their content is ready (302 = temporary).
+/insights/*                                                  /                     302
+/health-check/*                                              /                     302
+/insights                                                    /                     302
+/health-check                                                /                     302

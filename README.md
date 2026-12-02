@@ -23,18 +23,20 @@ Home, Services, five practice areas under `/services/`, How We Work, The Peer Al
 
 The contact form (`inquiry`) and email signups (`newsletter`) use Netlify Forms. In Netlify: Project configuration → Notifications → Form submission notifications → add an email notification for David@FamBizConsulting.com and one for Adam@FamBizConsulting.com.
 
-When the beehiiv newsletter is set up, the `newsletter` forms on `/insights/` and `/podcast/` get swapped for beehiiv's signup embed.
+When the beehiiv newsletter is set up, the `newsletter` form on `/podcast/` gets swapped for beehiiv's signup embed.
 
-## Still to add before launch
+## On hold (add back later)
 
-Each of these shows as a dashed "To add before launch" box on the page, so nothing slips through:
+These were taken out on December 1, 2026 until their content is ready. Git history has the earlier versions, so Claude can restore them: ask for the version before the commit "Take unfinished pages and sections off the site".
 
-- Health Check: TCG's SurveyMonkey link (`/health-check/`)
+- Insights page (`/insights/`): monthly insight and archive articles. Also removed: the Insights menu item, the footer "Monthly insights" column and the Insights panel on the home page.
+- Health Check page (`/health-check/`): needs TCG's own SurveyMonkey link. Also removed: the footer link and the "Take the Health Check" buttons.
 - Peer Alliance member videos (`/peer-alliance/`)
-- First monthly insight and the best 20–30 archive articles (`/insights/`)
-- 2–3 anonymized case stories (`/about/clients/`)
-- Press highlights and best videos (`/speaking-media/`)
+- Case stories (`/about/clients/`)
+- Press highlights and videos (`/speaking-media/`)
 - Book endorsements (`/book/`)
+
+Until then, `/insights/` and `/health-check/` (and the old blog addresses) send visitors to the home page with temporary (302) redirects in `_redirects`. When the pages come back, delete those lines and point the old blog addresses at `/insights/` again.
 
 ## Launch checklist
 
