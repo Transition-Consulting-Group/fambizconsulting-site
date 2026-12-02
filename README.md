@@ -17,17 +17,16 @@ The header and footer are repeated on every page. When you change one (a new pho
 
 ## Pages
 
-Home, Services, five practice areas under `/services/`, How We Work, The Peer Alliance, Our Story (`/about/`), Team, Clients & Testimonials, Insights, Podcast, The Book, Speaking & Media, Health Check, Contact, and a thank-you page after the form.
+Home, Services, five practice areas under `/services/`, How We Work, The Peer Alliance, Our Story (`/about/`), Team, Clients & Testimonials, The Book, Speaking & Media, Contact, and a thank-you page after the form.
 
 ## Forms
 
-The contact form (`inquiry`) and email signups (`newsletter`) use Netlify Forms. In Netlify: Project configuration → Notifications → Form submission notifications → add an email notification for David@FamBizConsulting.com and one for Adam@FamBizConsulting.com.
+The contact form (`inquiry`) uses Netlify Forms. Form detection is on, and submissions are emailed to David@FamBizConsulting.com and Adam@FamBizConsulting.com (set at https://app.netlify.com/projects/fambizconsulting-site/forms → Submission notifications).
 
-When the beehiiv newsletter is set up, the `newsletter` form on `/podcast/` gets swapped for beehiiv's signup embed.
 
 ## On hold (add back later)
 
-These were taken out on December 1, 2026 until their content is ready. Git history has the earlier versions, so Claude can restore them: ask for the version before the commit "Take unfinished pages and sections off the site".
+These were taken out on December 1, 2026 until their content is ready. Git history has the earlier versions, so Claude can restore them: ask for the version before the commit "Take unfinished pages and sections off the site" (and, for the podcast, "Take the podcast and newsletter signup off the site").
 
 - Insights page (`/insights/`): monthly insight and archive articles. Also removed: the Insights menu item, the footer "Monthly insights" column and the Insights panel on the home page.
 - Health Check page (`/health-check/`): needs TCG's own SurveyMonkey link. Also removed: the footer link and the "Take the Health Check" buttons.
@@ -35,8 +34,9 @@ These were taken out on December 1, 2026 until their content is ready. Git histo
 - Case stories (`/about/clients/`)
 - Press highlights and videos (`/speaking-media/`)
 - Book endorsements (`/book/`)
+- Podcast page (`/podcast/`) and its "Notify me" email signup (the `newsletter` form), plus the Podcast footer link and home-page panel. Newsletter not set up yet (plan: beehiiv).
 
-Until then, `/insights/` and `/health-check/` (and the old blog addresses) send visitors to the home page with temporary (302) redirects in `_redirects`. When the pages come back, delete those lines and point the old blog addresses at `/insights/` again.
+Until then, `/insights/`, `/health-check/` and `/podcast/` (and the old blog addresses) send visitors to the home page with temporary (302) redirects in `_redirects`. When the pages come back, delete those lines and point the old blog addresses at `/insights/` again.
 
 ## Launch checklist
 

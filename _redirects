@@ -44,11 +44,13 @@
 /feed                                                        /                     302
 /feed/*                                                      /                     302
 
-# Insights and Health Check pages are on hold until their content is ready (302 = temporary).
+# Insights, Health Check and Podcast pages are on hold until their content is ready (302 = temporary).
 /insights/*                                                  /                     302
 /health-check/*                                              /                     302
 /insights                                                    /                     302
 /health-check                                                /                     302
+/podcast/*                                                   /                     302
+/podcast                                                     /                     302
 
 # Old WordPress archive pages
 /category/*                                                  /                     302
