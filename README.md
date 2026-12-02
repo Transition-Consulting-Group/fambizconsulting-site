@@ -15,6 +15,26 @@ The website for Transition Consulting Group. Plain HTML and CSS, no build step. 
 
 The header and footer are repeated on every page. When you change one (a new phone number, a new menu item), ask Claude to change it on every page.
 
+## Site rules
+
+Decisions that every edit should keep to:
+
+- Transition Consulting Group is presented as a standalone firm. Never mention FBCG.
+- Logo: the four-swirl mark with "Transition Consulting Group" in Fraunces and the slogan "A family business working with family businesses" (logo option G, chosen December 1, 2026).
+- Services are never numbered: consulting isn't a sequence of steps.
+- Contact details show cities only (Framingham, MA and Santa Barbara, CA), never street addresses.
+- Team order: David, Adam, then Paul (founder).
+- Peer Alliance pricing is public: $1,500 one-time commitment fee plus $6,800 a year.
+- Only name clients who were named on the old site.
+
+## How edits are published
+
+Netlify's Free plan charges credits for every publish to `main` (15 credits each), while previews are free. So:
+
+- Edits go to the `site-edits` branch. Review them at https://site-edits--fambizconsulting-site.netlify.app (sign in to Netlify to view).
+- When a batch is approved, merge `site-edits` into `main` to publish it in one deploy.
+- Don't push small edits straight to `main`.
+
 ## Pages
 
 Home, Services, five practice areas under `/services/`, How We Work, The Peer Alliance, Our Story (`/about/`), Team, Clients & Testimonials, The Book, Speaking & Media, Contact, and a thank-you page after the form.
