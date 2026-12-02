@@ -240,6 +240,15 @@ em { font-style: italic; }
 .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 48px; }
 .panel { padding: 40px; background: var(--mist); }
 .panel > * + * { margin-top: 18px; }
+.book-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px 56px; padding: 40px 56px; }
+.book-panel > * + * { margin-top: 0; }
+.book-panel__copy > * + * { margin-top: 18px; }
+.book-panel__copy .text-link { display: inline-block; }
+.book-panel__cover { width: 220px; height: auto; }
+@media (max-width: 640px) {
+  .book-panel { grid-template-columns: 1fr; padding: 32px 24px; }
+  .book-panel__cover { width: 170px; }
+}
 
 /* Feature list (labelled rows) */
 .features > div { padding: 22px 0; border-top: 1px solid var(--rule); }
