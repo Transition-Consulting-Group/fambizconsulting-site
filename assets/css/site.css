@@ -202,7 +202,15 @@ em { font-style: italic; }
 .stat { border-top: 1px solid var(--sky-3); padding-top: 18px; }
 .stat__num { display: block; font-family: var(--serif); font-size: 48px; line-height: 1.1; }
 .stat__label { display: block; margin-top: 8px; font-size: 15px; line-height: 1.45; color: var(--sky-1); }
+.stats--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 860px) { .stats--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .stats { grid-template-columns: 1fr; } }
+.guide { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); column-gap: 56px; }
+.guide li { border-top: 1px solid var(--rule); }
+.guide a { display: flex; flex-direction: column; gap: 8px; padding: 22px 0; text-decoration: none; }
+.guide__q { font-family: var(--serif); font-size: 22px; line-height: 1.35; color: var(--navy); }
+.guide__a { font-size: 15px; font-weight: 600; color: var(--blue); }
+.guide a:hover .guide__a { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Panels */
 .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 48px; }
