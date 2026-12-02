@@ -8,7 +8,7 @@ The website for Transition Consulting Group. Plain HTML and CSS, no build step. 
 |---|---|
 | Pages | Each page is an `index.html` in its own folder, so `/about/team/index.html` is fambizconsulting.com/about/team/ |
 | Look and feel (colors, fonts, spacing) | `assets/css/site.css` |
-| Logo mark | `assets/img/tcg-mark.svg` (header) and `assets/img/tcg-mark-reverse.svg` (footer). Replace these two files to change the logo everywhere. |
+| Logo mark | `assets/img/tcg-mark.svg` (header) and `assets/img/tcg-mark-reverse.svg` (footer): the four-swirl mark, logo option G. Replace these two files to change the logo everywhere. |
 | Photos | `assets/img/` |
 | Old-URL redirects | `_redirects` |
 | Netlify settings | `netlify.toml` |
