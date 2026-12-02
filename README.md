@@ -26,6 +26,7 @@ Decisions that every edit should keep to:
 - Team order: David, Adam, then Paul (founder).
 - Peer Alliance pricing is public: $1,500 one-time commitment fee plus $6,800 a year.
 - Only name clients who were named on the old site.
+- Use the Oxford comma in lists of three or more ("succession, ownership, and estate planning"), including service names. Leave client testimonials exactly as the client wrote them.
 
 ## How edits are published
 
