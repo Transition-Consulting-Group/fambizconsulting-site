@@ -525,3 +525,31 @@ em { font-style: italic; }
 /* Wheel on a navy section (How We Work) */
 .section.bg-navy .page-hero--split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px 64px; align-items: center; }
 .section.bg-navy .page-hero--split > * + * { margin-top: 0; }
+
+/* Health Check results (thank-you page) */
+.hc-results__head { max-width: 760px; }
+.hc-results__head > * + * { margin-top: 16px; }
+.hc-overall { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 14px; margin-top: 24px; }
+.hc-overall__num { font-family: var(--serif); font-size: 72px; line-height: 1; color: var(--navy); }
+.hc-overall__of { font-size: 16px; color: var(--muted); }
+.hc-chip { display: inline-block; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--mist); color: var(--navy); white-space: nowrap; }
+.hc-chip.is-strong { background: #DCEAF4; color: #0B4878; }
+.hc-chip.is-developing { background: #EFE6D6; color: #6B4E16; }
+.hc-chip.is-attention { background: #F3DED8; color: #8A2F1B; }
+.hc-areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; margin-top: 40px; }
+.hc-area { background: var(--paper-raised); border: 1px solid var(--rule); border-radius: var(--radius); padding: 24px 26px; }
+.hc-area > * + * { margin-top: 12px; }
+.hc-area__top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.hc-area__name { font-family: var(--serif); font-size: 24px; font-weight: 400; color: var(--navy); margin: 0; }
+.hc-area__score { font-size: 22px; font-weight: 600; color: var(--navy); }
+.hc-area__of { font-size: 14px; font-weight: 400; color: var(--muted); }
+.hc-bar { height: 10px; border-radius: 5px; background: var(--rule-soft); overflow: hidden; }
+.hc-bar span { display: block; height: 100%; border-radius: 5px; background: var(--blue); }
+.hc-bar span.is-developing { background: #B08A3E; }
+.hc-bar span.is-attention { background: #B5553B; }
+.hc-area__band { font-size: 15px; line-height: 1.5; }
+.hc-area__what { font-size: 14px; line-height: 1.55; color: var(--muted); }
+.hc-area__link { font-size: 15px; }
+.hc-focus { margin-top: 28px; max-width: 760px; padding: 16px 20px; border-left: 3px solid var(--blue); background: var(--paper-raised); }
+.hc-note { margin-top: 20px; max-width: 760px; font-size: 14px; }
+.hc-results .btn-row { margin-top: 28px; }

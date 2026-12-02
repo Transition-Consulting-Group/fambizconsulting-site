@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Inter:wght@400;500;600&amp;family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=40">
+<link rel="stylesheet" href="/assets/css/site.css?v=41">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -45,6 +45,20 @@
 <h1 class="h1">Thank you for completing the Health Check.</h1>
 <p class="lede">David and Adam will review your answers and be in touch to set up your complimentary 30-minute call. If you&#8217;d like to talk sooner, call David at (617) 699-7899 or Adam at (508) 308-5591.</p>
 <div><a class="btn btn--light" href="/services/">Explore how we help</a></div>
+</div>
+</section>
+<section class="section hc-results" id="hc-results" hidden>
+<div class="wrap">
+<div class="hc-results__head">
+<p class="kicker">Your results</p>
+<h2 class="h2">Your Family Business Health Check score</h2>
+<div class="hc-overall"><span class="hc-overall__num" data-overall>&#8212;</span><span class="hc-overall__of">out of 100</span><span class="hc-chip" data-overall-band></span></div>
+<p class="muted hc-results__intro">Each area is scored from 0 to 100 based on how strongly you agreed with its five statements. Statements you marked Not Applicable or skipped aren&#8217;t counted.</p>
+</div>
+<div class="hc-areas" data-areas></div>
+<p class="hc-focus" data-focus hidden></p>
+<p class="muted hc-note">This score is a quick snapshot based on your own answers, not a diagnosis. Every family business is different, and a conversation is the best way to understand what&#8217;s behind the numbers.</p>
+<div class="btn-row"><a class="btn btn--solid" href="/contact/">Schedule a conversation</a><a class="btn btn--outline" href="/services/">Explore how we help</a></div>
 </div>
 </section>
 </main>
@@ -83,6 +97,55 @@
   var topic = new URLSearchParams(location.search).get('topic');
   var sel = document.getElementById('topic');
   if (topic && sel) { for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === topic) sel.selectedIndex = i; }
+})();
+</script>
+<script>
+(function () {
+  var data;
+  try { data = JSON.parse(sessionStorage.getItem('hc-results') || 'null'); } catch (e) {}
+  var box = document.getElementById('hc-results');
+  if (!data || !box || data.overall === null) return;
+  var INFO = {
+    family: { name: 'Family', what: 'How the family communicates, handles disagreement, and agrees on values, policies, and purpose.', link: '/services/communication/', service: 'Strengthening Family Communication' },
+    business: { name: 'Business', what: 'Strategy, the future of leadership, and how ready both generations are for the handoff.', link: '/services/leadership/', service: 'Developing Confident Leadership' },
+    ownership: { name: 'Ownership', what: 'Owner alignment, roles and expectations, transparency, and the plan for future ownership.', link: '/services/succession/', service: 'Preparing for Succession' },
+    governance: { name: 'Governance', what: 'Boards, how decisions are made, and clear roles and criteria for those who govern.', link: '/services/governance/', service: 'Building Effective Governance' }
+  };
+  var NOTE = {
+    'Strong': 'A real strength. Keep tending it as the family and the business change.',
+    'Developing': 'A solid base, with some gaps worth addressing before they grow.',
+    'Needs attention': 'An area where focused work now is likely to make the biggest difference.'
+  };
+  function band(n) { return n >= 75 ? 'Strong' : n >= 50 ? 'Developing' : 'Needs attention'; }
+  function cls(b) { return b === 'Strong' ? 'is-strong' : b === 'Developing' ? 'is-developing' : 'is-attention'; }
+  box.querySelector('[data-overall]').textContent = data.overall;
+  var ob = box.querySelector('[data-overall-band]'); ob.textContent = band(data.overall); ob.className = 'hc-chip ' + cls(band(data.overall));
+  var wrap = box.querySelector('[data-areas]'), low = null;
+  ['family', 'business', 'ownership', 'governance'].forEach(function (k) {
+    var a = data.areas[k] || {}, i = INFO[k], el = document.createElement('div');
+    el.className = 'hc-area';
+    if (a.score === null || a.score === undefined) {
+      el.innerHTML = '<div class="hc-area__top"><h3 class="hc-area__name">' + i.name + '</h3><span class="hc-area__score">Not scored</span></div>' +
+        '<p class="hc-area__what">' + i.what + '</p><p class="hc-area__note">You didn\u2019t answer any statements in this area.</p>';
+    } else {
+      var b = band(a.score);
+      if (low === null || a.score < data.areas[low].score) low = k;
+      el.innerHTML = '<div class="hc-area__top"><h3 class="hc-area__name">' + i.name + '</h3><span class="hc-area__score">' + a.score + '<span class="hc-area__of"> / 100</span></span></div>' +
+        '<div class="hc-bar" role="img" aria-label="' + i.name + ': ' + a.score + ' out of 100, ' + b + '"><span class="' + cls(b) + '" style="width:' + Math.max(a.score, 2) + '%"></span></div>' +
+        '<p class="hc-area__band"><span class="hc-chip ' + cls(b) + '">' + b + '</span> ' + NOTE[b] + '</p>' +
+        '<p class="hc-area__what">' + i.what + (a.answered < 5 ? ' (Based on ' + a.answered + ' of 5 statements.)' : '') + '</p>' +
+        '<p class="hc-area__link"><a class="text-link" href="' + i.link + '">' + i.service + ' &#8594;</a></p>';
+    }
+    wrap.appendChild(el);
+  });
+  if (low && data.areas[low].score < 75) {
+    var f = box.querySelector('[data-focus]');
+    f.innerHTML = '<strong>Where to start:</strong> your lowest-scoring area is <strong>' + INFO[low].name.toLowerCase() + '</strong>. It\u2019s often the best place to begin the conversation.';
+    f.hidden = false;
+  }
+  box.hidden = false;
+  var hb = document.querySelector('.page-hero .btn--light');
+  if (hb) { hb.textContent = 'See your results'; hb.setAttribute('href', '#hc-results'); }
 })();
 </script>
 </body>
