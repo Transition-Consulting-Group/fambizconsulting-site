@@ -13,8 +13,10 @@
 /family-business-consulting-services/family-business-challenges                        /services/                                         301
 /family-business-consulting-services/*                                                 /services/                                         301
 # Peer groups
-/peer-forum-groups-for-family-businesses                     /peer-alliance/       301
-/peer-forum-groups-for-family-businesses/*                   /peer-alliance/       301
+/peer-alliance                                               /peergroups/          301
+/peer-alliance/*                                             /peergroups/          301
+/peer-forum-groups-for-family-businesses                     /peergroups/       301
+/peer-forum-groups-for-family-businesses/*                   /peergroups/       301
 # Resources
 /family-business-resource-center/book                        /book/                301
 /family-business-resource-center/book/*                      /book/                301
@@ -130,7 +132,7 @@
 /our-december-2011-family-business-newsletter-is-out          /                     302
 /family-business-issues-to-leave-or-not-to-leave              /                     302
 /setting-your-2012-family-business-resolutions                /                     302
-/welcome-to-the-peer-alliance                                 /peer-alliance/        301
+/welcome-to-the-peer-alliance                                 /peergroups/        301
 /establishing-boundaries-the-line-between-family-and-business /                     302
 /an-intergenerational-affair                                  /                     302
 /response-to-usa-today-ask-an-expert-entrepreneurs-hire-family-at-your-own-risk /                     302
@@ -149,7 +151,7 @@
 /the-senior-generation-and-next-generation-working-effectively-2 /                     302
 /legal-harborside-event-%e2%80%a2-thoughts-from-the-karofskys /                     302
 /video-blog-fridays-sustaining-the-family-business            /                     302
-/how-can-forum-help-your-family-business                      /peer-alliance/        301
+/how-can-forum-help-your-family-business                      /peergroups/        301
 /bostons-fidelity-investments-promotes-from-within            /                     302
 /family-business-event-series-%e2%80%a2-woodmans-of-essex-recap /                     302
 /the-role-of-non-family-executives-when-is-an-outsider-right-for-a-family-business /                     302
@@ -168,7 +170,7 @@
 /are-you-thinking-of-selling-the-family-business-questions-to-ask-yourself-before-taking-the-next-step /                     302
 /video-blog-fridays-vol-8-%e2%80%a2-when-equal-may-not-be-fair /                     302
 /video-blog-fridays-vol-9-%e2%80%a2-which-comes-first         /                     302
-/learning-from-your-peers-an-invaluable-resource-to-drive-growth-and-change-in-your-family-business /peer-alliance/        301
+/learning-from-your-peers-an-invaluable-resource-to-drive-growth-and-change-in-your-family-business /peergroups/        301
 /email-protocol-when-and-how-to-best-use-email                /                     302
 /video-blog-fridays-vol-10-%e2%80%a2-when-generational-perspectives-differ /                     302
 /the-difficult-conversation-estate-planning-in-a-family-business-from-the-childs-perspective /                     302

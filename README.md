@@ -50,7 +50,7 @@ These were taken out on December 1, 2026 until their content is ready. Git histo
 
 - Insights page (`/insights/`): monthly insight and archive articles. Also removed: the Insights menu item, the footer "Monthly insights" column and the Insights panel on the home page.
 - Health Check page (`/health-check/`): needs TCG's own SurveyMonkey link. Also removed: the footer link and the "Take the Health Check" buttons.
-- Peer Alliance member videos (`/peer-alliance/`)
+- Peer Alliance member videos (`/peergroups/`)
 - Case stories (`/about/clients/`)
 - Press highlights and videos (`/speaking-media/`)
 - Book endorsements (`/book/`)
