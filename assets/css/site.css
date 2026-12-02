@@ -187,7 +187,6 @@ em { font-style: italic; }
 .press .wrap { padding-top: 28px; padding-bottom: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; color: var(--muted); }
 .press__label { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
 .press__serif { font-family: var(--serif); font-size: 20px; }
-.press__sans { font-size: 18px; font-weight: 600; }
 
 /* Grids */
 .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 64px; }
