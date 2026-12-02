@@ -172,6 +172,14 @@ em { font-style: italic; }
 .page-hero .wrap { padding-top: 96px; padding-bottom: 96px; }
 .page-hero .wrap > * + * { margin-top: 24px; }
 .page-hero h1 { max-width: 900px; }
+.page-hero .book-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 48px 64px; padding-top: 64px; padding-bottom: 64px; }
+.page-hero .book-hero > * + * { margin-top: 0; }
+.book-hero__copy > * + * { margin-top: 24px; }
+.book-hero__cover { width: 300px; height: auto; filter: drop-shadow(0 0 28px rgba(157, 183, 211, 0.18)); }
+@media (max-width: 760px) {
+  .page-hero .book-hero { grid-template-columns: 1fr; }
+  .book-hero__cover { width: 200px; }
+}
 .breadcrumb a { color: inherit; }
 
 /* Press strip */
