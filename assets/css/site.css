@@ -510,3 +510,11 @@ em { font-style: italic; }
 
 /* Team page: small note at the end of a bio */
 .prose .bio__note { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.55; color: var(--muted); }
+
+/* Privacy policy page */
+.privacy { max-width: 740px; }
+.privacy h2 { margin-top: 48px; margin-bottom: 12px; }
+.privacy h2 + p, .privacy h2 + ul { margin-top: 0; }
+.privacy ul { padding-left: 22px; }
+.privacy li + li { margin-top: 8px; }
+.privacy li { line-height: 1.65; }
