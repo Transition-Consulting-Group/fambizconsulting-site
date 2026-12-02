@@ -212,6 +212,33 @@ em { font-style: italic; }
 .tile { align-items: center; justify-content: center; text-align: center; }
 .tile__text { max-width: 30ch; }
 
+/* Animated services grid (home and Services pages): fade in on scroll, navy rises on hover, slight lift */
+.tiles--animated { overflow: visible; }
+.tiles--animated .tile { position: relative; overflow: hidden; isolation: isolate; transition: transform .3s ease, box-shadow .3s ease; }
+.tiles--animated .tile::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--navy); transform: scaleY(0); transform-origin: bottom; transition: transform .45s cubic-bezier(.65,0,.35,1); }
+.tiles--animated .tile:hover, .tiles--animated .tile:focus-visible { background: var(--paper-raised); transform: translateY(-4px); box-shadow: 0 14px 30px rgba(2, 32, 58, .16); z-index: 1; }
+.tiles--animated .tile:hover::before, .tiles--animated .tile:focus-visible::before { transform: scaleY(1); }
+.tiles--animated .tile__title, .tiles--animated .tile__text, .tiles--animated .tile__more { transition: color .3s ease .1s; }
+.tiles--animated .tile:hover .tile__title, .tiles--animated .tile:focus-visible .tile__title { color: #fff; text-decoration: none; }
+.tiles--animated .tile:hover .tile__text, .tiles--animated .tile:focus-visible .tile__text { color: var(--sky-1); }
+.tile__more { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); }
+.tile__more .arr { display: inline-block; transition: transform .3s ease; }
+.tiles--animated .tile:hover .tile__more, .tiles--animated .tile:focus-visible .tile__more { color: var(--sky-2); }
+.tiles--animated .tile:hover .tile__more .arr, .tiles--animated .tile:focus-visible .tile__more .arr { transform: translateX(4px); }
+.tiles--animated.is-armed .tile { opacity: 0; transform: translateY(18px); }
+.tiles--animated.is-armed.is-in .tile { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s ease, box-shadow .3s ease; }
+.tiles--animated.is-armed.is-in .tile:nth-child(2) { transition-delay: .08s; }
+.tiles--animated.is-armed.is-in .tile:nth-child(3) { transition-delay: .16s; }
+.tiles--animated.is-armed.is-in .tile:nth-child(4) { transition-delay: .24s; }
+.tiles--animated.is-armed.is-in .tile:nth-child(5) { transition-delay: .32s; }
+.tiles--animated.is-armed.is-in .tile:nth-child(6) { transition-delay: .40s; }
+.tiles--animated.is-armed.is-done .tile { transition: transform .3s ease, box-shadow .3s ease; transition-delay: 0s; }
+.tiles--animated.is-armed.is-in .tile:hover, .tiles--animated.is-armed.is-in .tile:focus-visible { transform: translateY(-4px); }
+@media (prefers-reduced-motion: reduce) {
+  .tiles--animated .tile, .tiles--animated .tile::before { transition: none; }
+  .tiles--animated .tile:hover, .tiles--animated .tile:focus-visible { transform: none; }
+}
+
 /* People */
 .people { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 40px; }
 .person img { width: 100%; height: 400px; object-fit: cover; object-position: center 20%; }

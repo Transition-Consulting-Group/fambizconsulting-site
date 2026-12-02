@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Inter:wght@400;500;600&amp;family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=29">
+<link rel="stylesheet" href="/assets/css/site.css?v=30">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -60,7 +60,7 @@
 <section class="section bg-mist">
 <div class="wrap">
 <div class="head-row"><h2 class="h2">Where we focus</h2></div>
-<div class="tiles tiles--3x2"><a class="tile" href="/services/communication/"><span class="tile__title">Strengthening Family Communication</span><span class="tile__text">Clearer conversations about the business, before problems harden.</span></a><a class="tile" href="/services/conflict/"><span class="tile__title">Navigating Family Conflict</span><span class="tile__text">Learning to disagree without being disagreeable.</span></a><a class="tile" href="/services/succession/"><span class="tile__title">Preparing for Succession</span><span class="tile__text">Who leads next, who owns what, and when.</span></a><a class="tile" href="/services/leadership/"><span class="tile__title">Developing Confident Leadership</span><span class="tile__text">Clear paths in for the next generation, and leaders ready to take hold.</span></a><a class="tile" href="/services/governance/"><span class="tile__title">Building Effective Governance</span><span class="tile__text">Family meetings, councils, boards, and a clear way to decide.</span></a><a class="tile" href="/services/strategy/"><span class="tile__title">Aligning on Strategy</span><span class="tile__text">A direction for the business the whole family can get behind.</span></a></div>
+<div class="tiles tiles--3x2 tiles--animated"><a class="tile" href="/services/communication/"><span class="tile__title">Strengthening Family Communication</span><span class="tile__text">Clearer conversations about the business, before problems harden.</span><span class="tile__more" aria-hidden="true">Learn more <span class="arr">&#8594;</span></span></a><a class="tile" href="/services/conflict/"><span class="tile__title">Navigating Family Conflict</span><span class="tile__text">Learning to disagree without being disagreeable.</span><span class="tile__more" aria-hidden="true">Learn more <span class="arr">&#8594;</span></span></a><a class="tile" href="/services/succession/"><span class="tile__title">Preparing for Succession</span><span class="tile__text">Who leads next, who owns what, and when.</span><span class="tile__more" aria-hidden="true">Learn more <span class="arr">&#8594;</span></span></a><a class="tile" href="/services/leadership/"><span class="tile__title">Developing Confident Leadership</span><span class="tile__text">Clear paths in for the next generation, and leaders ready to take hold.</span><span class="tile__more" aria-hidden="true">Learn more <span class="arr">&#8594;</span></span></a><a class="tile" href="/services/governance/"><span class="tile__title">Building Effective Governance</span><span class="tile__text">Family meetings, councils, boards, and a clear way to decide.</span><span class="tile__more" aria-hidden="true">Learn more <span class="arr">&#8594;</span></span></a><a class="tile" href="/services/strategy/"><span class="tile__title">Aligning on Strategy</span><span class="tile__text">A direction for the business the whole family can get behind.</span><span class="tile__more" aria-hidden="true">Learn more <span class="arr">&#8594;</span></span></a></div>
 </div>
 </section>
 <section class="section">
@@ -136,6 +136,21 @@
   var topic = new URLSearchParams(location.search).get('topic');
   var sel = document.getElementById('topic');
   if (topic && sel) { for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === topic) sel.selectedIndex = i; }
+})();
+</script>
+<script>
+(function () {
+  var grids = [].slice.call(document.querySelectorAll('.tiles--animated'));
+  if (!grids.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  grids.forEach(function (g) { g.classList.add('is-armed'); });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var g = e.target; io.unobserve(g); g.classList.add('is-in');
+      setTimeout(function () { g.classList.add('is-done'); }, 1200);
+    });
+  }, { threshold: 0.2 });
+  grids.forEach(function (g) { io.observe(g); });
 })();
 </script>
 </body>
