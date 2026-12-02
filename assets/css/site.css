@@ -507,3 +507,6 @@ em { font-style: italic; }
 .page-hero .page-hero--split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px 64px; align-items: center; padding-top: 80px; padding-bottom: 80px; }
 .page-hero .page-hero--split > * + * { margin-top: 0; }
 .page-hero__copy > * + * { margin-top: 24px; }
+
+/* Team page: small note at the end of a bio */
+.prose .bio__note { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.55; color: var(--muted); }
