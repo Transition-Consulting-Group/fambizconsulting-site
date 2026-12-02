@@ -59,11 +59,9 @@
 /feed                                                        /                     302
 /feed/*                                                      /                     302
 
-# Insights, Health Check and Podcast pages are on hold until their content is ready (302 = temporary).
+# Insights and Podcast pages are on hold until their content is ready (302 = temporary).
 /insights/*                                                  /                     302
-/health-check/*                                              /                     302
 /insights                                                    /                     302
-/health-check                                                /                     302
 /podcast/*                                                   /                     302
 /podcast                                                     /                     302
 
