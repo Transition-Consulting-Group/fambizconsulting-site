@@ -158,7 +158,7 @@ em { font-style: italic; }
 }
 
 /* Hero */
-.hero .wrap { padding-top: 112px; padding-bottom: 120px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 64px; align-items: center; }
+.hero .wrap { padding-top: 88px; padding-bottom: 92px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 64px; align-items: center; }
 .hero__copy > * + * { margin-top: 28px; }
 .hero__copy .btn-row { padding-top: 8px; }
 .timeline { border-left: 1px solid #2C4C6C; padding-left: 40px; }
@@ -414,7 +414,7 @@ em { font-style: italic; }
 @media (max-width: 700px) {
   :root { --pad: 20px; }
   .section { padding-top: 72px; padding-bottom: 72px; }
-  .hero .wrap { padding-top: 72px; padding-bottom: 80px; gap: 48px; }
+  .hero .wrap { padding-top: 56px; padding-bottom: 64px; gap: 48px; }
   .page-hero .wrap { padding-top: 64px; padding-bottom: 64px; }
   .closing .wrap { padding-top: 80px; padding-bottom: 80px; }
   .worries li { font-size: 21px; }
