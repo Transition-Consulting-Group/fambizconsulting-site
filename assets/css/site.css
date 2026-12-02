@@ -279,7 +279,7 @@ em { font-style: italic; }
 .bio__contact { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 600; color: var(--navy); }
 .bio__edu { font-size: 15px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 18px; }
 @media (max-width: 860px) { .bio { grid-template-columns: 1fr; gap: 32px; } .bio img { max-width: 420px; } }
-.wide-photo img { width: 100%; max-height: 640px; object-fit: cover; }
+.wide-photo img { width: 100%; max-height: 640px; object-fit: cover; object-position: 50% 8%; }
 
 /* Forms */
 .form { display: grid; gap: 20px; }
