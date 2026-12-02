@@ -82,7 +82,7 @@ em { font-style: italic; }
 
 /* Header */
 .site-header { background: #fff; border-bottom: 1px solid var(--rule-soft); }
-.site-header .wrap { padding-top: 18px; padding-bottom: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+.site-header .wrap { max-width: 1600px; padding-top: 18px; padding-bottom: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
 .lockup { display: flex; align-items: center; gap: 14px; text-decoration: none; }
 .lockup img { width: 56px; height: 56px; flex-shrink: 0; }
 .lockup__text { display: flex; flex-direction: column; gap: 7px; }
