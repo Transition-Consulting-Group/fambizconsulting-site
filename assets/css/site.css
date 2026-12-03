@@ -698,3 +698,12 @@ em { font-style: italic; }
   .htl.is-armed::before { transform: scaleY(0); transform-origin: center top; }
   .htl.is-armed .htl__item { transform: translateY(-10px); }
 }
+
+/* Our Story hero timeline: the line runs down from 1991 and each entry appears as it arrives (Dec 3) */
+.timeline.is-armed { position: relative; border-left-color: transparent; }
+.timeline.is-armed::before { content: ""; position: absolute; left: -1px; top: 0; bottom: 0; width: 1px; background: #2C4C6C; transform: scaleY(0); transform-origin: center top; }
+.timeline.is-armed .timeline__row { opacity: 0; transform: translateX(-14px); }
+.timeline.is-armed.is-in::before { transform: none; transition: transform 1.5s cubic-bezier(.45, 0, .55, 1); }
+.timeline.is-armed.is-in .timeline__row { opacity: 1; transform: none; transition: opacity .6s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.timeline.is-armed.is-in .timeline__row:nth-child(2) { transition-delay: .55s; }
+.timeline.is-armed.is-in .timeline__row:nth-child(3) { transition-delay: 1.1s; }
