@@ -638,3 +638,11 @@ em { font-style: italic; }
 .wheel__nodes a:is(:hover, :focus-visible) .wi-needle { transform: rotate(30deg); }
 @keyframes wi-wave { 0%, 100% { transform: none; } 30% { transform: skewY(-7deg) scaleX(.94); } 65% { transform: skewY(4deg) scaleX(.97); } }
 @media (prefers-reduced-motion: reduce) { .wheel__icon svg * { transition: none; } .wheel__nodes a .wheel__icon svg * { transform: none !important; animation: none !important; } }
+
+/* Home Peer Alliance stats: rule draws in, number rises and counts (Dec 3) */
+.stats--count.is-armed .stat { border-top-color: transparent; background: linear-gradient(var(--sky-3), var(--sky-3)) left top / 0 1px no-repeat; transition: background-size .7s cubic-bezier(.2, .7, .2, 1); }
+.stats--count.is-armed .stat__num { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1); font-variant-numeric: tabular-nums; }
+.stats--count.is-in .stat { background-size: 100% 1px; }
+.stats--count.is-in .stat__num { opacity: 1; transform: none; }
+.stats--count.is-armed .stat:nth-child(2), .stats--count.is-armed .stat:nth-child(2) .stat__num { transition-delay: .2s; }
+.stats--count.is-armed .stat:nth-child(3), .stats--count.is-armed .stat:nth-child(3) .stat__num { transition-delay: .4s; }
