@@ -564,3 +564,7 @@ em { font-style: italic; }
 .logo-wall--compact { margin-top: 48px; }
 .logo-wall--compact li { height: 96px; padding: 16px 20px; }
 .logo-wall--compact img { max-height: 52px; }
+
+/* Home Peer Alliance band: logo mark beside the name */
+.kicker--mark { display: flex; align-items: center; gap: 14px; }
+.kicker--mark img { height: 44px; width: auto; flex: 0 0 auto; }
