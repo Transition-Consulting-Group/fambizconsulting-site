@@ -661,7 +661,7 @@ em { font-style: italic; }
 
 /* Home: horizontal three-generation timeline (Dec 3, replaces the photos and Paul card) */
 .htl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; position: relative; }
-.htl::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: var(--rule); }
+.htl::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: rgba(11, 72, 120, .35); }
 .htl__item { position: relative; padding-top: 40px; }
 .htl__item::before { content: ""; position: absolute; left: 0; top: 0; width: 15px; height: 15px; border-radius: 50%; background: var(--paper); border: 2px solid var(--brand-blue); box-sizing: border-box; }
 .htl__item:last-child::before { background: var(--brand-blue); }
@@ -684,3 +684,17 @@ em { font-style: italic; }
 
 /* Resources: four cards, two by two (Dec 3) */
 @media (min-width: 760px) { .res-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Home timeline: the line spans out from 1991 and each year appears as it arrives (Dec 3) */
+.htl.is-armed::before { transform: scaleX(0); transform-origin: left center; }
+.htl.is-armed .htl__item { opacity: 0; transform: translateX(-14px); }
+.htl.is-armed .htl__item::before { transform: scale(0); }
+.htl.is-armed.is-in::before { transform: none; transition: transform 1.5s cubic-bezier(.45, 0, .55, 1); }
+.htl.is-armed.is-in .htl__item { opacity: 1; transform: none; transition: opacity .6s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.htl.is-armed.is-in .htl__item::before { transform: none; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
+.htl.is-armed.is-in .htl__item:nth-child(2), .htl.is-armed.is-in .htl__item:nth-child(2)::before { transition-delay: .6s; }
+.htl.is-armed.is-in .htl__item:nth-child(3), .htl.is-armed.is-in .htl__item:nth-child(3)::before { transition-delay: 1.15s; }
+@media (max-width: 760px) {
+  .htl.is-armed::before { transform: scaleY(0); transform-origin: center top; }
+  .htl.is-armed .htl__item { transform: translateY(-10px); }
+}
