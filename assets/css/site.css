@@ -580,3 +580,19 @@ em { font-style: italic; }
 .svc-emblem__icon { position: relative; width: 170px; height: 170px; border-radius: 50%; background: #0A2C4C; border: 1px solid #3A6088; color: var(--sky-2); display: grid; place-items: center; }
 .svc-emblem__icon svg { width: 46%; height: 46%; }
 @media (max-width: 900px) { .page-hero .svc-hero { grid-template-columns: 1fr; } .svc-emblem { display: none; } }
+
+/* Peer Groups: the two group types */
+.pa-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; margin-top: 40px; }
+.pa-group { display: flex; flex-direction: column; gap: 16px; padding: 36px; background: var(--paper-raised); border: 1px solid var(--rule); border-top: 4px solid var(--navy); border-radius: var(--radius); }
+.pa-group__tag { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); font-weight: 600; }
+.pa-group__tag--new { color: #8A5A12; }
+.pa-group__name { font-family: var(--serif); font-size: 32px; font-weight: 400; line-height: 1.15; color: var(--navy); margin: 0; }
+.pa-group__who { font-size: 17px; line-height: 1.6; }
+.pa-facts { margin: 4px 0 0; border-top: 1px solid var(--rule); }
+.pa-facts > div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--rule-soft); }
+.pa-facts dt { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+.pa-facts dd { margin: 0; font-weight: 500; color: var(--ink); }
+.pa-group__price { display: flex; flex-direction: column; gap: 4px; margin-top: auto; padding-top: 12px; }
+.pa-group__price .price__amount { font-size: 44px; }
+.pa-group__price-text { font-family: var(--serif); font-size: 30px; line-height: 1.2; color: var(--navy); }
+.pa-group .btn { align-self: flex-start; }
