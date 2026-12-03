@@ -681,3 +681,6 @@ em { font-style: italic; }
 /* Podcast page: hero fills the screen above the footer (Dec 3) */
 .podcast-hero { min-height: max(380px, calc(100vh - 380px)); display: flex; align-items: center; }
 .podcast-hero > .wrap { width: 100%; }
+
+/* Resources: four cards, two by two (Dec 3) */
+@media (min-width: 760px) { .res-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
