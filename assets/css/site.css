@@ -571,3 +571,12 @@ em { font-style: italic; }
 /* Home Peer Alliance band: logo mark beside the name */
 .kicker--mark { display: flex; align-items: center; gap: 14px; }
 .kicker--mark img { height: 44px; width: auto; flex: 0 0 auto; }
+
+/* Service pages: the service's icon from the wheel, beside the hero copy */
+.page-hero .svc-hero { grid-template-columns: minmax(0, 1fr) auto; }
+.svc-emblem { position: relative; width: 280px; height: 280px; display: grid; place-items: center; justify-self: center; }
+.svc-emblem__ring { position: absolute; inset: 0; border-radius: 50%; border: 1px dashed #2C4C6C; }
+.svc-emblem__ring::after { content: ""; position: absolute; inset: 34px; border-radius: 50%; background: rgba(157, 183, 211, .08); }
+.svc-emblem__icon { position: relative; width: 170px; height: 170px; border-radius: 50%; background: #0A2C4C; border: 1px solid #3A6088; color: var(--sky-2); display: grid; place-items: center; }
+.svc-emblem__icon svg { width: 46%; height: 46%; }
+@media (max-width: 900px) { .page-hero .svc-hero { grid-template-columns: 1fr; } .svc-emblem { display: none; } }
