@@ -656,3 +656,20 @@ em { font-style: italic; }
 /* As seen in: names drop in one by one, top left to bottom right (Dec 3) */
 .press__list.is-armed .press__serif { opacity: 0; transform: translateY(-12px); }
 .press__list.is-armed.is-in .press__serif { opacity: 1; transform: none; transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 55ms); }
+
+/* Home: horizontal three-generation timeline (Dec 3, replaces the photos and Paul card) */
+.htl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; position: relative; }
+.htl::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: var(--rule); }
+.htl__item { position: relative; padding-top: 40px; }
+.htl__item::before { content: ""; position: absolute; left: 0; top: 0; width: 15px; height: 15px; border-radius: 50%; background: var(--paper); border: 2px solid var(--brand-blue); box-sizing: border-box; }
+.htl__item:last-child::before { background: var(--brand-blue); }
+.htl__year { display: block; font-family: var(--serif); font-size: 44px; line-height: 1.1; color: var(--brand-blue); }
+.htl__title { display: block; margin-top: 10px; font-size: 19px; font-weight: 600; color: var(--navy); }
+.htl__text { display: block; margin-top: 8px; font-size: 16px; line-height: 1.55; color: var(--muted); max-width: 34ch; }
+@media (max-width: 760px) {
+  .htl { grid-template-columns: 1fr; gap: 32px; padding-left: 32px; }
+  .htl::before { left: 7px; right: auto; top: 8px; bottom: 8px; width: 1px; height: auto; }
+  .htl__item { padding-top: 0; }
+  .htl__item::before { left: -32px; top: 12px; }
+  .htl__year { font-size: 36px; }
+}
