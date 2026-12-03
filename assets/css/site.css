@@ -677,3 +677,7 @@ em { font-style: italic; }
 }
 
 .btn-row--center { justify-content: center; }
+
+/* Podcast page: hero fills the screen above the footer (Dec 3) */
+.podcast-hero { min-height: max(380px, calc(100vh - 380px)); display: flex; align-items: center; }
+.podcast-hero > .wrap { width: 100%; }

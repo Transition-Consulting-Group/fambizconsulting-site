@@ -59,11 +59,9 @@
 /feed                                                        /                     302
 /feed/*                                                      /                     302
 
-# Insights and Podcast pages are on hold until their content is ready (302 = temporary).
+# Insights page is on hold until their content is ready (302 = temporary).
 /insights/*                                                  /                     302
 /insights                                                    /                     302
-/podcast/*                                                   /                     302
-/podcast                                                     /                     302
 
 # Old WordPress archive pages
 /category/*                                                  /                     302
