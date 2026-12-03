@@ -651,4 +651,4 @@ em { font-style: italic; }
 /* As seen in: national, family business, and regional outlets on their own rows (Dec 3) */
 .press__break { flex-basis: 100%; height: 0; }
 .press__list { max-width: 1240px; }
-@media (max-width: 1023px) { .press__break { display: none; } }
+@media (max-width: 1099px) { .press__break { display: none; } }
