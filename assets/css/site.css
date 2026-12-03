@@ -596,3 +596,16 @@ em { font-style: italic; }
 .pa-group__price .price__amount { font-size: 44px; }
 .pa-group__price-text { font-family: var(--serif); font-size: 30px; line-height: 1.2; color: var(--navy); }
 .pa-group .btn { align-self: flex-start; }
+
+/* Resources landing page */
+.res-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; }
+.res-card { display: flex; flex-direction: column; gap: 12px; padding: 32px; background: var(--paper-raised); border: 1px solid var(--rule); border-top: 4px solid var(--navy); border-radius: var(--radius); color: var(--ink); text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
+.res-card:hover, .res-card:focus-visible { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(2, 32, 58, .10); }
+.res-card:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.res-card__icon { width: 56px; height: 56px; border-radius: 50%; background: var(--navy); color: var(--sky-2); display: grid; place-items: center; }
+.res-card__icon svg { width: 28px; height: 28px; }
+.res-card__tag { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); font-weight: 600; margin-top: 8px; }
+.res-card__title { font-family: var(--serif); font-size: 26px; line-height: 1.2; color: var(--navy); }
+.res-card__text { font-size: 16px; line-height: 1.6; color: var(--muted); }
+.res-card__more { margin-top: auto; padding-top: 8px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); }
+@media (prefers-reduced-motion: reduce) { .res-card { transition: none; } .res-card:hover { transform: none; } }
