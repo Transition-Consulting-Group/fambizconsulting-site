@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Inter:wght@400;500;600&amp;family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=59">
+<link rel="stylesheet" href="/assets/css/site.css?v=60">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -149,6 +149,21 @@
   var topic = new URLSearchParams(location.search).get('topic');
   var sel = document.getElementById('topic');
   if (topic && sel) { for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === topic) sel.selectedIndex = i; }
+})();
+</script>
+<script>
+(function () {
+  var list = document.querySelector('.press__list');
+  if (!list || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var names = [].slice.call(list.querySelectorAll('.press__serif'));
+  names.forEach(function (n, i) { n.style.setProperty('--i', i); });
+  list.classList.add('is-armed');
+  var io = new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting) return;
+    io.disconnect();
+    list.classList.add('is-in');
+  }, { threshold: 0.3 });
+  io.observe(list);
 })();
 </script>
 </body>
