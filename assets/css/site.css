@@ -673,3 +673,5 @@ em { font-style: italic; }
   .htl__item::before { left: -32px; top: 12px; }
   .htl__year { font-size: 36px; }
 }
+
+.btn-row--center { justify-content: center; }
