@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Inter:wght@400;500;600&amp;family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=60">
+<link rel="stylesheet" href="/assets/css/site.css?v=61">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -241,14 +241,15 @@
 </script>
 <script>
 (function () {
+  function playIn(el, fn) { void el.offsetWidth; requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-in'); if (fn) fn(); }); }); }
   var grids = [].slice.call(document.querySelectorAll('.tiles--animated'));
   if (!grids.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   grids.forEach(function (g) { g.classList.add('is-armed'); });
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
-      var g = e.target; io.unobserve(g); g.classList.add('is-in');
-      setTimeout(function () { g.classList.add('is-done'); }, 1200);
+      var g = e.target; io.unobserve(g);
+      playIn(g, function () { setTimeout(function () { g.classList.add('is-done'); }, 1200); });
     });
   }, { threshold: 0.2 });
   grids.forEach(function (g) { io.observe(g); });
@@ -256,6 +257,7 @@
 </script>
 <script>
 (function () {
+  function playIn(el, fn) { void el.offsetWidth; requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-in'); if (fn) fn(); }); }); }
   var box = document.querySelector('.stats--count');
   if (!box || !('IntersectionObserver' in window) || !window.requestAnimationFrame || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var nums = [].slice.call(box.querySelectorAll('[data-count]'));
@@ -286,14 +288,14 @@
   var io = new IntersectionObserver(function (es) {
     if (!es[0].isIntersecting) return;
     io.disconnect();
-    box.classList.add('is-in');
-    nums.forEach(function (n, i) { count(n, 250 + i * 200); });
+    playIn(box, function () { nums.forEach(function (n, i) { count(n, 250 + i * 200); }); });
   }, { threshold: 0.5 });
   io.observe(box);
 })();
 </script>
 <script>
 (function () {
+  function playIn(el, fn) { void el.offsetWidth; requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-in'); if (fn) fn(); }); }); }
   var list = document.querySelector('.press__list');
   if (!list || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var names = [].slice.call(list.querySelectorAll('.press__serif'));
@@ -302,7 +304,7 @@
   var io = new IntersectionObserver(function (es) {
     if (!es[0].isIntersecting) return;
     io.disconnect();
-    list.classList.add('is-in');
+    playIn(list);
   }, { threshold: 0.3 });
   io.observe(list);
 })();
