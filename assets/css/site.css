@@ -633,7 +633,9 @@ em { font-style: italic; }
 .wheel__nodes a:is(:hover, :focus-visible) .wi-b2 { transform: translate(1.4px, 1.2px); }
 .wheel__nodes li:nth-child(2) a:is(:hover, :focus-visible) .wi-shaft { transform: scaleX(1.45); }
 .wheel__nodes li:nth-child(2) a:is(:hover, :focus-visible) .wi-head { transform: translateX(5.9px); }
-.wheel__nodes li:nth-child(3) a:is(:hover, :focus-visible) .wi-head { transform: translate(3px, -3px); }
+.wheel__icon .wi-tread { transform-origin: 24px 9px; vector-effect: non-scaling-stroke; }
+.wheel__nodes li:nth-child(3) a:is(:hover, :focus-visible) .wi-tread { transform: scaleX(2.4); }
+.wheel__nodes li:nth-child(3) a:is(:hover, :focus-visible) .wi-head { transform: translateX(7px); }
 .wheel__nodes a:is(:hover, :focus-visible) .wi-flag { animation: wi-wave .9s ease-in-out; }
 .wheel__nodes a:is(:hover, :focus-visible) .wi-roof { transform: translateY(-3.2px) scale(1.06); }
 .wheel__nodes a:is(:hover, :focus-visible) .wi-needle { transform: rotate(30deg); }
