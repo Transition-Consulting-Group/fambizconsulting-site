@@ -613,3 +613,10 @@ em { font-style: italic; }
 /* Logo walls without cards (Dec 3) */
 .logo-wall { gap: 28px 40px; }
 .logo-wall li, .logo-wall--compact li { background: none; border: 0; border-radius: 0; padding: 8px 0; }
+
+/* Logo walls: centre a short last row (Dec 3) */
+.logo-wall { --cols: 6; --col-gap: 40px; display: flex; flex-wrap: wrap; justify-content: center; column-gap: var(--col-gap); }
+.logo-wall li { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--col-gap)) / var(--cols)); min-width: 0; }
+@media (max-width: 1100px) { .logo-wall { --cols: 4; } }
+@media (max-width: 760px) { .logo-wall { --cols: 3; --col-gap: 28px; } }
+@media (max-width: 560px) { .logo-wall { --cols: 2; --col-gap: 20px; } }
