@@ -351,10 +351,10 @@
   if (svg) {
     var paths = [].slice.call(svg.querySelectorAll('.mrm-anim__s'));
     var labs = [].slice.call(svg.querySelectorAll('.mrm-anim__labs text'));
-    var starts = { 1: 4.95, 2: 5.45, 3: 5.9, 4: 6.3 }, count = { 1: 0, 2: 0, 3: 0, 4: 0 };
+    var starts = { 1: 3.45, 2: 3.95, 3: 4.4, 4: 4.8 }, count = { 1: 0, 2: 0, 3: 0, 4: 0 };
     labs.forEach(function (el) { var n = el.getAttribute('data-n'); el._t0 = starts[n] + 0.08 * count[n]++; });
     var replay = document.querySelector('.mrm-replay');
-    var END = 7.2, t0 = null, raf = null;
+    var END = 5.7, t0 = null, raf = null;
     function shape(i, e, ang) {
       var A = G.A[i], B = G.B[i], out = new Array(A.length), r = ang * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
       for (var j = 0; j < A.length; j += 2) {
@@ -364,7 +364,7 @@
       return out;
     }
     function render(t) {
-      var e = eio(seg(t, 0.9, 4.8)), ang = -42 * eio(seg(t, 0.1, 4.8)), glass = eio(seg(t, 1.1, 3.8));
+      var e = eio(seg(t, 0.6, 3.3)), ang = -42 * eio(seg(t, 0.1, 3.3)), glass = eio(seg(t, 0.8, 2.6));
       var pulse = 1 + 0.014 * Math.sin(t * 2.1) * (1 - e);
       paths.forEach(function (p, i) {
         p.setAttribute('d', d(shape(i, e, ang)));
