@@ -783,3 +783,7 @@ em { font-style: italic; }
   .mrm-anim-code[data-n="3"], .mrm-map-code[data-n="3"] { font-size: 24px; letter-spacing: .02em; }
   .mrm-anim-code[data-n="4"], .mrm-map-code[data-n="4"] { font-size: 36px; }
 }
+/* Service names sit on exactly two lines in every grid (Dec 4) */
+.tile__title { white-space: nowrap; }
+.tiles:not(.tiles--3x2) .tile { padding-left: 16px; padding-right: 16px; }
+.tiles:not(.tiles--3x2) .tile__title { font-size: 17px; }
