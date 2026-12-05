@@ -650,14 +650,7 @@ em { font-style: italic; }
 .stats--count.is-armed.is-in .stat:nth-child(2), .stats--count.is-armed.is-in .stat:nth-child(2) .stat__num { transition-delay: .2s; }
 .stats--count.is-armed.is-in .stat:nth-child(3), .stats--count.is-armed.is-in .stat:nth-child(3) .stat__num { transition-delay: .4s; }
 
-/* As seen in: national, family business, and regional outlets on their own rows (Dec 3) */
-.press__break { flex-basis: 100%; height: 0; }
-.press__list { max-width: 1240px; }
-@media (max-width: 1023px) { .press__break { display: none; } }
 
-/* As seen in: names drop in one by one, top left to bottom right (Dec 3) */
-.press__list.is-armed .press__serif { opacity: 0; transform: translateY(-12px); }
-.press__list.is-armed.is-in .press__serif { opacity: 1; transform: none; transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 55ms); }
 
 /* Home: horizontal three-generation timeline (Dec 3, replaces the photos and Paul card) */
 .htl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; position: relative; }
@@ -787,3 +780,20 @@ em { font-style: italic; }
 .tile__title { white-space: nowrap; }
 .tiles:not(.tiles--3x2) .tile { padding-left: 16px; padding-right: 16px; }
 .tiles:not(.tiles--3x2) .tile__title { font-size: 17px; }
+
+/* As seen in: one line that scrolls around and around (Dec 4) */
+.press__head { display: flex; align-items: center; gap: 8px; }
+.press__list { list-style: none; margin: 0; padding: 0; }
+.press__marquee { width: 100%; }
+.press__marquee.is-running { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.press__track { display: flex; width: max-content; animation: press-scroll 60s linear infinite; }
+.press__marquee.is-running .press__list { flex-wrap: nowrap; max-width: none; gap: 0; }
+.press__marquee.is-running .press__serif { display: inline-flex; align-items: center; }
+.press__marquee.is-running .press__serif::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--rule); margin: 0 28px; }
+.press__marquee:hover .press__track, .press__marquee.is-paused .press__track { animation-play-state: paused; }
+@keyframes press-scroll { to { transform: translateX(-50%); } }
+.press__pause { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); opacity: .7; cursor: pointer; }
+.press__pause:hover, .press__pause:focus-visible { opacity: 1; color: var(--navy); }
+.press__pause:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.press__pause .i-play, .press__pause.is-paused .i-pause { display: none; }
+.press__pause.is-paused .i-play { display: block; }

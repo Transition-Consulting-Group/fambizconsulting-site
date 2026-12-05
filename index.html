@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Inter:wght@400;500;600&amp;family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=73">
+<link rel="stylesheet" href="/assets/css/site.css?v=74">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -58,32 +58,23 @@
 </section>
 <section class="press" aria-label="Media coverage">
 <div class="wrap">
-<span class="press__label">As seen in</span>
-<div class="press__list">
-<span class="press__serif">The Wall Street Journal</span>
-<span class="press__serif">The New York Times</span>
-<span class="press__serif">CNBC</span>
-<span class="press__serif">Inc.</span>
-<span class="press__serif">USA Today</span>
-<span class="press__serif">Fast Company</span>
-<span class="press__break" aria-hidden="true"></span>
-<span class="press__serif">Family Business Magazine</span>
-<span class="press__serif">FamilyBusiness.org</span>
-<span class="press__serif">FFI Practitioner</span>
-<span class="press__serif">Family Office Review</span>
-<span class="press__break" aria-hidden="true"></span>
-<span class="press__serif">On Boards Podcast</span>
-<span class="press__serif">Oppen Coaching Conversations</span>
-<span class="press__serif">The Enlightened Family Business Podcast</span>
-<span class="press__break" aria-hidden="true"></span>
-<span class="press__serif">Boston Business Journal</span>
-<span class="press__serif">Providence Business News</span>
-<span class="press__serif">MetroWest Daily News</span>
-<span class="press__serif">Boston Voyager</span>
-<span class="press__break" aria-hidden="true"></span>
-<span class="press__serif">The Columbus Dispatch</span>
-<span class="press__serif">The Palm Beach Post</span>
-<span class="press__serif">Deseret News</span>
+<div class="press__head"><span class="press__label">As seen in</span><button type="button" class="press__pause" data-press-pause aria-label="Pause the list" hidden><svg class="i-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.5"/></svg><svg class="i-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button></div>
+<div class="press__marquee" data-marquee>
+<ul class="press__list">
+<li class="press__serif">The Wall Street Journal</li>
+<li class="press__serif">The New York Times</li>
+<li class="press__serif">CNBC</li>
+<li class="press__serif">Inc.</li>
+<li class="press__serif">USA Today</li>
+<li class="press__serif">Fast Company</li>
+<li class="press__serif">Family Business Magazine</li>
+<li class="press__serif">FamilyBusiness.org</li>
+<li class="press__serif">FFI Practitioner</li>
+<li class="press__serif">Family Office Review</li>
+<li class="press__serif">On Boards Podcast</li>
+<li class="press__serif">The Enlightened Family Business Podcast</li>
+<li class="press__serif">Boston Business Journal</li>
+</ul>
 </div>
 </div>
 </section>
@@ -309,22 +300,6 @@
 <script>
 (function () {
   function playIn(el, fn) { void el.offsetWidth; requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-in'); if (fn) fn(); }); }); }
-  var list = document.querySelector('.press__list');
-  if (!list || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var names = [].slice.call(list.querySelectorAll('.press__serif'));
-  names.forEach(function (n, i) { n.style.setProperty('--i', i); });
-  list.classList.add('is-armed');
-  var io = new IntersectionObserver(function (es) {
-    if (!es[0].isIntersecting) return;
-    io.disconnect();
-    playIn(list);
-  }, { threshold: 0.3 });
-  io.observe(list);
-})();
-</script>
-<script>
-(function () {
-  function playIn(el, fn) { void el.offsetWidth; requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-in'); if (fn) fn(); }); }); }
   var tl = document.querySelector('.htl');
   if (!tl || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   tl.classList.add('is-armed');
@@ -396,6 +371,26 @@
     }
   }
 
+})();
+</script>
+<script>
+(function () {
+  var box = document.querySelector('[data-marquee]');
+  if (!box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var list = box.querySelector('.press__list'), copy = list.cloneNode(true), btn = document.querySelector('[data-press-pause]');
+  copy.setAttribute('aria-hidden', 'true');
+  var track = document.createElement('div'); track.className = 'press__track';
+  list.parentNode.insertBefore(track, list); track.appendChild(list); track.appendChild(copy);
+  box.classList.add('is-running');
+  function speed() { track.style.animationDuration = (list.getBoundingClientRect().width / 45).toFixed(1) + 's'; }
+  speed(); window.addEventListener('resize', speed);
+  if (btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      var p = box.classList.toggle('is-paused'); btn.classList.toggle('is-paused', p);
+      btn.setAttribute('aria-label', p ? 'Play the list' : 'Pause the list');
+    });
+  }
 })();
 </script>
 </body>
