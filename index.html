@@ -58,7 +58,7 @@
 </section>
 <section class="press" aria-label="Media coverage">
 <div class="wrap">
-<div class="press__head"><span class="press__label">As seen in</span><button type="button" class="press__pause" data-press-pause aria-label="Pause the list" hidden><svg class="i-pause" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.5"/></svg><svg class="i-play" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button></div>
+<div class="press__head"><span class="press__label">As seen in</span></div>
 <div class="press__marquee" data-marquee>
 <ul class="press__list">
 <li class="press__serif">The Wall Street Journal</li>
@@ -377,20 +377,13 @@
 (function () {
   var box = document.querySelector('[data-marquee]');
   if (!box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var list = box.querySelector('.press__list'), copy = list.cloneNode(true), btn = document.querySelector('[data-press-pause]');
+  var list = box.querySelector('.press__list'), copy = list.cloneNode(true);
   copy.setAttribute('aria-hidden', 'true');
   var track = document.createElement('div'); track.className = 'press__track';
   list.parentNode.insertBefore(track, list); track.appendChild(list); track.appendChild(copy);
   box.classList.add('is-running');
-  function speed() { track.style.animationDuration = (list.getBoundingClientRect().width / 45).toFixed(1) + 's'; }
+  function speed() { track.style.animationDuration = (list.getBoundingClientRect().width / 32).toFixed(1) + 's'; }
   speed(); window.addEventListener('resize', speed);
-  if (btn) {
-    btn.hidden = false;
-    btn.addEventListener('click', function () {
-      var p = box.classList.toggle('is-paused'); btn.classList.toggle('is-paused', p);
-      btn.setAttribute('aria-label', p ? 'Play the list' : 'Pause the list');
-    });
-  }
 })();
 </script>
 </body>
