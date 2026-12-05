@@ -21,29 +21,36 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Inter:wght@400;500;600&amp;family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<link rel="stylesheet" href="/assets/css/site.css?v=72">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap">
-<a class="lockup" href="/" aria-label="Transition Consulting Group, home"><img src="/assets/img/tcg-mark.svg?v=2" alt="" width="56" height="56"><span class="lockup__text"><span class="lockup__name">Transition Consulting Group</span><span class="lockup__tag">A family business working with family businesses</span></span></a>
+<a class="lockup" href="/"><img src="/assets/img/tcg-mark.svg?v=2" alt="" width="56" height="56"><span class="lockup__text"><span class="lockup__name">Transition Consulting Group</span><span class="lockup__tag">A family business working with family businesses</span></span><span class="sr-only"> (home)</span></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
 <nav class="nav" id="site-nav" aria-label="Main">
-<a href="/services/">Services</a>
-<a href="/peer-alliance/">The Peer Alliance</a>
-<a href="/about/" aria-current="page">About</a>
-<a href="/speaking-media/">Speaking &amp; Media</a>
+<div class="nav-item has-sub"><a href="/services/">Our Services</a><div class="nav-sub"><a href="/how-we-work/">How We Work</a><span class="nav-sub__divider" aria-hidden="true"></span><a href="/services/communication/">Strengthening Family Communication</a><a href="/services/conflict/">Navigating Family Conflict</a><a href="/services/succession/">Preparing for Succession</a><a href="/services/leadership/">Developing Confident Leadership</a><a href="/services/governance/">Building Effective Governance</a><a href="/services/strategy/">Aligning on Strategy</a></div></div>
+<a href="/peergroups/">Peer Groups</a>
+<div class="nav-item has-sub"><a href="/resources/">Resources</a><div class="nav-sub"><a href="/health-check/">Family Business Health Check</a><a href="/multi-roles-model/">The Multi-Roles Model</a><a href="/book/">Our Book</a><a href="/podcast/">Our Podcast</a><a href="/speaking-media/">Speaking &amp; Media</a></div></div>
+<div class="nav-item has-sub"><a href="/about/" aria-current="page">About Us</a><div class="nav-sub"><a href="/about/" aria-current="page">Our Story</a><a href="/about/team/">Our Family</a><a href="/about/clients/">Clients &amp; Testimonials</a></div></div>
 <a class="btn btn--solid" href="/contact/">Schedule a conversation</a>
 </nav>
 </div>
 </header>
 <main id="main">
 <section class="page-hero bg-navy">
-<div class="wrap">
+<div class="wrap page-hero--split">
+<div class="page-hero__copy">
 <p class="kicker">Our story</p>
 <h1 class="h1">A family business that helps other family businesses.</h1>
 <p class="lede">We have lived the family business from the inside. Paul founded TCG in 1991, David leads it today, and Adam brings the next generation&#8217;s view.</p>
+</div>
+<div class="timeline" aria-label="Three generations">
+<div class="timeline__row"><span class="timeline__year">1991</span><span><span class="timeline__title">Paul founds TCG</span><span class="timeline__text">Drawing on two decades in his own family&#8217;s business.</span></span></div>
+<div class="timeline__row"><span class="timeline__year">2009</span><span><span class="timeline__title">Father and son</span><span class="timeline__text">Paul and David relaunch TCG as a father-son practice. Paul retires in 2018; David leads the firm.</span></span></div>
+<div class="timeline__row"><span class="timeline__year">2026</span><span><span class="timeline__title">Adam continues the legacy</span><span class="timeline__text">TCG now works coast to coast from Framingham, MA and Santa Barbara, CA.</span></span></div>
+</div>
 </div>
 </section>
 <section class="section">
@@ -56,15 +63,6 @@
 </div>
 </section>
 <section class="section bg-mist">
-<div class="wrap">
-<div class="timeline" style="border-color:var(--rule);max-width:760px">
-<div class="timeline__row" style="border-color:var(--rule)"><span class="timeline__year" style="color:var(--blue)">1991</span><span><span class="timeline__title" style="color:var(--navy)">Paul founds TCG</span><span class="timeline__text" style="color:var(--muted)">Drawing on two decades in his own family&#8217;s business.</span></span></div>
-<div class="timeline__row" style="border-color:var(--rule)"><span class="timeline__year" style="color:var(--blue)">2009</span><span><span class="timeline__title" style="color:var(--navy)">Father and son</span><span class="timeline__text" style="color:var(--muted)">Paul and David relaunch TCG as a father-son practice. Paul retires in 2018; David leads the firm.</span></span></div>
-<div class="timeline__row"><span class="timeline__year" style="color:var(--blue)">2026</span><span><span class="timeline__title" style="color:var(--navy)">The third generation</span><span class="timeline__text" style="color:var(--muted)">Adam joins, and TCG works coast to coast from Framingham, MA and Santa Barbara, CA.</span></span></div>
-</div>
-</div>
-</section>
-<section class="section">
 <div class="wrap split">
 <div class="stack"><h2 class="h2">How we think about the work</h2></div>
 <div class="prose">
@@ -76,16 +74,16 @@
 <section class="wide-photo"><img src="/assets/img/david-adam-side-by-side.jpg" alt="David and Adam Karofsky standing side by side by a lake" loading="lazy" width="1800" height="1201"></section>
 <section class="section">
 <div class="wrap panels">
-<div class="panel"><h3 class="h3">Meet the team</h3><p class="muted">David, Adam, and Paul as founder.</p><a class="text-link" href="/about/team/">Our team</a></div>
-<div class="panel"><h3 class="h3">Clients and testimonials</h3><p class="muted">Families we&#8217;ve worked with, some for more than 15 years.</p><a class="text-link" href="/about/clients/">Read their words</a></div>
-<div class="panel"><h3 class="h3">Refer a family</h3><p class="muted">Attorneys, accountants and wealth advisors bring us in when a client&#8217;s question is really a family question.</p><a class="text-link" href="/contact/?topic=referral">Refer a family</a></div>
+<div class="panel"><h3 class="h3">Meet our family</h3><p class="muted">Paul, our founder. David, our current leader. And Adam, our next generation.</p><a class="text-link" href="/about/team/">Our family</a></div>
+<div class="panel"><h3 class="h3">Clients and testimonials</h3><p class="muted">Families we&#8217;ve worked with, some for more than 20 years.</p><a class="text-link" href="/about/clients/">Read their words</a></div>
+<div class="panel"><h3 class="h3">Refer a family</h3><p class="muted">Attorneys, accountants, and wealth advisors bring us in when a client&#8217;s question is really a family question.</p><a class="text-link" href="/contact/?topic=referral">Refer a family</a></div>
 </div>
 </section>
 <section class="closing bg-deep">
 <div class="wrap">
-<h2>Meet the team.</h2>
+<h2>Meet our family.</h2>
 <p>Talk with David or Adam about what your family is facing.</p>
-<div class="btn-row"><a class="btn btn--light" href="/about/team/">Meet the team</a><a class="btn btn--ghost" href="/contact/">Schedule a conversation</a></div>
+<div class="btn-row"><a class="btn btn--light" href="/about/team/">Meet Our Family</a><a class="btn btn--ghost" href="/contact/">Schedule a conversation</a></div>
 </div>
 </section>
 </main>
@@ -101,8 +99,10 @@
 <nav aria-label="Footer">
 <a href="/how-we-work/">How we work</a>
 <a href="/about/clients/">Clients</a>
-<a href="/book/">The book</a>
+<a href="/book/">Our Book</a>
+<a href="/health-check/">Health Check</a>
 <a href="/contact/">Contact</a>
+<a href="/privacy/">Privacy</a>
 </nav>
 </div>
 </div>
@@ -122,6 +122,20 @@
   var topic = new URLSearchParams(location.search).get('topic');
   var sel = document.getElementById('topic');
   if (topic && sel) { for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === topic) sel.selectedIndex = i; }
+})();
+</script>
+<script>
+(function () {
+  function playIn(el, fn) { void el.offsetWidth; requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-in'); if (fn) fn(); }); }); }
+  var tl = document.querySelector('.timeline');
+  if (!tl || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  tl.classList.add('is-armed');
+  var io = new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting) return;
+    io.disconnect();
+    playIn(tl);
+  }, { threshold: 0.3 });
+  io.observe(tl);
 })();
 </script>
 </body>
