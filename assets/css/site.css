@@ -797,3 +797,6 @@ em { font-style: italic; }
 .press__pause:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .press__pause .i-play, .press__pause.is-paused .i-pause { display: none; }
 .press__pause.is-paused .i-play { display: block; }
+
+/* Home Peer Alliance band: a slightly larger label (Dec 5) */
+.kicker--lg { font-size: 17px; letter-spacing: 0.16em; }
