@@ -800,3 +800,8 @@ em { font-style: italic; }
 
 /* Home Peer Alliance band: a slightly larger label (Dec 5) */
 .kicker--lg { font-size: 17px; letter-spacing: 0.16em; }
+
+/* How We Work: Multi-Roles Model section (Dec 5) */
+.mrm-hww { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
+.mrm-hww .prose p { margin: 0 0 14px; }
+@media (max-width: 900px) { .mrm-hww { grid-template-columns: 1fr; gap: 32px; } }
