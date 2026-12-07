@@ -72,8 +72,8 @@
 # Old blog posts (243, from the old post-sitemap.xml). Since Dec 7, 2026 they go to the Articles page (301),
 # or straight to the matching article where one exists. Peer-group posts go to The Peer Alliance.
 /father-and-son-team-offer-dual-generation-approach-to-family-business-consulting /articles/            301
-/case-studies-in-good-governance                             /articles/            301
-/family-vacation-house-rules-2                               /articles/            301
+/case-studies-in-good-governance                             /articles/good-governance-case-studies/ 301
+/family-vacation-house-rules-2                               /articles/family-vacation-house-rules/ 301
 /when-youve-been-asked-to-join-the-family-business           /articles/            301
 /a-part-time-commitment-is-not-a-life-sentence               /articles/            301
 /gaining-credibility-in-the-family-business-2                /articles/            301
@@ -155,7 +155,7 @@
 /entitlement-on-steroids                                     /articles/entitlement/ 301
 /how-to-bring-in-the-next-generation                         /articles/            301
 /the-importance-of-estate-planning-in-2012                   /articles/            301
-/family-vacation-house-rules                                 /articles/            301
+/family-vacation-house-rules                                 /articles/family-vacation-house-rules/ 301
 /the-senior-generation-and-next-generation-working-effectively-2 /articles/            301
 /legal-harborside-event-%e2%80%a2-thoughts-from-the-karofskys /articles/            301
 /video-blog-fridays-sustaining-the-family-business           /articles/            301
@@ -289,7 +289,7 @@
 /walking-the-walk-talking-the-talk-five-best-practices-for-families-running-a-business-together /articles/five-best-practices/ 301
 /david-karofsky-recognized-by-ffi-for-outstanding-achievements /articles/            301
 /reinforce-someone-something-significant                     /articles/            301
-/giving-back-responsibility-family-enterprise                /articles/            301
+/giving-back-responsibility-family-enterprise                /articles/giving-back/ 301
 /conceptual-thinking-is-here-to-stay                         /articles/            301
 /bringing-a-non-family-ceo-into-a-family-business-when-its-the-right-thing-to-do-and-how-to-do-it-effectively /articles/            301
 /video-blog-fridays-vol-13-%e2%80%a2-does-punctuality-really-matter /articles/            301
