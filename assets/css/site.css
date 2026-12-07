@@ -862,3 +862,7 @@ em { font-style: italic; }
 .art-ring { display: block; width: 100%; max-width: 280px; height: auto; margin: 0 auto; }
 .art-ring text { font: 700 13px var(--sans); fill: #fff; letter-spacing: .02em; }
 .art-ring .art-ring__mid { font: 400 20px var(--serif); fill: var(--c); letter-spacing: 0; }
+.art-quote { margin: 0 0 1.25em; padding: 4px 0 4px 22px; border-left: 3px solid var(--sky-3); font-family: var(--serif); font-size: 20px; line-height: 1.55; color: var(--navy); }
+.art-quote p { margin: 0; }
+.art-body blockquote.art-quote { font-size: 20px; max-width: none; color: var(--navy); }
+.art-body blockquote.art-quote p { font-size: inherit; line-height: 1.55; }
