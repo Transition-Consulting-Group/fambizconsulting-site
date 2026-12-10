@@ -21,19 +21,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Inter:wght@400;500;600&amp;family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<link rel="stylesheet" href="/assets/css/site.css?v=82">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap">
-<a class="lockup" href="/" aria-label="Transition Consulting Group, home"><img src="/assets/img/tcg-mark.svg?v=2" alt="" width="56" height="56"><span class="lockup__text"><span class="lockup__name">Transition Consulting Group</span><span class="lockup__tag">A family business working with family businesses</span></span></a>
+<a class="lockup" href="/"><img src="/assets/img/tcg-mark.svg?v=2" alt="" width="56" height="56"><span class="lockup__text"><span class="lockup__name">Transition Consulting Group</span><span class="lockup__tag">A family business working with family businesses</span></span><span class="sr-only"> (home)</span></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
 <nav class="nav" id="site-nav" aria-label="Main">
-<a href="/services/">Services</a>
-<a href="/peer-alliance/">The Peer Alliance</a>
-<a href="/about/">About</a>
-<a href="/speaking-media/">Speaking &amp; Media</a>
+<div class="nav-item has-sub"><a href="/services/">Our Services</a><div class="nav-sub"><a href="/how-we-work/">How We Work</a><span class="nav-sub__divider" aria-hidden="true"></span><a href="/services/communication/">Strengthening Family Communication</a><a href="/services/conflict/">Navigating Family Conflict</a><a href="/services/succession/">Preparing for Ownership Succession</a><a href="/services/leadership/">Guiding Leadership Transitions</a><a href="/services/governance/">Building Effective Governance</a><a href="/services/strategy/">Developing a Strategic Vision</a></div></div>
+<a href="/peergroups/">Peer Groups</a>
+<div class="nav-item has-sub"><a href="/resources/">Resources</a><div class="nav-sub"><a href="/health-check/">Family Business Health Check</a><a href="/multi-roles-model/">The Multi-Roles Model</a><a href="/articles/">Articles</a><a href="/book/">Our Book</a><a href="/podcast/">Our Podcast</a><a href="/speaking-media/">Speaking &amp; Media</a></div></div>
+<div class="nav-item has-sub"><a href="/about/">About Us</a><div class="nav-sub"><a href="/about/">Our Story</a><a href="/about/team/">Our Family</a><a href="/about/clients/">Clients &amp; Testimonials</a><a href="/contact/" aria-current="page">Contact Us</a></div></div>
 <a class="btn btn--solid" href="/contact/">Schedule a conversation</a>
 </nav>
 </div>
@@ -48,7 +48,7 @@
 </section>
 <section class="section">
 <div class="wrap split">
-<form class="form" name="inquiry" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+<form class="form" name="inquiry" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true">
 <input type="hidden" name="form-name" value="inquiry">
 <p class="hidden-field"><label>Leave this empty <input name="bot-field"></label></p>
 <div class="row-2">
@@ -60,24 +60,27 @@
 <div><label for="topic">What can we help with?</label>
 <select id="topic" name="topic">
 <option value="consulting">Consulting for my family business</option>
-<option value="peer-alliance">The Peer Alliance</option>
+<option value="peer-alliance">The Peer Alliance: Current &amp; Emerging Leaders</option>
+<option value="peer-alliance-next-gen">The Peer Alliance: Next-Gen group</option>
 <option value="referral">Referring a family</option>
 <option value="speaking">Speaking or media</option>
 <option value="other">Something else</option>
 </select></div>
 </div>
-<div><label for="message">Tell us a little about your situation</label><textarea id="message" name="message" required></textarea><p class="hint">Everything you share stays confidential. Your message goes to both David and Adam.</p></div>
+<div><label for="message">Tell us a little about your situation</label><textarea id="message" name="message" required></textarea><p class="hint">Everything you share stays confidential. See our <a href="/privacy/">privacy policy</a>.</p></div>
+<div class="form-captcha" data-netlify-recaptcha="true"></div>
 <button class="btn btn--solid" type="submit">Send</button>
 </form>
 <div class="stack-lg">
 <div class="contacts">
-<div class="contact-card"><p class="contact-card__name">David Karofsky</p><p class="muted">Framingham, MA</p><p><a href="tel:+16176997899">(617) 699-7899</a></p><p><a href="mailto:David@FamBizConsulting.com">David@FamBizConsulting.com</a></p></div>
-<div class="contact-card"><p class="contact-card__name">Adam Karofsky</p><p class="muted">Santa Barbara, CA</p><p><a href="tel:+15083085591">(508) 308-5591</a></p><p><a href="mailto:Adam@FamBizConsulting.com">Adam@FamBizConsulting.com</a></p></div>
+<div class="contact-card"><p class="contact-card__name">David Karofsky</p><p><a href="tel:+16176997899">(617) 699-7899</a></p><p><a href="mailto:David@FamBizConsulting.com">David@FamBizConsulting.com</a></p></div>
+<div class="contact-card"><p class="contact-card__name">Adam Karofsky</p><p><a href="tel:+15083085591">(508) 308-5591</a></p><p><a href="mailto:Adam@FamBizConsulting.com">Adam@FamBizConsulting.com</a></p></div>
 </div>
 <div class="panel">
 <h2 class="h3">Refer a family</h2>
-<p class="muted">Attorneys, accountants and wealth advisors: if a client&#8217;s question is really a family question, call or email David or Adam directly, or choose &#8220;Referring a family&#8221; in the form.</p>
+<p class="muted">Attorneys, accountants, and wealth advisors: if a client&#8217;s question is really a family question, call or email David or Adam directly, or choose &#8220;Referring a family&#8221; in the form.</p>
 </div>
+<p class="muted small">Not ready to talk yet? <a href="/health-check/">Take the Family Business Health Check</a>.</p>
 </div>
 </div>
 </section>
@@ -94,8 +97,10 @@
 <nav aria-label="Footer">
 <a href="/how-we-work/">How we work</a>
 <a href="/about/clients/">Clients</a>
-<a href="/book/">The book</a>
+<a href="/book/">Our Book</a>
+<a href="/health-check/">Health Check</a>
 <a href="/contact/">Contact</a>
+<a href="/privacy/">Privacy</a>
 </nav>
 </div>
 </div>
