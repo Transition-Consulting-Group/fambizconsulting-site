@@ -1,3 +1,6 @@
+# Build scripts and source data for Claude (see _tools/README.md): never served
+/_tools/*   /404.html   404!
+
 # Old WordPress URLs -> new pages (301 = permanent). Netlify reads this file automatically.
 # Consulting services
 /family-business-consulting-services                                                   /services/                                         301

@@ -66,3 +66,6 @@ Until then, `/insights/`, `/health-check/` and `/podcast/` (and the old blog add
 3. At GoDaddy, change only the website DNS records (the `A` record for `@` and the `CNAME` for `www`) to the values Netlify gives you. Do not touch the `MX`, `TXT` or other email records.
 4. Check that email still arrives, then test a few old addresses to confirm the redirects.
 5. Keep the GoDaddy hosting plan until everything has run cleanly for a few weeks.
+
+## Build scripts
+The `_tools/` folder holds the scripts and source data earlier Claude chats used to build and check pages (articles, the Multi-Roles Model page, PDF exports, accessibility checks). It is not served on the site (`_redirects` returns 404). See `_tools/README.md`.
