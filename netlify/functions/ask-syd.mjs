@@ -30,7 +30,9 @@ export function check(messages) {
 export function tidy(text) {
   const contact = text.includes('[[CONTACT]]');
   const links = [];
-  const clean = text.replaceAll('[[CONTACT]]', '').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, path) => {
+  const clean = text
+    // The marker belongs on its own line; if it lands inside a sentence, keep the sentence readable.
+    .replace(/^[ \t]*\[\[CONTACT\]\][ \t]*$/gm, '').replace(/([.!?])[ \t]*\[\[CONTACT\]\]/g, '$1').replaceAll('[[CONTACT]]', 'use the details below').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, path) => {
     if (PATHS.has(path) && !links.some((l) => l.path === path)) links.push({ label, path });
     return `\u0001${label}\u0001`;
   });
