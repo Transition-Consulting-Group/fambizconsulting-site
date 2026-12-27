@@ -26,7 +26,7 @@ def shell(title, desc, canon, main, script=''):
     s = s.replace('<a href="/resources/">Resources</a>', '<a href="/resources/" aria-current="page">Resources</a>', 1)
     s = s.replace('<a href="/articles/">Articles</a>', '<a href="/articles/" aria-current="page">Articles</a>', 1)
     if script:
-        s = s.replace('</body>', script + '\n</body>')
+        s = s.replace('<script src="/assets/js/ask-syd.js', script + '\n<script src="/assets/js/ask-syd.js')
     return s
 
 def plain(t):

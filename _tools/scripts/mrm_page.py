@@ -249,7 +249,7 @@ s = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) +
 s = s.replace('https://fambizconsulting.com/privacy/', 'https://fambizconsulting.com/multi-roles-model/')
 s = re.sub(r'<main id="main">.*?</main>', lambda m: main, s, flags=re.S)
 s = s.replace(' aria-current="page"', '')
-s = s.replace('</body>', script)
+s = s.replace('<script src="/assets/js/ask-syd.js', script.replace('</body>', '') + '<script src="/assets/js/ask-syd.js')
 os.makedirs('multi-roles-model', exist_ok=True)
 open('multi-roles-model/index.html', 'w').write(s)
 
