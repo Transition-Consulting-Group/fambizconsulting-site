@@ -48,7 +48,7 @@
 </section>
 <section class="section">
 <div class="wrap split">
-<form class="form" name="inquiry" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true">
+<form class="form" name="inquiry" method="POST" action="/forms/send.php">
 <input type="hidden" name="form-name" value="inquiry">
 <p class="hidden-field"><label>Leave this empty <input name="bot-field"></label></p>
 <div class="row-2">
@@ -68,7 +68,7 @@
 </select></div>
 </div>
 <div><label for="message">Tell us a little about your situation</label><textarea id="message" name="message" required></textarea><p class="hint">Everything you share stays confidential. See our <a href="/privacy/">privacy policy</a>.</p></div>
-<div class="form-captcha" data-netlify-recaptcha="true"></div>
+<div class="form-captcha"><div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div></div>
 <button class="btn btn--solid" type="submit">Send</button>
 </form>
 <div class="stack-lg">
@@ -122,6 +122,8 @@
   if (topic && sel) { for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === topic) sel.selectedIndex = i; }
 })();
 </script>
+<script src="/assets/js/forms.js?v=1" defer></script>
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
 <script src="/assets/js/ask-syd.js?v=1" defer></script>
 </body>
 </html>

@@ -1,10 +1,10 @@
 /* Ask Syd chat window. Answers come from /api/ask-syd (netlify/functions/ask-syd.mjs). */
 (function () {
   'use strict';
-  // Syd stays hidden on the live site until LIVE is true (set it once TCG's Claude Console key is in Netlify).
+  // Syd stays hidden everywhere except the Netlify preview until LIVE is true.
+  // Before turning him on, /api/ask-syd needs a version that runs on GoDaddy, with TCG's own Claude Console key.
   var LIVE = false;
-  var LIVE_HOSTS = ['fambizconsulting.com', 'www.fambizconsulting.com', 'fambizconsulting-site.netlify.app'];
-  if (!LIVE && LIVE_HOSTS.indexOf(location.hostname) !== -1) return;
+  if (!LIVE && !/--fambizconsulting-site\.netlify\.app$/.test(location.hostname)) return;
 
   var STARTERS = ['When should we start planning for succession?', 'What’s fair when only some of our children work in the business?', 'What is the Multi-Roles Model?', 'How does TCG work with families?'];
   var WHO = { q: 'Who was Syd?', a: { paras: ['Syd was Adam Karofsky’s great-grandfather. He ran Northeastern Wallpaper, a family business founded by his mother-in-law, and later passed it to his son, Paul Karofsky.', 'Paul sold the business in 1988 and founded TCG in 1991. Today, his son David and grandson Adam carry on that work with other families.', 'I share Syd’s name, but I’m an AI, so I don’t speak for him.'], links: [{ label: 'Our Story', path: '/about/' }, { label: 'Our Family', path: '/about/team/' }] } };
