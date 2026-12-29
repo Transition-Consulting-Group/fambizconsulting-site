@@ -8,9 +8,9 @@ FEATURED = 'hope-not-a-promise'
 TOPICS = ['Succession', 'Communication', 'Governance', 'Next Generation', 'Strategy']
 SERVICE = {
     'Succession': ('/services/succession/', 'Preparing for Ownership Succession', 'Ownership transfer, leadership handoffs, and a plan the whole family understands.'),
-    'Communication': ('/services/communication/', 'Strengthening Family Communication', 'Clearer conversations about the business, before problems harden.'),
-    'Governance': ('/services/governance/', 'Building Effective Governance', 'Family meetings, councils, boards, and a clear way to decide.'),
-    'Next Generation': ('/services/leadership/', 'Guiding Leadership Transitions', 'Clear paths in for the next generation, and leaders ready to take hold.'),
+    'Communication': ('/services/communication/', 'Strengthening Family Communication', 'Create clearer conversations about the future of the business, before challenges arise.'),
+    'Governance': ('/services/governance/', 'Building Effective Governance', 'Design the appropriate level of governance and oversight, including boards, family councils, and family meetings.'),
+    'Next Generation': ('/services/leadership/', 'Guiding Leadership Transitions', 'Build alignment on the rising generation to take hold and the leading generation to let go.'),
     'Strategy': ('/services/strategy/', 'Developing a Strategic Vision', 'A shared direction for the business that the owners can stand behind.'),
 }
 SRC = open('privacy/index.html').read()
@@ -100,7 +100,7 @@ index_main = f'''<main id="main">
 <section class="closing bg-deep">
 <div class="wrap">
 <h2>Facing one of these situations?</h2>
-<p>A confidential first call with David or Adam. No commitment, just a clearer view of what your family is facing.</p>
+<p>A confidential first call with David and Adam. No commitment, just a clearer view of what your family is facing.</p>
 <div class="btn-row"><a class="btn btn--light" href="/contact/">Schedule a conversation</a><a class="btn btn--ghost" href="/health-check/">Take the Family Business Health Check</a></div>
 </div>
 </section>
@@ -226,7 +226,7 @@ for a in ARTS:
 <section class="closing bg-deep">
 <div class="wrap">
 <h2>Start with a conversation.</h2>
-<p>A confidential first call with David or Adam. No commitment, just a clearer view of what your family is facing.</p>
+<p>A confidential first call with TCG. No commitment, just a clearer view of the opportunities facing your family business.</p>
 <div class="btn-row"><a class="btn btn--light" href="/contact/">Schedule a conversation</a><a class="btn btn--ghost" href="/health-check/">Take the Family Business Health Check</a></div>
 </div>
 </section>
