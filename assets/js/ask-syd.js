@@ -28,7 +28,8 @@
   }
   function mark() { return el('img', { src: '/assets/img/tcg-mark-reverse.svg?v=2', alt: '', width: '42', height: '42' }); }
 
-  // The button sits in the header beside "Schedule a conversation"; on small screens it floats at the bottom right.
+  // The button sits in the header beside "Schedule a conversation" and stays at the top right as the page scrolls;
+  // on small screens it floats at the bottom right. The slot holds its place in the header.
   var launch = el('button', { type: 'button', class: 'syd-launch', 'aria-expanded': 'false', 'aria-controls': 'syd', text: 'Ask Syd AI', on: function () { if (panel.hidden) open(); else close(); } });
   var again = el('button', { type: 'button', class: 'syd__again', text: 'Start over', on: function () { run++; busy = false; log = []; save(); draw(); input.focus(); } });
   var body = el('div', { class: 'syd__body', tabindex: '0', role: 'log', 'aria-label': 'Conversation with Syd' });
@@ -42,7 +43,8 @@
       el('button', { type: 'button', class: 'syd__close', 'aria-label': 'Close chat', on: close }, [icon('M4 4l12 12M16 4L4 16')])]),
     body,
     el('div', { class: 'syd__foot' }, [form, el('button', { type: 'button', class: 'syd__link', text: 'Talk to David or Adam', on: human }), note])]);
-  (document.querySelector('.site-header .wrap') || document.body).appendChild(launch); document.body.appendChild(panel);
+  var slot = el('div', { class: 'syd-slot' }, [launch]);
+  (document.querySelector('.site-header .wrap') || document.body).appendChild(slot); document.body.appendChild(panel);
   document.documentElement.classList.add('has-syd'); // makes room for the button
 
   var phone = window.matchMedia('(max-width: 600px)');
@@ -52,10 +54,21 @@
     document.documentElement.classList.toggle('syd-open', on);
   }
   if (phone.addEventListener) phone.addEventListener('change', setInert);
+  var small = window.matchMedia('(max-width: 780px)');
+  function follow() {
+    var r = slot.getBoundingClientRect(), on = !small.matches && r.top < 16;
+    if (on && !launch.classList.contains('is-floating')) { slot.style.width = launch.getBoundingClientRect().width + 'px'; slot.style.height = launch.offsetHeight + 'px'; r = slot.getBoundingClientRect(); }
+    if (!on) slot.style.width = slot.style.height = '';
+    launch.classList.toggle('is-floating', on);
+    launch.style.right = on ? document.documentElement.clientWidth - r.right + 'px' : '';
+  }
+  window.addEventListener('scroll', follow, { passive: true });
+  window.addEventListener('resize', function () { launch.classList.remove('is-floating'); slot.style.width = slot.style.height = ''; follow(); });
+  follow();
   // Opens just under the header button and lines up with its right edge.
   function place() {
     var b = launch.getBoundingClientRect();
-    if (getComputedStyle(launch).position === 'fixed') b = { bottom: window.innerHeight - 774, right: document.documentElement.clientWidth - 16 };
+    if (small.matches) b = { bottom: window.innerHeight - 774, right: document.documentElement.clientWidth - 16 };
     panel.style.setProperty('--syd-top', Math.max(16, Math.round(b.bottom + 14)) + 'px');
     panel.style.setProperty('--syd-right', Math.max(16, Math.round(document.documentElement.clientWidth - b.right)) + 'px');
   }
