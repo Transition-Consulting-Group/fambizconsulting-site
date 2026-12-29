@@ -7,16 +7,29 @@ import { SYSTEM, PATHS } from '../syd/prompt.mjs';
 
 const MAX_QUESTIONS = 12, MAX_Q = 800, MAX_A = 4000;
 const env = (k) => process.env[k];
+// TCG's Claude Console workspace (an ID, not a secret). Keys linked to a person or service account must name it.
+const WORKSPACE = 'wrkspc_01VR1iJCwC5DByeySqStePU8';
 const reply = (status, body) => new Response(JSON.stringify(body), {
   status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
 });
 
 export function account(isProduction) {
-  if (env('SYD_ANTHROPIC_KEY')) return { key: env('SYD_ANTHROPIC_KEY'), base: 'https://api.anthropic.com' };
+  if (env('SYD_ANTHROPIC_KEY')) return { key: env('SYD_ANTHROPIC_KEY').trim(), base: 'https://api.anthropic.com', workspace: env('SYD_WORKSPACE_ID') || WORKSPACE };
   if (!isProduction && env('ANTHROPIC_API_KEY') && env('ANTHROPIC_BASE_URL')) {
     return { key: env('ANTHROPIC_API_KEY'), base: env('ANTHROPIC_BASE_URL').replace(/\/$/, '') };
   }
   return null;
+}
+
+// Describes the saved key's shape for setup problems (previews only). Never reveals its characters.
+export function keyShape(k) {
+  const notes = [];
+  if (!k.startsWith('sk-ant-')) notes.push('does not start with sk-ant-');
+  if ((k.match(/sk-ant-/g) || []).length > 1) notes.push('contains the key more than once');
+  if (/\.\.\.|…|\*|•/.test(k) || k.length < 60) notes.push('is a shortened copy');
+  if (/\s/.test(k)) notes.push('has a space or line break inside');
+  if (/[^\w\s.…*•-]/.test(k)) notes.push('has unexpected characters');
+  return notes.length ? ` (the saved key ${notes.join(' and ')})` : ' (the saved key has the right shape)';
 }
 
 export function check(messages) {
@@ -54,13 +67,15 @@ export default async (req, context) => {
   const problem = check(messages);
   if (problem) return reply(400, { error: problem });
 
-  const acct = account(context?.deploy?.context === 'production');
+  const isProduction = context?.deploy?.context === 'production';
+  const acct = account(isProduction);
   if (!acct) return reply(503, { error: 'off' });
 
   try {
     const r = await fetch(acct.base + '/v1/messages', {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-api-key': acct.key, 'anthropic-version': '2023-06-01' },
+      headers: { 'content-type': 'application/json', 'x-api-key': acct.key, 'anthropic-version': '2023-06-01',
+        ...(acct.workspace && { 'anthropic-workspace-id': acct.workspace }) },
       signal: AbortSignal.timeout(28000),
       body: JSON.stringify({
         model: env('SYD_MODEL') || 'claude-haiku-5-5',
@@ -73,7 +88,8 @@ export default async (req, context) => {
     if (!r.ok) {
       const e = await r.json().catch(() => ({}));
       console.error('ask-syd upstream', r.status, e?.error?.type || '');
-      return reply(502, { error: 'upstream' });
+      // Previews also say why, to make setup problems quick to find.
+      return reply(502, { error: 'upstream', ...(!isProduction && { reason: `${r.status} ${e?.error?.type || ''}: ${e?.error?.message || ''}`.slice(0, 300) + keyShape(acct.key) }) });
     }
     const data = await r.json();
     const u = data.usage || {};
@@ -83,7 +99,7 @@ export default async (req, context) => {
     if (!out.paras.length || data.stop_reason === 'refusal') {
       return reply(200, { paras: ['I can’t help with that one here, but David and Adam would be glad to talk.'], links: [], contact: true });
     }
-    return reply(200, out);
+    return reply(200, isProduction ? out : { ...out, usage: u }); // previews include token counts, for checking cost
   } catch (e) {
     console.error('ask-syd failed', e?.name || 'error');
     return reply(502, { error: 'upstream' });
