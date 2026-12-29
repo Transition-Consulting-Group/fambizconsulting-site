@@ -6,7 +6,6 @@
 import { SYSTEM, PATHS } from '../syd/prompt.mjs';
 
 const MAX_QUESTIONS = 30, MAX_Q = 800, MAX_A = 4000;
-const COMPARE = ['claude-haiku-5-5', 'claude-sonnet-5-6'];
 const env = (k) => process.env[k];
 // TCG's Claude Console workspace (an ID, not a secret). Keys linked to a person or service account must name it.
 const WORKSPACE = 'wrkspc_01VR1iJCwC5DByeySqStePU8';
@@ -63,8 +62,8 @@ export default async (req, context) => {
 
   const raw = await req.text();
   if (raw.length > 160000) return reply(413, { error: 'long' });
-  let messages, model;
-  try { ({ messages, model } = JSON.parse(raw)); } catch { return reply(400, { error: 'bad' }); }
+  let messages;
+  try { messages = JSON.parse(raw).messages; } catch { return reply(400, { error: 'bad' }); }
   const problem = check(messages);
   if (problem) return reply(400, { error: problem });
 
@@ -79,8 +78,7 @@ export default async (req, context) => {
         ...(acct.workspace && { 'anthropic-workspace-id': acct.workspace }) },
       signal: AbortSignal.timeout(28000),
       body: JSON.stringify({
-        // Previews can name another model, to compare answers side by side. The live site ignores it.
-        model: (!isProduction && COMPARE.includes(model) && model) || env('SYD_MODEL') || 'claude-haiku-5-5',
+        model: env('SYD_MODEL') || 'claude-sonnet-5-6',
         max_tokens: 2000,
         output_config: { effort: 'low' },
         system: [{ type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } }],
@@ -101,7 +99,7 @@ export default async (req, context) => {
     if (!out.paras.length || data.stop_reason === 'refusal') {
       return reply(200, { paras: ['I can’t help with that one here, but David and Adam would be glad to talk.'], links: [], contact: true });
     }
-    return reply(200, isProduction ? out : { ...out, usage: u }); // previews include token counts, for checking cost
+    return reply(200, isProduction ? out : { ...out, usage: u, model: data.model }); // previews include token counts, for checking cost
   } catch (e) {
     console.error('ask-syd failed', e?.name || 'error');
     return reply(502, { error: 'upstream' });
