@@ -30,8 +30,8 @@
   }
   function mark() { return el('img', { src: '/assets/img/tcg-mark-reverse.svg?v=2', alt: '', width: '42', height: '42' }); }
 
-  var launch = el('button', { type: 'button', class: 'syd-launch', 'aria-expanded': 'false', 'aria-controls': 'syd', on: open }, [
-    mark(), el('span', {}, [el('span', { class: 'syd-launch__name', text: 'Ask Syd' }), el('span', { class: 'syd-launch__tag', text: ' - The Family Business AI' })])]);
+  // The button sits in the header beside "Schedule a conversation"; on small screens it floats at the bottom right.
+  var launch = el('button', { type: 'button', class: 'syd-launch', 'aria-expanded': 'false', 'aria-controls': 'syd', text: 'Ask Syd AI', on: function () { if (panel.hidden) open(); else close(); } });
   var again = el('button', { type: 'button', class: 'syd__again', text: 'Start over', on: function () { run++; busy = false; log = []; save(); draw(); input.focus(); } });
   var body = el('div', { class: 'syd__body', tabindex: '0', role: 'log', 'aria-label': 'Conversation with Syd' });
   var input = el('input', { type: 'text', id: 'syd-q', maxlength: '800', autocomplete: 'off', placeholder: 'Ask Syd a question' });
@@ -44,8 +44,8 @@
       el('button', { type: 'button', class: 'syd__close', 'aria-label': 'Close chat', on: close }, [icon('M4 4l12 12M16 4L4 16')])]),
     body,
     el('div', { class: 'syd__foot' }, [form, el('button', { type: 'button', class: 'syd__link', text: 'Talk to David or Adam', on: human }), note])]);
-  document.body.appendChild(launch); document.body.appendChild(panel);
-  document.documentElement.classList.add('has-syd'); // leaves room under the footer for the button
+  (document.querySelector('.site-header .wrap') || document.body).appendChild(launch); document.body.appendChild(panel);
+  document.documentElement.classList.add('has-syd'); // makes room for the button
 
   var phone = window.matchMedia('(max-width: 600px)');
   function setInert() {
@@ -54,11 +54,17 @@
     document.documentElement.classList.toggle('syd-open', on);
   }
   if (phone.addEventListener) phone.addEventListener('change', setInert);
-  function open() { panel.hidden = false; launch.hidden = true; launch.setAttribute('aria-expanded', 'true'); setInert(); draw(); (phone.matches ? panel.querySelector('.syd__close') : input).focus(); }
-  function close() { panel.hidden = true; launch.hidden = false; launch.setAttribute('aria-expanded', 'false'); setInert(); launch.focus(); }
+  // Opens just under the header button and lines up with its right edge.
+  function place() {
+    var b = launch.getBoundingClientRect();
+    if (getComputedStyle(launch).position === 'fixed') b = { bottom: window.innerHeight - 774, right: document.documentElement.clientWidth - 16 };
+    panel.style.setProperty('--syd-top', Math.max(16, Math.round(b.bottom + 14)) + 'px');
+    panel.style.setProperty('--syd-right', Math.max(16, Math.round(document.documentElement.clientWidth - b.right)) + 'px');
+  }
+  window.addEventListener('resize', function () { if (!panel.hidden) place(); });
+  function open() { place(); panel.hidden = false; launch.setAttribute('aria-expanded', 'true'); setInert(); draw(); (phone.matches ? panel.querySelector('.syd__close') : input).focus(); }
+  function close() { panel.hidden = true; launch.setAttribute('aria-expanded', 'false'); setInert(); launch.focus({ preventScroll: true }); }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) close(); });
-  function compact() { launch.classList.toggle('is-compact', window.scrollY > 240); }
-  window.addEventListener('scroll', compact, { passive: true }); compact();
 
   function card() {
     function person(name, tel, shown, mail) {

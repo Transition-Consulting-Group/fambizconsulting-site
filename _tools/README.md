@@ -23,7 +23,7 @@ This folder is **not part of the website**. `_redirects` returns a 404 for any `
 ## Checks
 - `scripts/axe_all.py`: accessibility check (WCAG 2.1 AA) on every page; needs the local server; takes several minutes.
 - `scripts/audit.py`: internal link check against the pages and `_redirects`.
-- `scripts/measure.py`, `scripts/menu_check.py`: header and menu measurements with the real fonts (the menu must stay on one line down to 971px wide).
+- `scripts/measure.py`, `scripts/menu_check.py`: header and menu measurements with the real fonts (the menu must stay on one line down to 1091px wide).
 - `scripts/share_test.py`: tests the article Share menu and prints an article to PDF.
 
 ## Reference only: do not re-run
