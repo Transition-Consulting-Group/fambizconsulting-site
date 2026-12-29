@@ -20,7 +20,7 @@ Syd's rules live only in `netlify/syd/prompt.mjs`, so the preview and GoDaddy al
 ## Putting it on GoDaddy
 1. On a private test address: upload the contents of `godaddy-site.zip`, including `.htaccess`, which file managers hide by default.
 2. The account owner copies `tcg-config.sample.php` above the public folder as `tcg-config.php` and fills it in. The sender must be a real mailbox or alias on our domain, and the domain's single SPF record must allow GoDaddy's servers (merge, never add a second record).
-3. Replace Google's test site key in `contact/index.html` and `health-check/index.html` with the real one. Its allowed domains must include the test address and fambizconsulting.com. `build.py` warns while the test key is in place.
+3. The real reCAPTCHA site key is in `contact/index.html` and `health-check/index.html` (Dec 29). It is allowed on fambizconsulting.com and its subdomains; a test address on any other domain must be added to the key in Google first. `build.py` warns if Google's test key comes back.
 4. Confirm PHP is 7.4 or later with curl and mbstring. Send real test submissions (ask first) and check the spam folder.
 5. At launch, once https works on the domain, remove the `#` from the launch-step lines in `htaccess.py`, rebuild, and upload.
 
