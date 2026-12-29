@@ -53,16 +53,16 @@ ROLES = {
     "G": ("Independent director", "An independent director or advisor with no family tie, no ownership, and no management role. Independents bring an outside view the family can&#8217;t give itself."),
     "M": ("Non-family employee", "A non-family employee or executive. They want a fair, professional place to work, clear expectations, and a path to advance on merit."),
     "FO": ("Family owner", "Family members who own shares but don&#8217;t work in the business or sit on the board. They often ask about dividends, information, and whether their voice counts."),
-    "FG": ("Family member in governance", "Family members who serve on the board or family council without owning shares or working in the business, often representing the wider family."),
+    "FG": ("Family governance member", "Family members who serve on the board or family council without owning shares or working in the business, often representing the wider family."),
     "FM": ("Family employee", "Family members who work in the business but don&#8217;t own shares. They may wonder how pay, promotion, and future ownership will be decided."),
     "OG": ("Owner on the board", "Non-family owners who sit on the board, such as an investor with a board seat."),
     "OM": ("Owner in management", "Non-family managers who own shares, often key executives with equity."),
     "GM": ("Executive on the board", "Non-family executives who also sit on the board, such as a CEO from outside the family."),
     "FOG": ("Family owner on the board", "Family owners who sit on the board but don&#8217;t work in the business. They oversee management for all the owners, then see the results at family gatherings."),
     "FOM": ("Family owner in the business", "Family owners who work in the business but aren&#8217;t on the board. They live the business every day and own a piece of it, but don&#8217;t oversee it."),
-    "FGM": ("Family leader in training", "Family members who work in the business and serve on the board without owning shares yet, often members of the rising generation being prepared to lead."),
+    "FGM": ("Family employee on the board", "Family members who work in the business and serve on the board without owning shares yet, often members of the rising generation being prepared to lead."),
     "OGM": ("Owner, director, and executive", "Non-family owners who serve on the board and in management."),
-    "FOGM": ("All four roles", "Someone who is family, owner, director, and manager at once, often the founder or the senior-generation leader. They hold the most influence and the hardest job: knowing which role they are speaking from at any moment."),
+    "FOGM": ("All four roles", "Someone who is family, owner, director, and manager at once, often the founder or the leading-generation leader. They hold the most influence and the hardest job: knowing which role they are speaking from at any moment."),
 }
 
 main = f'''<main id="main">
@@ -139,7 +139,7 @@ main = f'''<main id="main">
 <section class="closing bg-deep">
 <div class="wrap">
 <h2>See where your family stands.</h2>
-<p>Our free Health Check gives you a quick read on your family, business, ownership, and governance. Or start with a confidential conversation with David or Adam.</p>
+<p>Our free Health Check gives you a quick read on your family, business, ownership, and governance. Or start with a confidential conversation with David and Adam.</p>
 <div class="btn-row"><a class="btn btn--light" href="/health-check/">Take the Family Business Health Check</a><a class="btn btn--ghost" href="/contact/">Schedule a conversation</a></div>
 </div>
 </section>

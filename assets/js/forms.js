@@ -20,7 +20,7 @@
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
         .then(function (r) { return r.json(); })
         .then(function (d) { if (d.ok) location.href = d.redirect; else fail(d.message); })
-        .catch(function () { fail('Your message was not sent. Please check your connection and try again, or use the contact details at the bottom of this page.'); });
+        .catch(function () { fail('Your message was not sent. Please check your connection and try again, or use the details on our Contact page.'); });
     });
   });
 })();

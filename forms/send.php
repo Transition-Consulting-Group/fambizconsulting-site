@@ -46,7 +46,7 @@ const STATEMENTS = [
         'The business has a formally documented and communicated strategic plan.',
         'The future of leadership is clear, including who will lead, when the transition will occur, and how it will occur.',
         'The next generation has, or is developing, the capabilities and leadership skills needed to run the business.',
-        'The senior generation is emotionally and practically ready to “let go” of day-to-day control.',
+        'The leading generation is emotionally and practically ready to “let go” of day-to-day control.',
     ],
     'ownership' => [
         'Ownership and management are aligned on the vision and future direction of the business.',
@@ -63,7 +63,7 @@ const STATEMENTS = [
         'We have clear criteria for Board membership (skills, experience, independence, and family representation).',
     ],
 ];
-const FALLBACK = 'Please try again, or call or email us using the contact details at the bottom of our website.';
+const FALLBACK = 'Please try again, or call or email us using the details on our Contact page.';
 
 function wants_json(): bool
 {
