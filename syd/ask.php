@@ -17,7 +17,7 @@ const MAX_QUESTIONS = 30;       // in one conversation
 const MAX_QUESTION = 800;       // characters
 const MAX_ANSWER = 4000;
 const PER_MINUTE = 10;          // from one visitor
-const PER_DAY = 2000;           // from everyone together; change with 'syd_daily_limit' in tcg-config.php
+const PER_DAY = 200;            // from everyone together; change with 'syd_daily_limit' in tcg-config.php
 const WORKSPACE = 'wrkspc_01VR1iJCwC5DByeySqStePU8'; // TCG's Claude Console workspace: an ID, not a secret
 
 function reply(int $status, array $body): void
@@ -176,7 +176,7 @@ if (!allow(hash_hmac('sha256', 'everyone', $key), max(1, (int) ($c['syd_daily_li
 define('TCG_SYD', true);
 $k = require __DIR__ . '/knowledge.php';
 $payload = json_encode([
-    'model' => (string) ($c['syd_model'] ?? 'claude-haiku-5-5'),
+    'model' => (string) ($c['syd_model'] ?? 'claude-sonnet-5-6'),
     'max_tokens' => 2000,
     'output_config' => ['effort' => 'low'],
     // The rules and site text are the same every time, so Claude reuses them between questions at a lower price.

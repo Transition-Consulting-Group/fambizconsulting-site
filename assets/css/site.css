@@ -979,6 +979,8 @@ em { font-style: italic; }
 .syd__starters .syd__icon { width: 18px; height: 18px; color: var(--blue); }
 .syd__you { align-self: flex-end; max-width: 84%; margin-top: 4px; padding: 10px 14px; border-radius: 12px 12px 2px 12px; background: var(--brand-blue); color: #fff; }
 .syd__answer { display: grid; gap: 10px; }
+.syd__answer ul { display: grid; gap: 8px; margin: 0; padding-left: 18px; list-style: disc; }
+.syd__answer li::marker { color: var(--blue, #0B4878); }
 .syd__who { font-size: 13.5px; font-weight: 600; color: var(--brand-blue); }
 .syd__wait { color: var(--muted); font-style: italic; }
 .syd__more { padding-top: 10px; border-top: 1px solid var(--rule); font-size: 14px; }

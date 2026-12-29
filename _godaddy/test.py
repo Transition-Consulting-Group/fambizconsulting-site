@@ -110,7 +110,7 @@ says('x'); clear(); s, d = syd([u('Hi')]); ok('Syd off without a key', s == 503 
 config(**K); says('Start **early**.\n\nSee [our model](/multi-roles-model/) — “soon”.\n\n[Succession](/services/succession/)\n[Bad](https://evil.test)\n[[CONTACT]]')
 clear(); s, d = syd([u('Größe “ok”?')]); ok('Syd answers', s == 200 and d == {'paras': ['Start early.', 'See our model — “soon”.'], 'links': [{'label': 'our model', 'path': '/multi-roles-model/'}, {'label': 'Succession', 'path': '/services/succession/'}], 'contact': True}, d)
 h, b = seen[-1]; h = {k.lower(): v for k, v in h.items()}
-ok('Claude request', h['x-api-key'] == 'sk-ant-test' and h['anthropic-workspace-id'].startswith('wrkspc_') and b['model'] == 'claude-haiku-5-5' and b['messages'] == [u('Größe “ok”?')] and b['system'][0]['cache_control'] == {'type': 'ephemeral'}, h)
+ok('Claude request', h['x-api-key'] == 'sk-ant-test' and h['anthropic-workspace-id'].startswith('wrkspc_') and b['model'] == 'claude-sonnet-5-6' and b['messages'] == [u('Größe “ok”?')] and b['system'][0]['cache_control'] == {'type': 'ephemeral'}, h)
 same = subprocess.run(['node', '--input-type=module', '-e', "import {SYSTEM} from './netlify/syd/prompt.mjs'; process.stdout.write(SYSTEM)"], capture_output=True, encoding='utf-8').stdout
 ok('same rules and site text as the preview', b['system'][0]['text'] == same and len(same) > 100000)
 # the same answers must come out of the preview's version
@@ -130,6 +130,10 @@ ok('refused questions never reach Claude', len(seen) == n0)
 clear(); ok('longest allowed question', syd([u('é' * 800)])[0] == 200); ok('30 long questions allowed', syd([u('“' * 800), a('“' * 4000)] * 29 + [u('c')])[0] == 200)
 clear(); R = [syd([u('a')])[0] for _ in range(11)]; ok('Syd: per minute', R == [200] * 10 + [429], R)
 clear(); config(**K, syd_daily_limit='3'); R = [syd([u('a')])[0] for _ in range(4)]; ok('Syd: daily limit', R == [200] * 3 + [503], R); config(**K)
+# With no limit in the settings file, 200 a day applies: start the day's count at 199, then ask twice.
+import hashlib, hmac
+clear(); f = '/tmp/tcg-syd-' + hmac.new(K['claude_key'].encode(), b'everyone', hashlib.sha256).hexdigest(); open(f, 'w').write(','.join([str(int(time.time()))] * 199)); shutil.chown(f, 'www-data', 'www-data')
+R = [syd([u('a')])[0] for _ in range(2)]; ok('Syd: 200 a day unless changed', R == [200, 503], R); clear()
 clear(); says('x'); claude['body']['stop_reason'] = 'refusal'; s, d = syd([u('a')]); ok('Syd: declined politely', s == 200 and d['contact'], d)
 clear(); claude.update(status=401, body={'error': {'type': 'authentication_error', 'message': 'invalid x-api-key'}}); s, d = syd([u('my secret question')]); ok('Syd: bad key', s == 502 and d == {'error': 'upstream'}, (s, d))
 clear(); config(claude_key='sk-ant-test', claude_url='http://127.0.0.1:1/'); ok('Syd: Claude unreachable', syd([u('a')])[0] == 502); config()
