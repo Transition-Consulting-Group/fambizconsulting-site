@@ -7,12 +7,14 @@ import { SYSTEM, PATHS } from '../syd/prompt.mjs';
 
 const MAX_QUESTIONS = 12, MAX_Q = 800, MAX_A = 4000;
 const env = (k) => process.env[k];
+// TCG's Claude Console workspace (an ID, not a secret). Keys linked to a person or service account must name it.
+const WORKSPACE = 'wrkspc_01VR1iJCwC5DByeySqStePU8';
 const reply = (status, body) => new Response(JSON.stringify(body), {
   status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
 });
 
 export function account(isProduction) {
-  if (env('SYD_ANTHROPIC_KEY')) return { key: env('SYD_ANTHROPIC_KEY'), base: 'https://api.anthropic.com' };
+  if (env('SYD_ANTHROPIC_KEY')) return { key: env('SYD_ANTHROPIC_KEY').trim(), base: 'https://api.anthropic.com', workspace: env('SYD_WORKSPACE_ID') || WORKSPACE };
   if (!isProduction && env('ANTHROPIC_API_KEY') && env('ANTHROPIC_BASE_URL')) {
     return { key: env('ANTHROPIC_API_KEY'), base: env('ANTHROPIC_BASE_URL').replace(/\/$/, '') };
   }
@@ -54,13 +56,15 @@ export default async (req, context) => {
   const problem = check(messages);
   if (problem) return reply(400, { error: problem });
 
-  const acct = account(context?.deploy?.context === 'production');
+  const isProduction = context?.deploy?.context === 'production';
+  const acct = account(isProduction);
   if (!acct) return reply(503, { error: 'off' });
 
   try {
     const r = await fetch(acct.base + '/v1/messages', {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-api-key': acct.key, 'anthropic-version': '2023-06-01' },
+      headers: { 'content-type': 'application/json', 'x-api-key': acct.key, 'anthropic-version': '2023-06-01',
+        ...(acct.workspace && { 'anthropic-workspace-id': acct.workspace }) },
       signal: AbortSignal.timeout(28000),
       body: JSON.stringify({
         model: env('SYD_MODEL') || 'claude-haiku-5-5',
@@ -73,7 +77,8 @@ export default async (req, context) => {
     if (!r.ok) {
       const e = await r.json().catch(() => ({}));
       console.error('ask-syd upstream', r.status, e?.error?.type || '');
-      return reply(502, { error: 'upstream' });
+      // Previews also say why, to make setup problems quick to find.
+      return reply(502, { error: 'upstream', ...(!isProduction && { reason: `${r.status} ${e?.error?.type || ''}: ${e?.error?.message || ''}`.slice(0, 300) }) });
     }
     const data = await r.json();
     const u = data.usage || {};
