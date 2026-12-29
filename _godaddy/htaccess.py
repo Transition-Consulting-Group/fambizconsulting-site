@@ -52,6 +52,10 @@ RewriteRule "^(_tools|_godaddy|netlify)(/|$)" - [R=404,L]
 RewriteRule "(^|/)\.(?!well-known(/|$))" - [R=404,L]
 RewriteRule "^(README\.md|netlify\.toml|_redirects|tcg-config.*)$" - [R=404,L]
 
+# Ask Syd. His rules and site text are used by ask.php only and never served.
+RewriteRule "^syd/knowledge\.php$" - [R=404,L]
+RewriteRule "^api/ask-syd/?$" "syd/ask.php" [L]
+
 # Real pages and files are served as they are.
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d

@@ -1,10 +1,12 @@
-/* Ask Syd chat window. Answers come from /api/ask-syd (netlify/functions/ask-syd.mjs). */
+/* Ask Syd chat window. Answers come from /api/ask-syd: syd/ask.php on GoDaddy, netlify/functions/ask-syd.mjs on the preview. */
 (function () {
   'use strict';
   // Syd stays hidden everywhere except the Netlify preview until LIVE is true.
-  // Before turning him on, /api/ask-syd needs a version that runs on GoDaddy, with TCG's own Claude Console key.
-  var LIVE = false;
-  if (!LIVE && !/--fambizconsulting-site\.netlify\.app$/.test(location.hostname)) return;
+  // To try him elsewhere first, open any page with ?syd=test at the end of its address; it lasts until the tab closes.
+  // Turn LIVE on only once claude_key is in tcg-config.php on GoDaddy and he has been tested there.
+  var LIVE = false, testing = /[?&]syd=test(&|$)/.test(location.search);
+  try { if (testing) sessionStorage.setItem('ask-syd-test', '1'); testing = testing || sessionStorage.getItem('ask-syd-test') === '1'; } catch (e) { /* private browsing */ }
+  if (!LIVE && !testing && !/--fambizconsulting-site\.netlify\.app$/.test(location.hostname)) return;
 
   var STARTERS = ['When should we start planning for succession?', 'What’s fair when only some of our children work in the business?', 'What is the Multi-Roles Model?', 'How does TCG work with families?'];
   var WHO = { q: 'Who was Syd?', a: { paras: ['Syd was Adam Karofsky’s great-grandfather. He ran Northeastern Wallpaper, a family business founded by his mother-in-law, and later passed it to his son, Paul Karofsky.', 'Paul sold the business in 1988 and founded TCG in 1991. Today, his son David and grandson Adam carry on that work with other families.', 'I share Syd’s name, but I’m an AI, so I don’t speak for him.'], links: [{ label: 'Our Story', path: '/about/' }, { label: 'Our Family', path: '/about/team/' }] } };

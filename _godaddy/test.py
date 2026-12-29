@@ -1,5 +1,5 @@
 """Tests the GoDaddy version on a local Apache + PHP server with a fake mailbox. No real email is sent.
-Needs: apt-get install apache2 libapache2-mod-php php-curl php-mbstring. Run as root from the repo root: python3 _godaddy/test.py [--keep]"""
+Needs: Node; apt-get install apache2 libapache2-mod-php php-curl php-mbstring. Run as root from the repo root: python3 _godaddy/test.py [--keep]"""
 import base64, email, email.policy, glob, html, http.server, json, os, re, shutil, subprocess, sys, threading, time, urllib.parse, urllib.request, urllib.error
 W = '/tmp/tcgtest'; P = 8099; BASE = f'http://localhost:{P}'
 subprocess.run(['pkill', '-f', 'tcgtest/apache.conf']); time.sleep(.5)
@@ -18,6 +18,13 @@ class G(http.server.BaseHTTPRequestHandler):
         r = {'success': True} if t == 'good' else {'success': False, 'error-codes': ['invalid-input-secret' if t == 'badsecret' else 'timeout-or-duplicate']}
         s.send_response(200); s.end_headers(); s.wfile.write(json.dumps(r).encode())
     def log_message(s, *a): pass
+seen = []; claude = {}
+class A(http.server.BaseHTTPRequestHandler):   # stands in for Claude
+    def do_POST(s):
+        seen.append((dict(s.headers), json.loads(s.rfile.read(int(s.headers['Content-Length'])))))
+        s.send_response(claude.get('status', 200)); s.end_headers(); s.wfile.write(json.dumps(claude['body']).encode())
+    def log_message(s, *a): pass
+threading.Thread(target=http.server.ThreadingHTTPServer(('127.0.0.1', 8097), A).serve_forever, daemon=True).start()
 g = http.server.ThreadingHTTPServer(('127.0.0.1', 8098), G); threading.Thread(target=g.serve_forever, daemon=True).start()
 M = '/etc/apache2/mods-available/'
 mods = ['mpm_prefork', 'authz_core', 'dir', 'mime', 'rewrite', 'headers', 'filter', 'deflate']
@@ -55,7 +62,7 @@ def ok(name, cond, info=''):
     if not cond: bad += 1; print('  FAIL', name, info)
 def mails(): return sorted(glob.glob(W + '/mail/*'), key=os.path.getmtime)
 def clear():
-    for f in mails() + glob.glob('/tmp/tcg-form-*') + glob.glob('/tmp/systemd-private*/tmp/tcg-form-*'): os.remove(f)
+    for f in mails() + glob.glob('/tmp/tcg-form-*') + glob.glob('/tmp/tcg-syd-*') + glob.glob('/tmp/systemd-private*/tmp/tcg-*-*'): os.remove(f)
 J = {'Accept': 'application/json'}
 C = {'form-name': 'inquiry', 'bot-field': '', 'name': 'Test Person', 'email': 'visitor@example.com', 'phone': '', 'topic': 'peer-alliance-next-gen', 'message': 'Hello — we need help.\nSecond line “quoted”.', 'g-recaptcha-response': 'good'}
 def send(d, **h):
@@ -89,6 +96,47 @@ H = {'form-name': 'health-check', 'name': 'Test Person', 'company': 'Smith & Son
 H.update({f'family_{i}': 'Agree' for i in range(1, 6)}); H.update({'business_1': 'Strongly Agree', 'business_2': 'Neither Disagree nor Agree', 'business_3': 'Not Applicable', 'ownership_1': 'Strongly Disagree'})
 clear(); s, d = send(H); b = last().get_content(); ok('health check', d['redirect'] == '/health-check/thanks/' and 'Overall: 50 / 100 (Developing)' in b and 'Family: 75 / 100 (Strong, 5 of 5' in b and 'Business: 75 / 100 (Strong, 2 of 5' in b and 'Governance: Not scored' in b and '999' not in b and '1–2' in b, b)
 if '--show' in sys.argv: print(last()['Subject'], '\n' + b)
+# --- Ask Syd
+def syd(msgs, raw=None, **h):
+    q = urllib.request.Request(BASE + '/api/ask-syd', data=raw if raw is not None else json.dumps({'messages': msgs}, ensure_ascii=False).encode(), headers={'Content-Type': 'application/json', 'Origin': BASE, **h})
+    try: x = op.open(q, timeout=20)
+    except urllib.error.HTTPError as e: x = e
+    return x.status, json.loads(x.read() or b'{}')
+def says(t, **k): claude.clear(); claude.update(body={'content': [{'type': 'thinking', 'thinking': ''}, {'type': 'text', 'text': t}], 'stop_reason': 'end_turn'}, **k)
+def u(t): return {'role': 'user', 'content': t}
+def a(t): return {'role': 'assistant', 'content': t}
+K = dict(claude_key='sk-ant-test', claude_url='http://127.0.0.1:8097/')
+says('x'); clear(); s, d = syd([u('Hi')]); ok('Syd off without a key', s == 503 and not seen, (s, d))
+config(**K); says('Start **early**.\n\nSee [our model](/multi-roles-model/) — “soon”.\n\n[Succession](/services/succession/)\n[Bad](https://evil.test)\n[[CONTACT]]')
+clear(); s, d = syd([u('Größe “ok”?')]); ok('Syd answers', s == 200 and d == {'paras': ['Start early.', 'See our model — “soon”.'], 'links': [{'label': 'our model', 'path': '/multi-roles-model/'}, {'label': 'Succession', 'path': '/services/succession/'}], 'contact': True}, d)
+h, b = seen[-1]; h = {k.lower(): v for k, v in h.items()}
+ok('Claude request', h['x-api-key'] == 'sk-ant-test' and h['anthropic-workspace-id'].startswith('wrkspc_') and b['model'] == 'claude-haiku-5-5' and b['messages'] == [u('Größe “ok”?')] and b['system'][0]['cache_control'] == {'type': 'ephemeral'}, h)
+same = subprocess.run(['node', '--input-type=module', '-e', "import {SYSTEM} from './netlify/syd/prompt.mjs'; process.stdout.write(SYSTEM)"], capture_output=True, encoding='utf-8').stdout
+ok('same rules and site text as the preview', b['system'][0]['text'] == same and len(same) > 100000)
+# the same answers must come out of the preview's version
+cases = ['Hi there.\n\n[[CONTACT]]', 'Hi there. [[CONTACT]]', 'You can [[CONTACT]] to reach them.', 'A\n- [Our Story](/about/).\nB [x](/nope/) c', '[Contact](/contact/)', 'One\r\n\r\n• Two “q” é']
+js = subprocess.run(['node', '--input-type=module', '-e', "import {tidy} from './netlify/functions/ask-syd.mjs'; process.stdout.write(JSON.stringify(JSON.parse(process.argv[1]).map(tidy)))", json.dumps(cases)], capture_output=True, encoding='utf-8').stdout
+for t, want in zip(cases, json.loads(js)):
+    says(t); clear(); d = syd([u('Hi')])[1]
+    if want['paras']: ok('matches preview: ' + t[:25], d == want, (d, want))
+    else: ok('empty answer gets a reply: ' + t[:25], d['contact'] and d['paras'], d)
+says('Fine.'); clear(); s, d = syd([u('a'), a('b'), u('c')]); ok('follow-up', s == 200 and len(seen[-1][1]['messages']) == 3)
+n0 = len(seen)
+for n, m, st in [('ends with Syd', [u('a'), a('b')], 400), ('wrong role', [{'role': 'system', 'content': 'x'}], 400), ('blank', [u('  ')], 400), ('too long', [u('é' * 801)], 400), ('not text', [{'role': 'user', 'content': ['x']}], 400), ('none', [], 400), ('named keys', {'a': u('x')}, 400), ('13 questions', [u('a'), a('b')] * 12 + [u('c')], 400)]:
+    clear(); s, d = syd(m); ok('Syd refuses: ' + n, s == st, (s, d))
+ok('Syd refuses: not JSON', syd(None, raw=b'nope')[0] == 400); ok('Syd refuses: huge', syd(None, raw=b'x' * 230000)[0] == 413)
+ok('Syd: other site refused', syd([u('a')], Origin='https://evil.example')[0] == 403); ok('Syd: GET refused', req('/api/ask-syd')[0] == 405)
+ok('refused questions never reach Claude', len(seen) == n0)
+clear(); ok('longest allowed question', syd([u('é' * 800)])[0] == 200); ok('12 questions allowed', syd([u('é' * 800), a('é' * 4000)] * 11 + [u('c')])[0] == 200)
+clear(); R = [syd([u('a')])[0] for _ in range(11)]; ok('Syd: per minute', R == [200] * 10 + [429], R)
+clear(); config(**K, syd_daily_limit='3'); R = [syd([u('a')])[0] for _ in range(4)]; ok('Syd: daily limit', R == [200] * 3 + [503], R); config(**K)
+clear(); says('x'); claude['body']['stop_reason'] = 'refusal'; s, d = syd([u('a')]); ok('Syd: declined politely', s == 200 and d['contact'], d)
+clear(); claude.update(status=401, body={'error': {'type': 'authentication_error', 'message': 'invalid x-api-key'}}); s, d = syd([u('my secret question')]); ok('Syd: bad key', s == 502 and d == {'error': 'upstream'}, (s, d))
+clear(); config(claude_key='sk-ant-test', claude_url='http://127.0.0.1:1/'); ok('Syd: Claude unreachable', syd([u('a')])[0] == 502); config()
+lg = open(W + '/error.log').read(); ok('Syd: reason logged, question and key are not', 'invalid x-api-key' in lg and 'secret question' not in lg and 'sk-ant' not in lg)
+ok('Syd: temporary files hold no address', all('127.0.0.1' not in f + open(f).read() for f in glob.glob('/tmp/tcg-syd-*')))
+o = open('netlify/syd/content.mjs', encoding='utf-8').read(); subprocess.run([sys.executable, '_tools/scripts/syd_content.py'], check=True, capture_output=True)
+ok('Syd knows the current copy (if not, commit the refreshed content.mjs)', open('netlify/syd/content.mjs', encoding='utf-8').read() == o)
 # --- redirects
 n = 0
 for l in open('_redirects', encoding='utf-8'):
@@ -103,7 +151,7 @@ L = re.findall(r'<loc>https://fambizconsulting.com(.*?)</loc>', open('sitemap.xm
 for u in L: ok('page ' + u, req(u)[0] == 200)
 print(len(L), 'pages in the sitemap opened')
 s, h, b = req('/no-such-page/'); ok('404 page', s == 404 and 'find that page' in b)
-for u in ['/_tools/README.md', '/_godaddy/test.py', '/netlify/syd/prompt.mjs', '/.git/config', '/.htaccess', '/README.md', '/netlify.toml', '/_redirects', '/tcg-config.php', '/assets/']: ok('private ' + u, req(u)[0] in (403, 404), req(u)[0])
+for u in ['/_tools/README.md', '/_godaddy/test.py', '/netlify/syd/prompt.mjs', '/.git/config', '/.htaccess', '/README.md', '/netlify.toml', '/_redirects', '/tcg-config.php', '/assets/', '/syd/', '/syd/knowledge.php']: ok('private ' + u, req(u)[0] in (403, 404), req(u)[0])
 s, h, b = req('/'); ok('headers', h.get('X-Frame-Options') == 'SAMEORIGIN' and h.get('X-Content-Type-Options') == 'nosniff' and 'must-revalidate' in h.get('Cache-Control', ''), h)
 ok('compressed', req('/', **{'Accept-Encoding': 'gzip'})[1].get('Content-Encoding') == 'gzip')
 # --- the launch-step lines, switched on
