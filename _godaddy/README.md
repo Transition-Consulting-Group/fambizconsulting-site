@@ -30,4 +30,4 @@ He is hidden on every GoDaddy address until these are done:
 2. Open the test address with `?syd=test` at the end: the button appears in that tab only. Ask him several questions.
 3. Set `LIVE = true` in `assets/js/ask-syd.js`, raise its `?v=` in every page, rebuild, and upload.
 To stop his answers at once, empty `claude_key`; visitors then see David's and Adam's contact details. If he can't answer, the reason (wrong key, no credit left) is in the site's PHP error log.
-Limits in `syd/ask.php`: 10 questions a minute and 100 a day per visitor, 500 a day in total, 12 per conversation.
+Limits in `syd/ask.php`: 10 questions a minute per visitor, 2,000 a day in total (`syd_daily_limit` in the settings file), 30 per conversation.

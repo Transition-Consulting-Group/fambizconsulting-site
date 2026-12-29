@@ -122,12 +122,12 @@ for t, want in zip(cases, json.loads(js)):
     else: ok('empty answer gets a reply: ' + t[:25], d['contact'] and d['paras'], d)
 says('Fine.'); clear(); s, d = syd([u('a'), a('b'), u('c')]); ok('follow-up', s == 200 and len(seen[-1][1]['messages']) == 3)
 n0 = len(seen)
-for n, m, st in [('ends with Syd', [u('a'), a('b')], 400), ('wrong role', [{'role': 'system', 'content': 'x'}], 400), ('blank', [u('  ')], 400), ('too long', [u('é' * 801)], 400), ('not text', [{'role': 'user', 'content': ['x']}], 400), ('none', [], 400), ('named keys', {'a': u('x')}, 400), ('13 questions', [u('a'), a('b')] * 12 + [u('c')], 400)]:
+for n, m, st in [('ends with Syd', [u('a'), a('b')], 400), ('wrong role', [{'role': 'system', 'content': 'x'}], 400), ('blank', [u('  ')], 400), ('too long', [u('é' * 801)], 400), ('not text', [{'role': 'user', 'content': ['x']}], 400), ('none', [], 400), ('named keys', {'a': u('x')}, 400), ('31 questions', [u('a'), a('b')] * 30 + [u('c')], 400)]:
     clear(); s, d = syd(m); ok('Syd refuses: ' + n, s == st, (s, d))
-ok('Syd refuses: not JSON', syd(None, raw=b'nope')[0] == 400); ok('Syd refuses: huge', syd(None, raw=b'x' * 230000)[0] == 413)
+ok('Syd refuses: not JSON', syd(None, raw=b'nope')[0] == 400); ok('Syd refuses: huge', syd(None, raw=b'x' * 460000)[0] == 413)
 ok('Syd: other site refused', syd([u('a')], Origin='https://evil.example')[0] == 403); ok('Syd: GET refused', req('/api/ask-syd')[0] == 405)
 ok('refused questions never reach Claude', len(seen) == n0)
-clear(); ok('longest allowed question', syd([u('é' * 800)])[0] == 200); ok('12 questions allowed', syd([u('é' * 800), a('é' * 4000)] * 11 + [u('c')])[0] == 200)
+clear(); ok('longest allowed question', syd([u('é' * 800)])[0] == 200); ok('30 long questions allowed', syd([u('“' * 800), a('“' * 4000)] * 29 + [u('c')])[0] == 200)
 clear(); R = [syd([u('a')])[0] for _ in range(11)]; ok('Syd: per minute', R == [200] * 10 + [429], R)
 clear(); config(**K, syd_daily_limit='3'); R = [syd([u('a')])[0] for _ in range(4)]; ok('Syd: daily limit', R == [200] * 3 + [503], R); config(**K)
 clear(); says('x'); claude['body']['stop_reason'] = 'refusal'; s, d = syd([u('a')]); ok('Syd: declined politely', s == 200 and d['contact'], d)
@@ -147,6 +147,8 @@ for l in open('_redirects', encoding='utf-8'):
 for d in {l.split()[1] for l in open('_redirects', encoding='utf-8') if l.strip().endswith('301')}: ok('target ' + d, req(d)[0] == 200)
 print(n, 'old addresses checked')
 # --- pages, private files, headers
+for f in glob.glob('/home/claude/out/godaddy-site/**/*', recursive=True):
+    if f.endswith(('.html', '.js', '.css', '.php', '.xml')): x = open(f, encoding='utf-8').read(); ok('no merge leftovers ' + f, not re.search(r'^(<{7}|>{7}|={7})', x, re.M)); f.endswith('.html') and ok('one Syd script ' + f, x.count('/assets/js/ask-syd.js?v=') == 1)
 L = re.findall(r'<loc>https://fambizconsulting.com(.*?)</loc>', open('sitemap.xml').read())
 for u in L: ok('page ' + u, req(u)[0] == 200)
 print(len(L), 'pages in the sitemap opened')

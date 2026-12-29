@@ -5,7 +5,7 @@
 // Previews: use that key if present; otherwise Netlify's AI Gateway, which draws on Netlify credits.
 import { SYSTEM, PATHS } from '../syd/prompt.mjs';
 
-const MAX_QUESTIONS = 12, MAX_Q = 800, MAX_A = 4000;
+const MAX_QUESTIONS = 30, MAX_Q = 800, MAX_A = 4000;
 const env = (k) => process.env[k];
 // TCG's Claude Console workspace (an ID, not a secret). Keys linked to a person or service account must name it.
 const WORKSPACE = 'wrkspc_01VR1iJCwC5DByeySqStePU8';
@@ -61,7 +61,7 @@ export default async (req, context) => {
   if (!origin || new URL(req.url).host !== (URL.canParse(origin) && new URL(origin).host)) return reply(403, { error: 'origin' });
 
   const raw = await req.text();
-  if (raw.length > 70000) return reply(413, { error: 'long' });
+  if (raw.length > 160000) return reply(413, { error: 'long' });
   let messages;
   try { messages = JSON.parse(raw).messages; } catch { return reply(400, { error: 'bad' }); }
   const problem = check(messages);

@@ -13,12 +13,11 @@ declare(strict_types=1);
 ini_set('display_errors', '0');
 mb_internal_encoding('UTF-8');
 
-const MAX_QUESTIONS = 12;       // in one conversation
+const MAX_QUESTIONS = 30;       // in one conversation
 const MAX_QUESTION = 800;       // characters
 const MAX_ANSWER = 4000;
 const PER_MINUTE = 10;          // from one visitor
-const PER_VISITOR_DAY = 100;
-const PER_DAY = 500;            // from everyone together; change with 'syd_daily_limit' in tcg-config.php
+const PER_DAY = 2000;           // from everyone together; change with 'syd_daily_limit' in tcg-config.php
 const WORKSPACE = 'wrkspc_01VR1iJCwC5DByeySqStePU8'; // TCG's Claude Console workspace: an ID, not a secret
 
 function reply(int $status, array $body): void
@@ -150,8 +149,8 @@ $origin = (string) preg_replace('#^https?://#i', '', (string) ($_SERVER['HTTP_OR
 if ($origin === '' || strcasecmp($origin, (string) ($_SERVER['HTTP_HOST'] ?? '')) !== 0) {
     reply(403, ['error' => 'origin']);
 }
-$raw = (string) file_get_contents('php://input', false, null, 0, 220001);
-if (strlen($raw) > 220000) {
+$raw = (string) file_get_contents('php://input', false, null, 0, 450001);
+if (strlen($raw) > 450000) {
     reply(413, ['error' => 'long']);
 }
 $messages = read_messages($raw);
@@ -166,11 +165,8 @@ if ($key === '') {
     reply(503, ['error' => 'off']);
 }
 $who = visitor($key);
-if (!allow($who . '-m', PER_MINUTE, 60)) {
+if (!allow($who, PER_MINUTE, 60)) {
     reply(429, ['error' => 'busy']);
-}
-if (!allow($who . '-d', PER_VISITOR_DAY, 86400)) {
-    reply(503, ['error' => 'limit']);
 }
 if (!allow(hash_hmac('sha256', 'everyone', $key), max(1, (int) ($c['syd_daily_limit'] ?? PER_DAY)), 86400)) {
     error_log('Ask Syd: the daily limit for all visitors was reached');

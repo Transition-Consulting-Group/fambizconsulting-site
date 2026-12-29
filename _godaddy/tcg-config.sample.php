@@ -9,5 +9,5 @@ return [
     'from' => '',             // the address the website sends from: a real mailbox or alias on our own domain
     'recaptcha_secret' => '', // the SECRET key from Google reCAPTCHA (v2, "I'm not a robot" checkbox)
     'claude_key' => '',       // Ask Syd: TCG's key from Claude Console. Empty = Syd can't answer (forms still work)
-    'syd_daily_limit' => 500, // Ask Syd: the most questions he answers in 24 hours, from all visitors together
+    'syd_daily_limit' => 2000, // Ask Syd: the most questions he answers in 24 hours, from all visitors together
 ];
