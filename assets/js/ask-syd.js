@@ -8,7 +8,7 @@
 
   var STARTERS = ['When should we start planning for succession?', 'What’s fair when only some of our children work in the business?', 'What is the Multi-Roles Model?', 'How does TCG work with families?'];
   var WHO = { q: 'Who was Syd?', a: { paras: ['Syd was Adam Karofsky’s great-grandfather. He ran Northeastern Wallpaper, a family business founded by his mother-in-law, and later passed it to his son, Paul Karofsky.', 'Paul sold the business in 1988 and founded TCG in 1991. Today, his son David and grandson Adam carry on that work with other families.', 'I share Syd’s name, but I’m an AI, so I don’t speak for him.'], links: [{ label: 'Our Story', path: '/about/' }, { label: 'Our Family', path: '/about/team/' }] } };
-  var MAX = 12, KEY = 'ask-syd';
+  var MAX = 30, KEY = 'ask-syd';
   var log = [], busy = false, run = 0;
   try { log = JSON.parse(sessionStorage.getItem(KEY)) || []; } catch (e) { log = []; }
   if (!Array.isArray(log)) log = [];
@@ -97,7 +97,7 @@
   function ask(q) {
     if (busy) return;
     var past = log.filter(function (t) { return t.a && !t.skip; });
-    if (past.length >= MAX - 1) { add(q, { paras: ['We’ve covered a lot here. David and Adam can take it further, or choose “Start over” to begin a new conversation.'], contact: true }, true); return; }
+    if (past.length >= MAX) { add(q, { paras: ['We’ve covered a lot here. David and Adam can take it further, or choose “Start over” to begin a new conversation.'], contact: true }, true); return; }
     var messages = [];
     past.forEach(function (t) { messages.push({ role: 'user', content: t.q }, { role: 'assistant', content: t.a.paras.join('\n\n').slice(0, 3900) }); });
     messages.push({ role: 'user', content: q });
