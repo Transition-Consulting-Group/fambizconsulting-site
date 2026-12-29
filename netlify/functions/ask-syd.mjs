@@ -85,12 +85,6 @@ export default async (req, context) => {
         messages: messages.map(({ role, content }) => ({ role, content })),
       }),
     });
-    if (r.status === 401 && !isProduction) { // TEMP setup check: does the other way of sending the key work?
-      const h = { 'content-type': 'application/json', authorization: 'Bearer ' + acct.key, 'anthropic-version': '2023-06-01', 'anthropic-workspace-id': acct.workspace || '' };
-      const r2 = await fetch(acct.base + '/v1/messages', { method: 'POST', headers: h, body: JSON.stringify({ model: 'claude-haiku-5-5', max_tokens: 20, messages: [{ role: 'user', content: 'Hi' }] }) });
-      const e2 = await r2.json().catch(() => ({}));
-      return reply(502, { error: 'upstream', reason: `x-api-key 401; bearer ${r2.status} ${e2?.error?.message || 'ok'}` + keyShape(acct.key) });
-    }
     if (!r.ok) {
       const e = await r.json().catch(() => ({}));
       console.error('ask-syd upstream', r.status, e?.error?.type || '');
@@ -105,7 +99,7 @@ export default async (req, context) => {
     if (!out.paras.length || data.stop_reason === 'refusal') {
       return reply(200, { paras: ['I can’t help with that one here, but David and Adam would be glad to talk.'], links: [], contact: true });
     }
-    return reply(200, out);
+    return reply(200, isProduction ? out : { ...out, usage: u }); // previews include token counts, for checking cost
   } catch (e) {
     console.error('ask-syd failed', e?.name || 'error');
     return reply(502, { error: 'upstream' });
