@@ -90,7 +90,7 @@
     body.textContent = ''; again.hidden = !log.length;
     if (!log.length) {
       body.appendChild(el('p', { class: 'syd__hello', text: 'Hi, I’m Syd. What’s on your family’s mind?' }));
-      body.appendChild(el('p', { class: 'syd__intro', text: 'I’m an AI assistant named after Adam Karofsky’s great-grandfather, who ran his own family’s business. My answers come from TCG’s website.' }));
+      body.appendChild(el('p', { class: 'syd__intro', text: 'I’m an AI assistant named after Adam Karofsky’s great-grandfather, who ran his own family’s business. I can help you think a situation through and suggest ways David and Adam could address it.' }));
       body.appendChild(el('button', { type: 'button', class: 'syd__link', text: WHO.q, on: function () { add(WHO.q, WHO.a); } }));
       body.appendChild(el('div', { class: 'syd__starters' }, STARTERS.map(function (q) {
         return el('button', { type: 'button', on: function () { ask(q); } }, [el('span', { text: q }), icon('M4 10h12M11 5l5 5-5 5')]);
@@ -100,9 +100,15 @@
     var last;
     log.forEach(function (t) {
       last = el('p', { class: 'syd__you' }, [el('span', { class: 'sr-only', text: 'You asked: ' }), document.createTextNode(t.q)]); body.appendChild(last);
-      if (!t.a) { body.appendChild(el('p', { class: 'syd__wait', text: 'Syd is looking through our site…' })); return; }
+      if (!t.a) { body.appendChild(el('p', { class: 'syd__wait', text: 'Syd is thinking it over…' })); return; }
       var out = el('div', { class: 'syd__answer' }, [el('p', { class: 'syd__who', text: 'Syd' })]);
-      t.a.paras.forEach(function (p) { out.appendChild(el('p', { text: p })); });
+      var list = null; // lines that start with a dash are options, shown as one list
+      t.a.paras.forEach(function (p) {
+        var item = /^[-•]\s+/.test(p);
+        if (!item) { list = null; out.appendChild(el('p', { text: p })); return; }
+        if (!list) { list = el('ul', {}); out.appendChild(list); }
+        list.appendChild(el('li', { text: p.replace(/^[-•]\s+/, '') }));
+      });
       if (t.a.links && t.a.links.length) out.appendChild(el('div', { class: 'syd__more' }, [el('p', { text: 'Read more on our site' })].concat(t.a.links.map(function (l) {
         return el('a', { href: /^\/[a-z0-9\/-]*$/.test(l.path) ? l.path : '/', text: l.label });
       }))));
