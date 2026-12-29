@@ -21,6 +21,17 @@ export function account(isProduction) {
   return null;
 }
 
+// Describes the saved key's shape for setup problems (previews only). Never reveals its characters.
+export function keyShape(k) {
+  const notes = [];
+  if (!k.startsWith('sk-ant-')) notes.push('does not start with sk-ant-');
+  if ((k.match(/sk-ant-/g) || []).length > 1) notes.push('contains the key more than once');
+  if (/\.\.\.|…|\*|•/.test(k) || k.length < 60) notes.push('is a shortened copy');
+  if (/\s/.test(k)) notes.push('has a space or line break inside');
+  if (/[^\w\s.…*•-]/.test(k)) notes.push('has unexpected characters');
+  return notes.length ? ` (the saved key ${notes.join(' and ')})` : ' (the saved key has the right shape)';
+}
+
 export function check(messages) {
   if (!Array.isArray(messages) || !messages.length || messages.length % 2 === 0) return 'bad';
   if (messages.length > MAX_QUESTIONS * 2 - 1) return 'long';
@@ -74,11 +85,17 @@ export default async (req, context) => {
         messages: messages.map(({ role, content }) => ({ role, content })),
       }),
     });
+    if (r.status === 401 && !isProduction) { // TEMP setup check: does the other way of sending the key work?
+      const h = { 'content-type': 'application/json', authorization: 'Bearer ' + acct.key, 'anthropic-version': '2023-06-01', 'anthropic-workspace-id': acct.workspace || '' };
+      const r2 = await fetch(acct.base + '/v1/messages', { method: 'POST', headers: h, body: JSON.stringify({ model: 'claude-haiku-5-5', max_tokens: 20, messages: [{ role: 'user', content: 'Hi' }] }) });
+      const e2 = await r2.json().catch(() => ({}));
+      return reply(502, { error: 'upstream', reason: `x-api-key 401; bearer ${r2.status} ${e2?.error?.message || 'ok'}` + keyShape(acct.key) });
+    }
     if (!r.ok) {
       const e = await r.json().catch(() => ({}));
       console.error('ask-syd upstream', r.status, e?.error?.type || '');
       // Previews also say why, to make setup problems quick to find.
-      return reply(502, { error: 'upstream', ...(!isProduction && { reason: `${r.status} ${e?.error?.type || ''}: ${e?.error?.message || ''}`.slice(0, 300) + (/\.\.\.|…/.test(acct.key) || acct.key.length < 60 ? ' (the saved key is a shortened copy, not the full key)' : ' (the saved key looks full length)') }) });
+      return reply(502, { error: 'upstream', ...(!isProduction && { reason: `${r.status} ${e?.error?.type || ''}: ${e?.error?.message || ''}`.slice(0, 300) + keyShape(acct.key) }) });
     }
     const data = await r.json();
     const u = data.usage || {};
