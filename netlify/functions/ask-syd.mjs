@@ -78,7 +78,7 @@ export default async (req, context) => {
       const e = await r.json().catch(() => ({}));
       console.error('ask-syd upstream', r.status, e?.error?.type || '');
       // Previews also say why, to make setup problems quick to find.
-      return reply(502, { error: 'upstream', ...(!isProduction && { reason: `${r.status} ${e?.error?.type || ''}: ${e?.error?.message || ''}`.slice(0, 300) }) });
+      return reply(502, { error: 'upstream', ...(!isProduction && { reason: `${r.status} ${e?.error?.type || ''}: ${e?.error?.message || ''}`.slice(0, 300) + (/\.\.\.|…/.test(acct.key) || acct.key.length < 60 ? ' (the saved key is a shortened copy, not the full key)' : ' (the saved key looks full length)') }) });
     }
     const data = await r.json();
     const u = data.usage || {};
