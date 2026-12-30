@@ -11,7 +11,7 @@ The website for Transition Consulting Group, live at https://fambizconsulting.co
 3. Push both branches, then check the change on the live site.
 4. To undo a change, push a revert. Never force-push.
 
-Don't use the `main` branch: it holds an old version from December 1, 2026.
+Don't edit the `main` branch. It is a copy of the live site from December 29, 2026, and nothing is published from it.
 
 ## Where things are
 
