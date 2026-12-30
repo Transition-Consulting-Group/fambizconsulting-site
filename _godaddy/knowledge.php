@@ -550,8 +550,10 @@ Out of respect for our clients, names and personal details have been changed.
 Our Book
 ## So You’re in the Family Business: A Guide to Sustainability
 By Paul Karofsky & David Karofsky
-## Communication decides whether a family business lasts.
-It’s the critical factor in whether a family business thrives or flounders. Throughout the book, Paul and David take on the challenge of good communication and share case studies and guidelines for creating a sustainable family enterprise.
+## Communication impacts whether a family business lasts.
+Learn from the experience of others how to sustain your family enterprise.
+So You’re in the Family Business features Paul and David Karofsky, a father–son team, as they share experiences from their own lives, and from those of the hundreds of families they’ve helped, to address the challenges and opportunities of working in a family enterprise.
+With a foundation of effective communication and proper planning, you too can savor the experience of working with family members and enjoy Thanksgiving dinner together!
 ## Get the book
 - Amazon
 - Barnes & Noble
@@ -688,8 +690,8 @@ Every family business is four systems in one: Family, Ownership, Governance, and
 Find your place in the model
 What the model shows
 ## Four systems, one family business.
-A family business isn’t one organization. It’s a family, a group of owners, a set of forums where decisions are made, and a company with people to manage, all tied together. Each system has its own purpose, its own members, and its own idea of what’s fair.
-Most people belong to more than one. The model draws each system as an oval and lets them overlap, so every combination of roles has a place of its own. Fifteen in all, from a family member with no formal role to the person at the center who holds all four.
+A family business isn’t one system. It’s a family, a group of owners, a set of forums where decisions are made, and a company with people to manage, all tied together. Each system has its own purpose, its own members, and its own idea of what’s fair.
+Most people belong to more than one system. The model draws each system as an oval and lets them overlap, so every combination of roles has a place of its own. Fifteen in all, from a family member with no formal role to the person at the center who holds all four roles.
 ## Family
 The relationships, values, and history that hold the family together. It cares about belonging, fairness, and the wellbeing of every member.
 ## Ownership
@@ -707,11 +709,11 @@ Board or council member
 Works in the business
 —
 ## Choose one or more roles
-Most people in a family business hold more than one. The more roles a person holds, the more often they have to ask which one they are speaking from.
+Most people in a family business hold more than one. The more roles a person holds, the more often they have to ask which hat they are wearing when having a conversation or making a decision.
 Why it matters
 ## Good people, different roles.
-Most tension in a family business isn’t between good people and bad ones. It’s between good people speaking from different roles. A sister who owns shares but works elsewhere and a brother who runs the plant can look at the same dividend decision and both be right: one is thinking as an owner, the other as a manager.
-When those roles go unnamed, disagreements feel personal. Once a family can see the model, the question changes from “Why are you being unfair?” to “Are you speaking as an owner or as a manager?” That shift takes a surprising amount of heat out of the room.
+Tension in a family business is rarely about good or bad intentions; rather, it typically arises when well-meaning individuals speak from different roles. A sister who owns shares but works elsewhere and a brother who runs the plant can look at the same dividend decision and both be right: one is thinking as an owner, the other as an owner and manager.
+When those roles go unnamed, disagreements feel personal. Once a family can see the model, the question changes from “Why are you being unfair?” to “Are you speaking as an owner or as a manager?” That shift can open the perspective of others and create the opportunity for productive conversations.
 Roles also change over time. Children grow up and join the business, shares pass to the next generation, and leaders step back. Much of what makes a transition hard is people moving from one part of the model to another.
 How we use it
 ## A shared map for the whole family.
@@ -721,9 +723,9 @@ We place each family member, owner, director, and key manager in the model, so e
 Matching decisions to the right forum
 Some decisions belong to the family, some to the owners, some to the board, and some to management. The model helps sort out which is which. Building Effective Governance
 Planning transitions
-Succession moves people between the ovals. Seeing those moves ahead of time helps the family plan for them. Preparing for Ownership Succession
+Succession moves people between the ovals. Seeing those moves ahead of time helps the family better prepare for transitions down the road. Preparing for Ownership Succession
 Lowering the temperature
-Naming the role behind a point of view makes hard conversations easier to have. Navigating Family Conflict
+Naming the role behind a point of view makes challenging conversations easier to have. Navigating Family Conflict
 ## See where your family stands.
 Our free Health Check gives you a quick read on your family, business, ownership, and governance. Or start with a confidential conversation with David and Adam.
 Take the Family Business Health Check Schedule a conversation
@@ -791,7 +793,7 @@ What inspired the Peer Alliance?
 The Karofskys’ work with hundreds of business families, and their experience designing and facilitating more than 500 forums, convinced them of the value of peer-to-peer learning in family enterprises.
 What happens at a meeting?
 Each meeting includes updates from every member, identifying the issues members want to work on, prioritizing them, and then going deep as a group to brainstorm strategies and solutions. Current & Emerging Leaders groups meet in person from 8:00 am to 4:00 pm, with continental breakfast and lunch. Next-Gen meets by video for three hours. Each group can fine-tune its format.
-Do I have to be in Massachusetts?
+Do I have to be in New England?
 For Current & Emerging Leaders, yes: those groups meet in person in Massachusetts, and locations vary. Next-Gen meets online, so members can join from anywhere.
 Will there be competitors in my group?
 No. To allow open, confidential sharing, competing companies are placed in separate groups.
