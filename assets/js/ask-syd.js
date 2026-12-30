@@ -4,7 +4,7 @@
   // Syd stays hidden everywhere except the Netlify preview until LIVE is true.
   // To try him elsewhere first, open any page with ?syd=test at the end of its address; it lasts until the tab closes.
   // Turn LIVE on only once claude_key is in tcg-config.php on GoDaddy and he has been tested there.
-  var LIVE = false, testing = /[?&]syd=test(&|$)/.test(location.search);
+  var LIVE = true, testing = /[?&]syd=test(&|$)/.test(location.search);
   try { if (testing) sessionStorage.setItem('ask-syd-test', '1'); testing = testing || sessionStorage.getItem('ask-syd-test') === '1'; } catch (e) { /* private browsing */ }
   if (!LIVE && !testing && !/--fambizconsulting-site\.netlify\.app$/.test(location.hostname)) return;
 
