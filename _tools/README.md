@@ -18,7 +18,7 @@ This folder is **not part of the website**. `_redirects` returns a 404 for any `
 - **Multi-Roles Model page:** `scripts/mrm_page.py` builds `/multi-roles-model/` from `mrm/geom.json` (oval and label geometry; `mrm/geom.py` made it). The home page band and the How We Work section hold copies of the graphic; update them by hand if the model page's graphic changes.
 - **PDF exports:** `scripts/hc_pdf.py` (blank Family Business Health Check sample PDF) and `scripts/onepager_pdf.py` (Next-Gen Peer Group one-pager from `nextgen/onepager.html`; it still uses the Peer Alliance logo with the pillar icon). Both write to `/home/claude/out/`.
 
-- **Ask Syd chatbot:** `scripts/syd_content.py` rebuilds `netlify/syd/content.mjs`, the site text Syd answers from. **Run it after any copy change**, or Syd will quote the old wording. Syd's rules are in `netlify/syd/prompt.mjs`, the server function is `netlify/functions/ask-syd.mjs`, and the chat window is `assets/js/ask-syd.js` (bump its `?v=` in every page when it changes; its `LIVE` flag keeps Syd hidden on the live site).
+- **Ask Syd chatbot:** `scripts/syd_content.py` rebuilds `netlify/syd/content.mjs`, the site text Syd answers from. **Run it after any copy change**, or Syd will quote the old wording. Syd's rules are in `netlify/syd/prompt.mjs`, the live server script is `syd/ask.php` on the `godaddy` branch (`netlify/functions/ask-syd.mjs` was the preview's and is no longer used), and the chat window is `assets/js/ask-syd.js` (bump its `?v=` in every page when it changes; its `LIVE` flag is on only on `godaddy`).
 
 ## Checks
 - `scripts/axe_all.py`: accessibility check (WCAG 2.1 AA) on every page; needs the local server; takes several minutes.
