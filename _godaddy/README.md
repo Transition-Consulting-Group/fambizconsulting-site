@@ -22,12 +22,12 @@ Syd's rules live only in `netlify/syd/prompt.mjs`, so the preview and GoDaddy al
 2. The account owner copies `tcg-config.sample.php` above the public folder as `tcg-config.php` and fills it in. The sender must be a real mailbox or alias on our domain, and the domain's single SPF record must allow GoDaddy's servers (merge, never add a second record).
 3. The real reCAPTCHA site key is in `contact/index.html` and `health-check/index.html` (Dec 29). It is allowed on fambizconsulting.com and its subdomains; a test address on any other domain must be added to the key in Google first. `build.py` warns if Google's test key comes back.
 4. Confirm PHP is 7.4 or later with curl and mbstring. Send real test submissions (ask first) and check the spam folder.
-5. At launch, once https works on the domain, remove the `#` from the launch-step lines in `htaccess.py`, rebuild, commit, and deploy.
+5. The http and www redirects in `htaccess.py` have been on since launch (December 29, 2026). If a proxy or firewall is ever put in front of the site, check first that it passes the visitor's IP and `HTTPS`, or pages may redirect forever and visitors will share one rate limit.
 
 ## Turning Ask Syd on
-He is hidden on every GoDaddy address until these are done:
+On since launch, December 29, 2026. How it was done:
 1. Adam makes a GoDaddy key in Claude Console (linked to a service account, no expiration) and puts it in `tcg-config.php` as `claude_key`.
 2. Open the test address with `?syd=test` at the end: the button appears in that tab only. Ask him several questions.
-3. Set `LIVE = true` in `assets/js/ask-syd.js`, raise its `?v=` in every page, rebuild, and upload.
+3. `LIVE = true` in `assets/js/ask-syd.js`. After changing that file, raise its `?v=` in every page, commit, and deploy.
 To stop his answers at once, empty `claude_key`; visitors then see David's and Adam's contact details. If he can't answer, the reason (wrong key, no credit left) is in the site's PHP error log.
 Limits in `syd/ask.php`: 10 questions a minute per visitor, 200 a day in total (`syd_daily_limit` in the settings file), 30 per conversation.

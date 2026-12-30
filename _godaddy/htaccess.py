@@ -44,13 +44,12 @@ AddOutputFilterByType DEFLATE text/html text/css text/javascript application/jav
 
 RewriteEngine On
 
-# LAUNCH STEP: remove the "#" from the five lines below once https://fambizconsulting.com opens without a warning.
-# They send http and www visitors to https://fambizconsulting.com. A test address is never affected.
-#RewriteCond %{ENV:REDIRECT_STATUS} ^$
-#RewriteCond %{REQUEST_URI} !^/\.well-known/
-#RewriteCond %{HTTP_HOST} ^www\.fambizconsulting\.com$ [NC,OR]
-#RewriteCond %{HTTP_HOST}:%{HTTPS} ^fambizconsulting\.com:off$ [NC]
-#RewriteRule ^ https://fambizconsulting.com%{REQUEST_URI} [R=301,L,NE]
+# Send http and www visitors to https://fambizconsulting.com (on since launch, December 29, 2026).
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTP_HOST} ^www\.fambizconsulting\.com$ [NC,OR]
+RewriteCond %{HTTP_HOST}:%{HTTPS} ^fambizconsulting\.com:off$ [NC]
+RewriteRule ^ https://fambizconsulting.com%{REQUEST_URI} [R=301,L,NE]
 
 # Private files (not uploaded either; this is a second lock).
 RewriteRule "^(_tools|_godaddy|netlify)(/|$)" - [R=404,L]
