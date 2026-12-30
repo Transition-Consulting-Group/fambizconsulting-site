@@ -7,7 +7,7 @@
   if (!LIVE && LIVE_HOSTS.indexOf(location.hostname) !== -1) return;
 
   var STARTERS = ['When should we start planning for succession?', 'What’s fair when only some of our children work in the business?', 'What is the Multi-Roles Model?', 'How does TCG work with families?'];
-  var WHO = { q: 'Who was Syd?', a: { paras: ['Syd was Adam Karofsky’s great-grandfather. He ran Northeastern Wallpaper, a family business founded by his mother-in-law, and later transitioned it to his son, Paul Karofsky.', 'Paul sold the business in 1988 and founded TCG in 1991. Today, his son David and grandson Adam carry on that work with other families.', 'I share Syd’s name, but I’m an AI, so I don’t speak for him.'], links: [{ label: 'Our Story', path: '/about/' }, { label: 'Our Family', path: '/about/team/' }] } };
+  var WHO = { q: 'Who was Syd?', a: { paras: ['Syd was Sydney Karofsky, Adam Karofsky’s great-grandfather. He trained as an architect, then joined the wallpaper business that his mother-in-law, Anne Dulman, had started. In 1947 he launched his own company, Northeastern Wallpaper, which he later transitioned to his son, Paul Karofsky.', 'Paul sold the business in 1988 and founded TCG in 1991. Today, his son David and grandson Adam carry on that work with other families.', 'I share Syd’s name, but I’m an AI, so I don’t speak for him.'], links: [{ label: 'Our Story', path: '/about/' }, { label: 'Our Family', path: '/about/team/' }] } };
   var MAX = 30, KEY = 'ask-syd';
   var log = [], busy = false, run = 0;
   try { log = JSON.parse(sessionStorage.getItem(KEY)) || []; } catch (e) { log = []; }
