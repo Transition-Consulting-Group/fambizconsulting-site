@@ -16,6 +16,7 @@ main() {
   out=$(git merge -q --ff-only FETCH_HEAD 2>&1) || { say "ERROR updating: $out"; return 1; }
   out=$(bash _godaddy/deploy.sh "$web" 2>&1) || { say "ERROR publishing ${new:0:7}: $out"; return 1; }
   echo "$new" > "$mark"
+  echo "$new" > "$web/version.txt"; chmod 644 "$web/version.txt"     # https://fambizconsulting.com/version.txt shows what is live
   say "Published ${new:0:7}: $out"
 }
 main "$@"; exit $?
