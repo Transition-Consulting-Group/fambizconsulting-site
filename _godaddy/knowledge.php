@@ -92,9 +92,68 @@ We have lived the family business from the inside. Paul founded TCG in 1991, Dav
 1991 Paul founds TCG Drawing on two decades of experience in his own family’s business.
 2009 Father and son David joins TCG, becoming a second-generation family business consultant working with his father, Paul.
 2026 The legacy continues Adam joins TCG, making it a third-generation family business consulting practice. TCG now works coast to coast from Massachusetts to California.
-## Where it started
-Paul Karofsky spent two decades as a third-generation member of his own family’s business. A strategic planning process convinced him that the business should serve the family, not the other way around. He sold it and, at 47, went back to graduate school to study family dynamics.
-He founded Transition Consulting Group in 1991, and went on to serve for 14 years as Executive Director of Northeastern University’s Center for Family Business.
+## Before we advised family businesses, we were one.
+Our family has been in business together for five generations. The first three sold wallpaper. The last three have advised other families. Paul did both.
+## A store to keep him working
+Around 1912, Morris Dulman came to the United States from Odessa, Ukraine. He was a paperhanger, and wallpaper was in fashion. His wife, Anne, wanted to be sure he always had work, so she opened a store: B&D Wallpaper Co.
+Then Morris had a heart attack. Anne feared for the future of the business, and she asked her son-in-law, Syd Karofsky, for help.
+## The architect who sold wallpaper
+Syd had trained as an architect at MIT, and he was a chief designer with a promising career ahead of him. He set it aside. For several years he worked alongside his brother-in-law, Alvin Dulman, and together they opened more stores around Boston.
+But Syd was an artist, and he wanted to build something of his own. So he drove to Pennsylvania, designed a line of wallpapers, and oversaw their production. On the way home he stopped at phone booths, looked in the Yellow Pages for the stores with the biggest wallpaper ads, and called on each one with his samples. Then he drove back and did it again.
+In 1947, those road trips became Northeastern Wallpaper Corp. In time, the family divided its businesses: Alvin took the retail stores, and Syd took the wholesale company.
+“You’ll never work for me one day in your life. But you can work with me.”
+Syd Karofsky, when his son, Paul, asked him for a job in 1967
+## With me, not for me
+Syd meant it. In 1976, a neighboring distributor in Philadelphia was close to bankruptcy, and Paul asked his father whose decision it was to buy it. Syd was in favor, but he told Paul the choice was his, because Paul was the one who would have to live with it.
+Paul had doubts. They had just made one acquisition, and growing too fast could put everything at risk. He said yes. By 1977, ten years after he joined, the company had grown from 25 employees to 250.
+## Letting go, and starting over
+By the 1980s, wallpaper was past its peak. Syd had retired, and Paul, now the sole owner, could expand into other products, buy a factory, or sell. A strategic planning process had convinced him that the business should serve the family, not the other way around. In 1988, with his father’s blessing, he sold it.
+Then, in his forties, he went back to graduate school to study how generations relate to one another. His son and daughter were in college at the time, and his wife, Lisa, liked to joke that all the children were in school.
+In 1991, Paul founded Transition Consulting Group to help other families with the questions his own had faced.
+## Where the story goes next
+David joined his father at TCG in 2009, and Adam joined David in 2026. Today, father and son work with families from Massachusetts to California.
+They bring what five generations have taught them: that a family business can ask a great deal of the people in it, that working with your children is different from having them work for you, and that a good ending can be the start of something better.
+Every family we meet is somewhere in a story like this one. We look forward to hearing yours, and to helping you decide what comes next.
+## Five generations
+One line of our family, from Morris and Anne to Adam.
+First generation
+A paperhanger, and the store his wife opened to keep him working.
+MD Morris Dulman Paperhanger from Odessa, Ukraine
+AD Anne Dulman Founder, B&D Wallpaper Co.
+Second generation
+From the family’s stores to a wholesale company of their own.
+SK Sylvia Karofsky Managed the Walls Unlimited showroom
+SK Syd Karofsky Founder, Northeastern Wallpaper Corp.
+Third generation
+Growth, a sale, and a second career helping other families.
+LK Lisa Karofsky Paul’s wife
+PK Paul Karofsky Founder, TCG
+Fourth generation
+David joins his father, and later welcomes his son.
+DK David Karofsky CEO, TCG
+JK Jennifer Karofsky David’s wife
+Fifth generation
+The third generation to advise other families.
+AK Adam Karofsky Consultant, TCG
+## More than a century in family business
+## The family store
+- c. 1912 Morris Dulman arrives from Odessa, Ukraine He works as a paperhanger. His wife, Anne, later opens B&D Wallpaper Co. so that he will always have work.
+## Building Northeastern
+- 1947 Syd launches Northeastern After several years in the family’s stores, Syd Karofsky starts Northeastern Wallpaper Corp., a wholesale distributor.
+- 1957 A second company Northeastern Wallcoverings, Inc. serves commercial customers, whose busy seasons fall when retail is slow. A few years later, Syd opens Walls Unlimited, a design showroom that Sylvia manages.
+- 1967 Paul joins his father The company has 25 employees.
+- 1969 Into southern New England Paul leads the opening of a distribution center in Hartford.
+- 1974 Into New York Northeastern acquires Wall-Tex of Albany, and later moves it to Syracuse.
+- 1976 Into Philadelphia Syd leaves the decision to Paul, who buys a neighboring distributor.
+- 1977 Ten years on The company has 250 employees and processes 1,800 invoices a day.
+- 1988 Paul sells the business House of Mayfair, a division of Forbo, buys the company. Paul returns to graduate school.
+## Advising other families
+- 1991 Paul founds TCG He also helps launch Northeastern University’s Center for Family Business, which he leads for 14 years.
+- 2009 Father and son David joins Paul at TCG, becoming a second-generation family business consultant.
+- 2011 The Peer Alliance begins Paul and David start The Peer Alliance, offering peer groups for current and emerging leaders in family businesses.
+- 2014 An international audience Paul and David speak at The Family Business Summit 2014, an international conference in Bogotá, Colombia.
+- 2018 Paul retires David carries the firm forward.
+- 2026 The legacy continues Adam joins TCG, making it a third-generation practice that works from Massachusetts to California.
 ## How we think about the work
 We seek first to understand. Before we recommend anything, we listen to everyone involved, because in a family business every person’s story is a little different, and all of them are true to the person telling it.
 We believe communication is the foundation. Most of what goes wrong in a family business starts as a conversation that didn’t happen, or didn’t go well. Our job is to help families have those conversations, build alignment, and move the business from one generation to the next.
