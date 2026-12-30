@@ -6,7 +6,7 @@ pages = []
 for f in sorted(glob.glob('**/index.html', recursive=True)):
     if f.startswith('_tools') or any(s in f for s in SKIP): continue
     t = open(f, encoding='utf-8').read()
-    title = html.unescape(re.search(r'<title>(.*?)</title>', t, re.S).group(1)).split(' | ')[0].strip()
+    title = html.unescape(re.search(r'property="og:title" content="([^"]*)"', t).group(1)).split(' | ')[0].strip()
     m = t[t.find('<main'):t.find('</main>')]
     m = re.sub(r'<(script|style|svg|form|template)\b.*?</\1>', ' ', m, flags=re.S)
     m = re.sub(r'<h[1-4][^>]*>', '\n\n## ', m)
