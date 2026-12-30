@@ -794,7 +794,7 @@ The Karofskys’ work with hundreds of business families, and their experience d
 What happens at a meeting?
 Each meeting includes updates from every member, identifying the issues members want to work on, prioritizing them, and then going deep as a group to brainstorm strategies and solutions. Current & Emerging Leaders groups meet in person from 8:00 am to 4:00 pm, with continental breakfast and lunch. Next-Gen meets by video for three hours. Each group can fine-tune its format.
 Do I have to be in New England?
-For Current & Emerging Leaders, yes: those groups meet in person in Massachusetts, and locations vary. Next-Gen meets online, so members can join from anywhere.
+You don’t have to live here, but Current & Emerging Leaders groups meet in person in Massachusetts, and locations vary. Next-Gen meets online, so members can join from anywhere.
 Will there be competitors in my group?
 No. To allow open, confidential sharing, competing companies are placed in separate groups.
 What about confidentiality?
