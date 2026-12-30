@@ -118,7 +118,7 @@ export const PAGES = [
  {
   "path": "/contact/",
   "title": "Contact",
-  "text": "Contact\n## Start with a conversation.\nA confidential first call with David and Adam. No commitment, just a clearer view of what your family is facing.\nDavid Karofsky\n(617) 699-7899\nDavid@FamBizConsulting.com\nAdam Karofsky\n(508) 308-5591\nAdam@FamBizConsulting.com\n## Refer a family\nAttorneys, accountants, and wealth advisors: if a client’s question is really a family question, call or email David or Adam directly, or choose “Referring a family” in the form.\nNot ready to talk yet? Take the Family Business Health Check ."
+  "text": "Contact\n## Start with a conversation.\nA confidential first call with David and Adam. No commitment, just a clearer view of what your family is facing.\n## Is something urgent?\nContact David and Adam at (508) 308-5591 or info@fambizconsulting.com .\nNot ready to talk yet? Take the Family Business Health Check ."
  },
  {
   "path": "/health-check/",
