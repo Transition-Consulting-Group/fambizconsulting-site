@@ -50,19 +50,19 @@ ex_svg = (f'<svg class="mrm-map" viewBox="{VB}" aria-hidden="true"><defs>'
 ROLES = {
     "F": ("Family member only", "A family member who doesn&#8217;t own shares, sit on the board, or work in the business: often a spouse, a young adult, or a sibling who chose another path. They care how the business affects the family, but have no formal say in it."),
     "O": ("Outside owner", "Someone who owns shares but isn&#8217;t family, isn&#8217;t on the board, and doesn&#8217;t work in the business, such as an outside investor. Their focus is usually the return on their investment."),
-    "G": ("Independent director", "An independent director or advisor with no family tie, no ownership, and no management role. Independents bring an outside view the family can&#8217;t give itself."),
-    "M": ("Non-family employee", "A non-family employee or executive. They want a fair, professional place to work, clear expectations, and a path to advance on merit."),
-    "FO": ("Family owner", "Family members who own shares but don&#8217;t work in the business or sit on the board. They often ask about dividends, information, and whether their voice counts."),
+    "G": ("Independent director", "An independent director or advisor with no family tie, no ownership, and no management role. Independents bring an outside view and a different perspective than family members in the business."),
+    "M": ("Non-family employee", "A non-family employee or executive. They want a fair, professional place to work with clear expectations on roles and decision-making."),
+    "FO": ("Family owner", "Family members who own shares but don&#8217;t work in the business or sit on the board. They are often focused on return on their equity, flow of information, and when their voice matters."),
     "FG": ("Family governance member", "Family members who serve on the board or family council without owning shares or working in the business, often representing the wider family."),
     "FM": ("Family employee", "Family members who work in the business but don&#8217;t own shares. They may wonder how pay, promotion, and future ownership will be decided."),
     "OG": ("Owner on the board", "Non-family owners who sit on the board, such as an investor with a board seat."),
     "OM": ("Owner in management", "Non-family managers who own shares, often key executives with equity."),
-    "GM": ("Executive on the board", "Non-family executives who also sit on the board, such as a CEO from outside the family."),
-    "FOG": ("Family owner on the board", "Family owners who sit on the board but don&#8217;t work in the business. They oversee management for all the owners, then see the results at family gatherings."),
-    "FOM": ("Family owner in the business", "Family owners who work in the business but aren&#8217;t on the board. They live the business every day and own a piece of it, but don&#8217;t oversee it."),
-    "FGM": ("Family employee on the board", "Family members who work in the business and serve on the board without owning shares yet, often members of the rising generation being prepared to lead."),
+    "GM": ("Executive on the board", "Non-family executives who also sit on the board, such as a non-family CEO."),
+    "FOG": ("Family owner on the board", "Family owners who sit on the board but don&#8217;t work in the business. They are often the conduit between the family, owners, and the board."),
+    "FOM": ("Family owner in the business", "Family owners who work in the business but aren&#8217;t on the board. They are focused on the day-to-day operations of the business, generating a return for the owners, and control as an ownership group."),
+    "FGM": ("Family employee on the board", "Family members who work in the business and serve on the board without owning shares yet, often members of the rising generation being prepared to lead and govern."),
     "OGM": ("Owner, director, and executive", "Non-family owners who serve on the board and in management."),
-    "FOGM": ("All four roles", "Someone who is family, owner, director, and manager at once, often the founder or the leading-generation leader. They hold the most influence and the hardest job: knowing which role they are speaking from at any moment."),
+    "FOGM": ("All four roles", "Someone who is family, owner, director, and manager at the same time, often the founder or a member of the leading generation. They hold the most influence and the most challenging position: knowing which role they are speaking from at any moment."),
 }
 
 main = f'''<main id="main">
@@ -84,7 +84,7 @@ main = f'''<main id="main">
 <div class="wrap">
 <div class="split" style="margin-bottom:56px">
 <div class="stack"><p class="kicker">What the model shows</p><h2 class="h2">Four systems, one family business.</h2></div>
-<div class="prose"><p>A family business isn&#8217;t one organization. It&#8217;s a family, a group of owners, a set of forums where decisions are made, and a company with people to manage, all tied together. Each system has its own purpose, its own members, and its own idea of what&#8217;s fair.</p><p>Most people belong to more than one. The model draws each system as an oval and lets them overlap, so every combination of roles has a place of its own. Fifteen in all, from a family member with no formal role to the person at the center who holds all four.</p></div>
+<div class="prose"><p>A family business isn&#8217;t one system. It&#8217;s a family, a group of owners, a set of forums where decisions are made, and a company with people to manage, all tied together. Each system has its own purpose, its own members, and its own idea of what&#8217;s fair.</p><p>Most people belong to more than one system. The model draws each system as an oval and lets them overlap, so every combination of roles has a place of its own. Fifteen in all, from a family member with no formal role to the person at the center who holds all four roles.</p></div>
 </div>
 <ul class="mrm-systems">
 <li class="mrm-sys mrm-sys--f"><span class="mrm-sys__dot" aria-hidden="true"></span><h3 class="h3">Family</h3><p>The relationships, values, and history that hold the family together. It cares about belonging, fairness, and the wellbeing of every member.</p></li>
@@ -110,7 +110,7 @@ main = f'''<main id="main">
 <div class="mrm-result" aria-live="polite">
 <p class="mrm-result__code">&#8212;</p>
 <h3 class="h3 mrm-result__title">Choose one or more roles</h3>
-<p class="mrm-result__text">Most people in a family business hold more than one. The more roles a person holds, the more often they have to ask which one they are speaking from.</p>
+<p class="mrm-result__text">Most people in a family business hold more than one. The more roles a person holds, the more often they have to ask which hat they are wearing when having a conversation or making a decision.</p>
 </div>
 </div>
 </div>
@@ -120,7 +120,7 @@ main = f'''<main id="main">
 <section class="section">
 <div class="wrap split">
 <div class="stack"><p class="kicker">Why it matters</p><h2 class="h2">Good people, different roles.</h2></div>
-<div class="prose"><p>Most tension in a family business isn&#8217;t between good people and bad ones. It&#8217;s between good people speaking from different roles. A sister who owns shares but works elsewhere and a brother who runs the plant can look at the same dividend decision and both be right: one is thinking as an owner, the other as a manager.</p><p>When those roles go unnamed, disagreements feel personal. Once a family can see the model, the question changes from &#8220;Why are you being unfair?&#8221; to &#8220;Are you speaking as an owner or as a manager?&#8221; That shift takes a surprising amount of heat out of the room.</p><p>Roles also change over time. Children grow up and join the business, shares pass to the next generation, and leaders step back. Much of what makes a transition hard is people moving from one part of the model to another.</p></div>
+<div class="prose"><p>Tension in a family business is rarely about good or bad intentions; rather, it typically arises when well-meaning individuals speak from different roles. A sister who owns shares but works elsewhere and a brother who runs the plant can look at the same dividend decision and both be right: one is thinking as an owner, the other as an owner and manager.</p><p>When those roles go unnamed, disagreements feel personal. Once a family can see the model, the question changes from &#8220;Why are you being unfair?&#8221; to &#8220;Are you speaking as an owner or as a manager?&#8221; That shift can open the perspective of others and create the opportunity for productive conversations.</p><p>Roles also change over time. Children grow up and join the business, shares pass to the next generation, and leaders step back. Much of what makes a transition hard is people moving from one part of the model to another.</p></div>
 </div>
 </section>
 
@@ -130,8 +130,8 @@ main = f'''<main id="main">
 <dl class="features" style="margin:0">
 <div><dt>Mapping your family</dt><dd>We place each family member, owner, director, and key manager in the model, so everyone can see the whole picture, including people whose roles are easy to overlook.</dd></div>
 <div><dt>Matching decisions to the right forum</dt><dd>Some decisions belong to the family, some to the owners, some to the board, and some to management. The model helps sort out which is which. <a href="/services/governance/">Building Effective Governance</a></dd></div>
-<div><dt>Planning transitions</dt><dd>Succession moves people between the ovals. Seeing those moves ahead of time helps the family plan for them. <a href="/services/succession/">Preparing for Ownership Succession</a></dd></div>
-<div><dt>Lowering the temperature</dt><dd>Naming the role behind a point of view makes hard conversations easier to have. <a href="/services/conflict/">Navigating Family Conflict</a></dd></div>
+<div><dt>Planning transitions</dt><dd>Succession moves people between the ovals. Seeing those moves ahead of time helps the family better prepare for transitions down the road. <a href="/services/succession/">Preparing for Ownership Succession</a></dd></div>
+<div><dt>Lowering the temperature</dt><dd>Naming the role behind a point of view makes challenging conversations easier to have. <a href="/services/conflict/">Navigating Family Conflict</a></dd></div>
 </dl>
 </div>
 </section>
