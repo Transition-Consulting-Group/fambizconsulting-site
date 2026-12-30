@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Peer Alliance: Next-Gen Peer Group</title>
+<style>
+@font-face{font-family:Fraunces;font-weight:400;src:url(file:///home/claude/fonts/fontsource-fraunces-5.3.0/package/files/fraunces-latin-400-normal.woff2)}
+@font-face{font-family:Fraunces;font-weight:400;font-style:italic;src:url(file:///home/claude/fonts/fontsource-fraunces-5.3.0/package/files/fraunces-latin-400-italic.woff2)}
+@font-face{font-family:Fraunces;font-weight:500;src:url(file:///home/claude/fonts/fontsource-fraunces-5.3.0/package/files/fraunces-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:400;src:url(file:///home/claude/fonts/fontsource-inter-5.3.0/package/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(file:///home/claude/fonts/fontsource-inter-5.3.0/package/files/inter-latin-500-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(file:///home/claude/fonts/fontsource-inter-5.3.0/package/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(file:///home/claude/fonts/fontsource-inter-5.3.0/package/files/inter-latin-700-normal.woff2)}
+@page{size:letter;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#02203A;--blue:#0B4878;--link:#206394;--sky1:#DCE7F2;--sky2:#B8CCE0;--sky3:#9DB7D3;--paper:#FBF8F3;--mist:#F3EEE6;--rule:#E2DACD;--ink:#1F2A35;--muted:#5A6672}
+html,body{width:8.5in;height:11in}
+body{font-family:Inter,sans-serif;color:var(--ink);background:var(--paper);font-size:10pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:8.5in;height:11in;display:flex;flex-direction:column;overflow:hidden}
+.top{background:var(--navy);color:#fff;padding:.42in .6in .32in}
+.top__row{display:flex;justify-content:space-between;align-items:flex-start}
+.pa-logo{width:2.9in}
+.badge{font-size:7.5pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);background:var(--sky2);padding:5px 11px;border-radius:999px;white-space:nowrap}
+.kicker{margin-top:.26in;font-size:8pt;letter-spacing:.18em;text-transform:uppercase;color:var(--sky3)}
+h1{font-family:Fraunces,serif;font-weight:400;font-size:25pt;line-height:1.1;margin-top:6px;max-width:7in}
+.lede{margin-top:9px;font-size:10.5pt;line-height:1.5;color:var(--sky1);max-width:6.2in}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);background:var(--blue);color:#fff}
+.fact{padding:.13in .2in .13in .6in}
+.fact+.fact{padding-left:.2in;border-left:1px solid rgba(255,255,255,.2)}
+.fact__num{display:block;font-family:Fraunces,serif;font-size:20pt;line-height:1.1}
+.fact__lbl{display:block;font-size:8pt;color:var(--sky1);margin-top:2px}
+.body{flex:1;padding:.28in .6in .18in;display:grid;grid-template-columns:1.12fr 1fr;gap:.38in}
+h2{font-family:Fraunces,serif;font-weight:500;font-size:14pt;color:var(--navy);margin-bottom:7px}
+.block+.block{margin-top:.18in}
+p{font-size:9.6pt}
+ul{list-style:none}
+li{position:relative;padding-left:15px;font-size:9.6pt;line-height:1.45}
+li+li{margin-top:3px}
+li::before{content:"";position:absolute;left:0;top:.52em;width:6px;height:6px;border-radius:50%;background:var(--link)}
+.topics li strong{color:var(--navy);font-weight:600}
+.card{background:var(--mist);border-top:3px solid var(--navy);padding:.2in .22in}
+.card p+p{margin-top:7px}
+.adam{display:flex;gap:12px;align-items:flex-start}
+.adam img{width:.8in;height:1in;object-fit:cover;border-radius:3px;flex:0 0 auto}
+.adam__name{font-weight:600;color:var(--navy);font-size:10.5pt}
+.adam__role{font-size:8.5pt;color:var(--muted);margin-bottom:5px}
+.quote{font-family:Fraunces,serif;font-style:italic;font-size:11pt;line-height:1.45;color:var(--navy);border-left:2px solid var(--sky3);padding-left:12px}
+.cta{background:var(--navy);color:#fff;margin:0 .6in;padding:.22in .28in;border-radius:4px;display:flex;justify-content:space-between;align-items:center;gap:.3in}
+.cta h2{color:#fff;margin:0 0 4px;font-size:15pt}
+.cta p{color:var(--sky1);font-size:9.4pt}
+.cta__contact{text-align:right;white-space:nowrap;font-size:10pt;line-height:1.6}
+.cta__contact strong{display:block;font-size:10.5pt}
+.cta__contact a{color:#fff;text-decoration:none}
+.foot{display:flex;align-items:center;justify-content:space-between;padding:.16in .6in .24in;font-size:8pt;color:var(--muted)}
+.foot__brand{display:flex;align-items:center;gap:9px}
+.foot__brand img{width:26px;height:26px}
+.foot__name{font-family:Fraunces,serif;font-size:9.5pt;letter-spacing:.06em;color:var(--blue);text-transform:uppercase}
+.foot__tag{font-family:Fraunces,serif;font-style:italic;font-size:8pt;color:var(--link)}
+</style></head>
+<body><div class="page">
+<header class="top">
+<div class="top__row"><img class="pa-logo" src="peer-alliance-logo-white.png" alt="The Peer Alliance: Forums for Enterprising Families"><span class="badge">Now forming</span></div>
+<p class="kicker">The Next-Gen Peer Group</p>
+<h1>A peer group for the next generation<br>of your family&#8217;s business.</h1>
+<p class="lede">Working in your family&#8217;s business comes with questions you can&#8217;t always take home to dinner. Next-Gen brings together 8 to 12 people your age who understand, because they&#8217;re living it too.</p>
+</header>
+<div class="facts">
+<div class="fact"><span class="fact__num">25&#8211;32</span><span class="fact__lbl">years old, working in the family business</span></div>
+<div class="fact"><span class="fact__num">8</span><span class="fact__lbl">virtual meetings a year</span></div>
+<div class="fact"><span class="fact__num">3 hours</span><span class="fact__lbl">per meeting, online</span></div>
+<div class="fact"><span class="fact__num">8&#8211;12</span><span class="fact__lbl">members in the group</span></div>
+</div>
+<main class="body">
+<div>
+<section class="block"><h2>Who it&#8217;s for</h2>
+<ul>
+<li>You&#8217;re between 25 and 32 and work in your family&#8217;s business, in any role and any industry.</li>
+<li>You&#8217;re finding your place and thinking about what&#8217;s next.</li>
+<li>You want honest conversations with peers at the same stage.</li>
+</ul></section>
+<section class="block topics"><h2>What we work on</h2>
+<ul>
+<li><strong>Earning credibility</strong> on your own merits</li>
+<li><strong>Working with family</strong>: parents, siblings, and cousins</li>
+<li><strong>Communicating across generations</strong></li>
+<li><strong>Preparing for leadership and ownership</strong></li>
+<li><strong>Keeping family and business in balance</strong></li>
+</ul>
+</section>
+</div>
+<div>
+<section class="card"><h2>How the group works</h2>
+<p><strong>Confidential.</strong> What&#8217;s said in the group stays in the group.</p>
+<p><strong>No competitors.</strong> Members from competing companies are placed in separate groups.</p>
+<p><strong>Consistent.</strong> The same members meet all year, so trust builds quickly.</p>
+<p><strong>Member-driven.</strong> Each meeting starts with updates, then the group goes deep on the issues members bring.</p>
+</section>
+<section class="block adam" style="margin-top:.2in"><img src="file:///home/claude/fambizconsulting-site/assets/img/adam-karofsky.jpg" alt="Adam Karofsky">
+<div><p class="adam__name">Led by Adam Karofsky</p><p class="adam__role">Consultant, Transition Consulting Group</p>
+<p>A third-generation family business consultant with an MBA in Entrepreneurship and Family Enterprise.</p></div></section>
+</div>
+</main>
+<section class="cta">
+<div><h2>The first group is forming now.</h2><p>Pricing on request. Let&#8217;s have a short conversation about you, your family&#8217;s business, and whether Next-Gen is the right fit.</p></div>
+<div class="cta__contact"><strong>Adam Karofsky</strong>(508) 308-5591<br><a href="mailto:Adam@FamBizConsulting.com">Adam@FamBizConsulting.com</a><br><a href="https://fambizconsulting.com/peergroups/">fambizconsulting.com/peergroups</a></div>
+</section>
+<footer class="foot"><div class="foot__brand"><img src="tcg-mark.svg" alt=""><div><div class="foot__name">Transition Consulting Group</div><div class="foot__tag">A family business working with family businesses</div></div></div><div>The Peer Alliance is a program of Transition Consulting Group.</div></footer>
+</div></body></html>

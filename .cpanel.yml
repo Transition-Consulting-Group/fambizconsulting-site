@@ -1,0 +1,4 @@
+---
+deployment:
+  tasks:
+    - /bin/bash _godaddy/deploy.sh "$HOME/public_html"
