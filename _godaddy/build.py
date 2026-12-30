@@ -11,6 +11,7 @@ shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT)
 for n in sorted(os.listdir('.')):
     if n in SKIP: continue
     (shutil.copytree if os.path.isdir(n) else shutil.copy2)(n, os.path.join(OUT, n))
+shutil.copy2('404.html', OUT + '/404.shtml')   # GoDaddy shows 404.shtml, whatever .htaccess says
 syd_knowledge.make('_godaddy/knowledge.php')   # Ask Syd's rules and site text. Commit it: deploy.sh copies it to syd/
 shutil.copy2('_godaddy/knowledge.php', OUT + '/syd/knowledge.php')
 shutil.make_archive(OUT, 'zip', OUT)

@@ -9,9 +9,10 @@ LIST="$(dirname "$DEST")/.tcg-deployed-files"
 NEW="$LIST.new"
 { find . \( -path ./.git -o -path ./_tools -o -path ./_godaddy -o -path ./netlify \) -prune -o -type f \
     ! -path ./netlify.toml ! -path ./_redirects ! -path ./README.md ! -path ./.gitignore ! -path ./.cpanel.yml -print | sed 's|^\./||'
-  echo syd/knowledge.php; } | LC_ALL=C sort -u > "$NEW"
+  echo syd/knowledge.php; echo 404.shtml; } | LC_ALL=C sort -u > "$NEW"
 while IFS= read -r f; do
   src="$f"; [ "$f" = syd/knowledge.php ] && src=_godaddy/knowledge.php
+  [ "$f" = 404.shtml ] && src=404.html   # GoDaddy shows 404.shtml, whatever .htaccess says
   mkdir -p "$DEST/$(dirname "$f")"
   cp -f "$src" "$DEST/$f"
   chmod 644 "$DEST/$f"
