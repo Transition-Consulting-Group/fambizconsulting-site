@@ -786,6 +786,14 @@ em { font-style: italic; }
 .tile__title { white-space: nowrap; }
 .tiles:not(.tiles--3x2) .tile { padding-left: 16px; padding-right: 16px; }
 .tiles:not(.tiles--3x2) .tile__title { font-size: 17px; }
+/* "Other ways we help" (five boxes): when five don't fit across, rows of 3 or 2 with the last row centered and no empty cells */
+@media (max-width: 1190px) {
+  .tiles:not(.tiles--3x2) { display: flex; flex-wrap: wrap; justify-content: center; background: none; border: 0; padding: 1px; }
+  .tiles:not(.tiles--3x2) .tile { flex: 0 0 calc((100% - 2px) / 3); }
+  .tiles:not(.tiles--3x2) .tile:not(:hover):not(:focus-visible) { box-shadow: 0 0 0 1px var(--rule); }
+}
+@media (max-width: 740px) { .tiles:not(.tiles--3x2) .tile { flex-basis: calc((100% - 1px) / 2); } }
+@media (max-width: 500px) { .tiles:not(.tiles--3x2) .tile { flex-basis: 100%; } }
 
 /* As seen in: one line that scrolls around and around (Dec 4) */
 .press__head { display: flex; align-items: center; gap: 8px; }
