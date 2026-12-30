@@ -983,9 +983,9 @@ How long does it take?
 Most engagements run 12 to 18 months. Many families keep working with us afterward to facilitate meetings and councils.
 </page>
 <page path="/services/" title="Services">
-Services
-## We help families address the challenges and opportunities inherent in running a family business.
-We work with family-owned and closely held businesses seeking enhanced communication, conflict resolution, succession planning opportunities, and improved governance. Most of our clients come to us with one challenge and find it’s connected to several others.
+Our services
+## Family business consulting from a family that has lived it.
+We help families address the challenges and opportunities inherent in running a family business. We work with family-owned and closely held businesses seeking enhanced communication, conflict resolution, succession planning opportunities, and improved governance. Most of our clients come to us with one challenge and find it’s connected to several others.
 Your Family Business
 - Communication Enhancement
 - Conflict Resolution
@@ -993,12 +993,15 @@ Your Family Business
 - Leadership Transition
 - Governance Development
 - Strategic Visioning
+## What does a family business consultant do?
+A family business consultant advises the people who own, run, and will one day lead a business as they make decisions together. While a general business consultant focuses on the company, a family business consultant looks at the family, the ownership, and the business at once, because a decision in one affects the others.
+In practice, that means listening to each person confidentially, understanding what’s behind a disagreement, guiding family conversations as a neutral, and helping turn what the family decides into a plan.
+We aren’t lawyers or accountants. We work alongside your existing advisors so the family decisions and the technical plans line up.
 ## Who we help
 - Leading-generation owners deciding when and how to step back.
 - Next-generation family members looking for a clear path in.
 - Siblings and cousins who own a business together and don’t always agree.
 - Attorneys, accountants, and wealth advisors, when a client’s family question needs more than a legal or financial answer.
-We aren’t lawyers or accountants. We work alongside your existing advisors so the family decisions and the technical plans line up.
 ## Where we focus
 Strengthening Family Communication Create clearer conversations about the future of the business, before challenges arise. Learn more → Navigating Family Conflict Learn to disagree without being disagreeable. Learn more → Guiding Leadership Transitions Build alignment on the rising generation to take hold and the leading generation to let go. Learn more → Preparing for Ownership Succession Develop a plan to pass the family business to the next generation. Learn more → Building Effective Governance Design the appropriate level of governance and oversight, including boards, family councils, and family meetings. Learn more → Developing a Strategic Vision Chart a strategic direction for the business the whole family can get behind. Learn more →
 Not sure where to start?
@@ -1017,9 +1020,27 @@ Why families choose TCG
 Hundreds of families served
 ## What an engagement looks like
 Every family is different, so every engagement is too. It always begins with a meeting with the family, at no cost, so you can get to know us and we can make sure we’re the right fit.
-From there we may hold confidential one-on-one conversations with each person involved, share what we heard along with our recommendations, and facilitate the meetings that move the family toward its goals.
+From there, we may hold confidential one-on-one conversations with each person involved, share what we heard along with our recommendations, and facilitate the meetings that move the family toward its goals.
 Most engagements run 12 to 18 months. Many families then move into sustainment: lighter, ongoing support as the changes take hold.
 How we work with families
+## How to choose a family business consultant
+The right fit matters as much as the right experience. Whoever you talk with, these are good things to ask about.
+- Experience with families. Ask what they do when a business conversation turns personal.
+- Confidentiality. Ask what will be shared with the group, and whether anyone will be named.
+- Neutrality. A consultant should be there for the whole family, not only for the person who made the first call.
+- Teamwork. Ask how they work with your attorney, accountant, and financial advisors.
+- Comfort. Everyone involved should have a chance to meet the consultant before the family decides.
+## Questions about family business consulting
+When should a family bring in a consultant?
+Before a decision becomes urgent, if you can. Common starting points are a change in leadership, family members joining the business, owners who see the future differently, or an argument that keeps coming back. You don’t need a crisis to start.
+Is family business consulting the same as therapy?
+No. We pay close attention to relationships, because they shape how a family business runs. But our work centers on communication, decisions, roles, and plans, not clinical treatment.
+What does family business consulting cost?
+It depends on how many people are involved and what your family wants to work on. The first meeting is at no cost, and we’ll talk through fees before you commit to anything.
+Do you work with families outside Massachusetts?
+Yes. We work with families coast to coast, from Massachusetts to California.
+How long does it take?
+Most engagements run 12 to 18 months. Many families then move into sustainment: lighter, ongoing support as the changes take hold.
 ## Start with a conversation.
 A confidential first call with TCG. No commitment, just a clearer view of the opportunities facing your family business.
 </page>
