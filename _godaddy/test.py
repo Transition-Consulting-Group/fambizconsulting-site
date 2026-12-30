@@ -27,7 +27,7 @@ class A(http.server.BaseHTTPRequestHandler):   # stands in for Claude
 threading.Thread(target=http.server.ThreadingHTTPServer(('127.0.0.1', 8097), A).serve_forever, daemon=True).start()
 g = http.server.ThreadingHTTPServer(('127.0.0.1', 8098), G); threading.Thread(target=g.serve_forever, daemon=True).start()
 M = '/etc/apache2/mods-available/'
-mods = ['mpm_prefork', 'authz_core', 'dir', 'mime', 'rewrite', 'headers', 'filter', 'deflate']
+mods = ['mpm_prefork', 'authz_core', 'dir', 'mime', 'rewrite', 'headers', 'filter', 'deflate', 'setenvif']
 php = glob.glob(M + 'php*.load')[0]
 open(W + '/apache.conf', 'w').write('\n'.join(f'IncludeOptional {M}{m}.*[fd]' for m in mods) + f'''
 Include {php}
@@ -159,6 +159,18 @@ print(len(L), 'pages in the sitemap opened')
 s, h, b = req('/no-such-page/'); ok('404 page', s == 404 and 'find that page' in b)
 for u in ['/_tools/README.md', '/_godaddy/test.py', '/netlify/syd/prompt.mjs', '/.git/config', '/.htaccess', '/README.md', '/netlify.toml', '/_redirects', '/tcg-config.php', '/assets/', '/syd/', '/syd/knowledge.php']: ok('private ' + u, req(u)[0] in (403, 404), req(u)[0])
 s, h, b = req('/'); ok('headers', h.get('X-Frame-Options') == 'SAMEORIGIN' and h.get('X-Content-Type-Options') == 'nosniff' and 'must-revalidate' in h.get('Cache-Control', ''), h)
+ok('test address not listed', 'noindex' in (req('/', Host='new.fambizconsulting.com')[1].get('X-Robots-Tag') or ''))
+ok('real address listed', not req('/', Host='fambizconsulting.com')[1].get('X-Robots-Tag'))
+# What cPanel deploys from GitHub is exactly the upload package, and a deploy only removes its own old files.
+import filecmp, tempfile
+D = tempfile.mkdtemp(); P = D + '/public_html'; os.makedirs(P + '/cgi-bin'); open(P + '/keep.txt', 'w').close(); open(D + '/tcg-config.php', 'w').close()
+dep = lambda: subprocess.run(['bash', '_godaddy/deploy.sh', P], capture_output=True, text=True)
+r = dep(); open(P + '/gone.html', 'w').close(); open(D + '/.tcg-deployed-files', 'a').write('zz-gone.html\n'); open(P + '/zz-gone.html', 'w').close(); r2 = dep()
+fs = lambda b: {os.path.relpath(os.path.join(x, n), b) for x, _, y in os.walk(b) for n in y}
+A, B = fs('/home/claude/out/godaddy-site'), fs(P)
+ok('deploy runs twice', r.returncode == r2.returncode == 0, r.stderr + r2.stderr)
+ok('deploy matches the package', B - A == {'keep.txt', 'gone.html'} and not A - B and all(filecmp.cmp(f'/home/claude/out/godaddy-site/{f}', f'{P}/{f}', False) for f in A), (A ^ B))
+ok('deploy keeps the settings file', os.path.exists(D + '/tcg-config.php'))
 ok('compressed', req('/', **{'Accept-Encoding': 'gzip'})[1].get('Content-Encoding') == 'gzip')
 # --- the launch-step lines, switched on
 f = W + '/public_html/.htaccess'; o = open(f).read(); open(f, 'w').write(re.sub(r'^#(Rewrite)', r'\1', o, flags=re.M))

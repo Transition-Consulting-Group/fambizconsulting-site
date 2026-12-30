@@ -12,6 +12,11 @@ AddType text/javascript .js
 Header always set X-Content-Type-Options "nosniff"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
 Header always set X-Frame-Options "SAMEORIGIN"
+# Keep search engines from listing the test address, new.fambizconsulting.com.
+<IfModule mod_setenvif.c>
+SetEnvIfNoCase Host "^(www\.)?new\." TCG_TEST_ADDRESS
+</IfModule>
+Header always set X-Robots-Tag "noindex, nofollow" env=TCG_TEST_ADDRESS
 <FilesMatch "\.(html|css|js|svg|png|jpe?g|webp|woff2|xml|txt)$">
 Header set Cache-Control "public, max-age=0, must-revalidate"
 </FilesMatch>

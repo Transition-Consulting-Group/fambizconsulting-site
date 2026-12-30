@@ -1,6 +1,6 @@
 # GoDaddy version of the site (branch `godaddy`)
 
-Not part of the public website and never uploaded. Built December 28, 2026; not on GoDaddy yet.
+Not part of the public website and never uploaded. Built December 28, 2026. Test address: new.fambizconsulting.com (hidden from search engines).
 The pages are the same as `site-edits`. Only what Netlify used to do is different:
 
 | Piece | File |
@@ -18,11 +18,11 @@ Edit copy on `site-edits`, then merge `site-edits` into `godaddy`. Run `test.py`
 Syd's rules live only in `netlify/syd/prompt.mjs`, so the preview and GoDaddy always match.
 
 ## Putting it on GoDaddy
-1. On a private test address: upload the contents of `godaddy-site.zip`, including `.htaccess`, which file managers hide by default.
+1. In cPanel > Git Version Control, the repo is cloned to `repositories/fambizconsulting-site` with the `godaddy` branch checked out. To publish: Update from Remote, then Deploy HEAD Commit. `.cpanel.yml` runs `deploy.sh`, which copies the public files to `public_html`. Run `test.py` and commit first, so `_godaddy/knowledge.php` (Syd's site text) is current. Fallback: upload the contents of `godaddy-site.zip`.
 2. The account owner copies `tcg-config.sample.php` above the public folder as `tcg-config.php` and fills it in. The sender must be a real mailbox or alias on our domain, and the domain's single SPF record must allow GoDaddy's servers (merge, never add a second record).
 3. The real reCAPTCHA site key is in `contact/index.html` and `health-check/index.html` (Dec 29). It is allowed on fambizconsulting.com and its subdomains; a test address on any other domain must be added to the key in Google first. `build.py` warns if Google's test key comes back.
 4. Confirm PHP is 7.4 or later with curl and mbstring. Send real test submissions (ask first) and check the spam folder.
-5. At launch, once https works on the domain, remove the `#` from the launch-step lines in `htaccess.py`, rebuild, and upload.
+5. At launch, once https works on the domain, remove the `#` from the launch-step lines in `htaccess.py`, rebuild, commit, and deploy.
 
 ## Turning Ask Syd on
 He is hidden on every GoDaddy address until these are done:
