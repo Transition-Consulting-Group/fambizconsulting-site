@@ -506,14 +506,8 @@ Invite us to speak Schedule a conversation
 Contact
 ## Start with a conversation.
 A confidential first call with David and Adam. No commitment, just a clearer view of what your family is facing.
-David Karofsky
-(617) 699-7899
-David@FamBizConsulting.com
-Adam Karofsky
-(508) 308-5591
-Adam@FamBizConsulting.com
-## Refer a family
-Attorneys, accountants, and wealth advisors: if a client’s question is really a family question, call or email David or Adam directly, or choose “Referring a family” in the form.
+## Is something urgent?
+Contact David and Adam at (508) 308-5591 or info@fambizconsulting.com .
 Not ready to talk yet? Take the Family Business Health Check .
 </page>
 <page path="/health-check/" title="Family Business Health Check">
