@@ -1082,3 +1082,32 @@ em { font-style: italic; }
   .ftree__role { font-size: 13px; }
   .era__item { grid-template-columns: minmax(0, 1fr); gap: 0; padding-left: 34px; }
 }
+
+/* Our Story: the family tree grows branch by branch, and the full timeline opens with the scroll (Dec 30, 2026).
+   The script in about/index.html adds is-armed; without it, or with reduced motion, everything simply shows. */
+@media screen {
+  .ftree.is-armed .ftree__cap > p { color: transparent; } /* not opacity: on phones the label's background hides the branch behind it */
+  .ftree.is-armed .ftree__person { opacity: 0; }
+  .ftree.is-armed .ftree__pic { transform: scale(.4); }
+  .ftree.is-armed .ftree__row::before { transform: scaleX(0); transform-origin: left center; }
+  .ftree.is-armed .ftree__gen:nth-child(3) .ftree__row::before { transform-origin: right center; }
+  .ftree.is-armed .ftree__row::after, .ftree.is-armed .ftree__cap::before { transform: scaleY(0); transform-origin: center top; }
+  .ftree.is-armed .is-in .ftree__cap::before { transform: none; transition: transform .25s linear; }
+  .ftree.is-armed .is-in .ftree__cap > p { color: var(--muted); transition: color .5s ease .1s; }
+  .ftree.is-armed .is-in .ftree__cap > .ftree__label { color: var(--navy); }
+  .ftree.is-armed .is-in .ftree__person { opacity: 1; transition: opacity .35s ease .15s; }
+  .ftree.is-armed .is-in .ftree__pic { transform: none; transition: transform .5s cubic-bezier(.34, 1.56, .64, 1) .15s; }
+  .ftree.is-armed .is-in .ftree__row::before { transform: none; transition: transform .35s ease-out .45s; }
+  .ftree.is-armed .is-in .ftree__person.is-second { transition-delay: .7s; }
+  .ftree.is-armed .is-in .is-second .ftree__pic { transition-delay: .7s; }
+  .ftree.is-armed .is-in .ftree__row::after { transform: none; transition: transform .45s ease-in-out .95s; }
+
+  .eras.is-armed .era__item::after { transform: scaleY(var(--p, 0)); transform-origin: center top; }
+  .eras.is-armed .era__item::before { transform: scale(0); }
+  .eras.is-armed .era__year, .eras.is-armed .era__body { opacity: 0; transform: translateY(14px); }
+  .eras.is-armed .era__title { opacity: 0; }
+  .eras.is-armed .era__item.is-in::before { transform: none; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
+  .eras.is-armed .era__item.is-in .era__year, .eras.is-armed .era__item.is-in .era__body { opacity: 1; transform: none; transition: opacity .55s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .eras.is-armed .era__item.is-in .era__body { transition-delay: .1s; }
+  .eras.is-armed .era.is-in .era__title { opacity: 1; transition: opacity .6s ease; }
+}

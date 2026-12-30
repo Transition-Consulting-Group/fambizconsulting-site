@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Inter:wght@400;500;600&amp;family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=91">
+<link rel="stylesheet" href="/assets/css/site.css?v=92">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -118,20 +118,20 @@
 <div class="ftree__cap"><p class="ftree__label">First generation</p><p class="ftree__note">A paperhanger, and the store his wife opened to keep him working.</p></div>
 <div class="ftree__row">
 <div class="ftree__person" style="--pos:-0.5"><span class="ftree__pic" aria-hidden="true">MD</span><span class="ftree__name">Morris Dulman</span><span class="ftree__role">Paperhanger from Odessa, Ukraine</span></div>
-<div class="ftree__person" style="--pos:0.5"><span class="ftree__pic" aria-hidden="true">AD</span><span class="ftree__name">Anne Dulman</span><span class="ftree__role">Founder, B&amp;D Wallpaper Co.</span></div>
+<div class="ftree__person is-second" style="--pos:0.5"><span class="ftree__pic" aria-hidden="true">AD</span><span class="ftree__name">Anne Dulman</span><span class="ftree__role">Founder, B&amp;D Wallpaper Co.</span></div>
 </div>
 </li>
 <li class="ftree__gen has-parent has-child" style="--from:0;--mid:0.5">
 <div class="ftree__cap"><p class="ftree__label">Second generation</p><p class="ftree__note">From the family&#8217;s stores to a wholesale company of their own.</p></div>
 <div class="ftree__row">
 <div class="ftree__person" style="--pos:0"><span class="ftree__pic" aria-hidden="true">SK</span><span class="ftree__name">Sylvia Karofsky</span><span class="ftree__role">Managed the Walls Unlimited showroom</span></div>
-<div class="ftree__person" style="--pos:1"><span class="ftree__pic" aria-hidden="true">SK</span><span class="ftree__name">Syd Karofsky</span><span class="ftree__role">Founder, Northeastern Wallpaper Corp.</span></div>
+<div class="ftree__person is-second" style="--pos:1"><span class="ftree__pic" aria-hidden="true">SK</span><span class="ftree__name">Syd Karofsky</span><span class="ftree__role">Founder, Northeastern Wallpaper Corp.</span></div>
 </div>
 </li>
 <li class="ftree__gen has-parent has-child" style="--from:0.5;--mid:0">
 <div class="ftree__cap"><p class="ftree__label">Third generation</p><p class="ftree__note">Growth, a sale, and a second career helping other families.</p></div>
 <div class="ftree__row">
-<div class="ftree__person" style="--pos:-0.5"><span class="ftree__pic" aria-hidden="true">LK</span><span class="ftree__name">Lisa Karofsky</span><span class="ftree__role">Paul&#8217;s wife</span></div>
+<div class="ftree__person is-second" style="--pos:-0.5"><span class="ftree__pic" aria-hidden="true">LK</span><span class="ftree__name">Lisa Karofsky</span><span class="ftree__role">Paul&#8217;s wife</span></div>
 <div class="ftree__person" style="--pos:0.5"><span class="ftree__pic" aria-hidden="true">PK</span><span class="ftree__name">Paul Karofsky</span><span class="ftree__role">Founder, TCG</span></div>
 </div>
 </li>
@@ -139,7 +139,7 @@
 <div class="ftree__cap"><p class="ftree__label">Fourth generation</p><p class="ftree__note">David joins his father, and later welcomes his son.</p></div>
 <div class="ftree__row">
 <div class="ftree__person" style="--pos:0"><span class="ftree__pic" aria-hidden="true">DK</span><span class="ftree__name">David Karofsky</span><span class="ftree__role">CEO, TCG</span></div>
-<div class="ftree__person" style="--pos:1"><span class="ftree__pic" aria-hidden="true">JK</span><span class="ftree__name">Jennifer Karofsky</span><span class="ftree__role">David&#8217;s wife</span></div>
+<div class="ftree__person is-second" style="--pos:1"><span class="ftree__pic" aria-hidden="true">JK</span><span class="ftree__name">Jennifer Karofsky</span><span class="ftree__role">David&#8217;s wife</span></div>
 </div>
 </li>
 <li class="ftree__gen has-parent" style="--from:0.5">
@@ -266,6 +266,43 @@
     playIn(tl);
   }, { threshold: 0.3 });
   io.observe(tl);
+})();
+</script>
+<script>
+(function () {
+  var tree = document.querySelector('.ftree'), eras = document.querySelector('.eras');
+  if (!tree || !eras || !window.requestAnimationFrame || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var gens = [].slice.call(tree.children), items = [].slice.call(eras.querySelectorAll('.era__item'));
+  var STEP = 1250, next = 0, busy = false, ticking = false;
+  tree.classList.add('is-armed'); eras.classList.add('is-armed');
+  void tree.offsetWidth;
+  // Tree: each generation grows once it is on screen and the one above it has finished
+  function grow() {
+    if (busy || next >= gens.length) return;
+    var r = gens[next].getBoundingClientRect();
+    if (r.top > innerHeight * 0.8) return;
+    gens[next++].classList.add('is-in');
+    if (r.bottom < 0) return grow();
+    busy = true;
+    setTimeout(function () { busy = false; grow(); }, STEP);
+  }
+  // Timeline: the line follows the scroll, and each entry opens as the line reaches it. It never closes again.
+  function open() {
+    var edge = innerHeight * 0.75;
+    items.forEach(function (it) {
+      if (it.done) return;
+      var r = it.getBoundingClientRect(), p = Math.max(0, Math.min(1, (edge - r.top - 25) / (r.height - 15)));
+      if (r.top + 17 <= edge) { it.classList.add('is-in'); it.closest('.era').classList.add('is-in'); }
+      if (p > (it.p || 0)) { it.p = p; it.style.setProperty('--p', p.toFixed(3)); }
+      if (it.p === 1) it.done = true;
+    });
+  }
+  function update() { ticking = false; grow(); open(); }
+  function ask() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  addEventListener('load', ask);
+  requestAnimationFrame(ask);
 })();
 </script>
 <script src="/assets/js/ask-syd.js?v=8" defer></script>
