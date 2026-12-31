@@ -95,7 +95,7 @@ We have lived the family business from the inside. Paul founded TCG in 1991, Dav
 ## Before we advised family businesses, we were one.
 Our family has been in business together for five generations. The first three sold wallpaper. The last three have advised other families. Paul did both.
 ## A store to keep him working
-Around 1912, Morris Dulman came to the United States from Odessa, Ukraine. He was a paperhanger, and wallpaper was in fashion. His wife, Anne, wanted to be sure he always had work, so she opened a store: B&D Wallpaper Co.
+In 1912, Morris Dulman came to the United States from Odessa, Ukraine. He was a paperhanger, and wallpaper was in fashion. His wife, Anne, wanted to be sure he always had work, so she opened a store: B&D Wallpaper Co.
 Then Morris had a heart attack. Anne feared for the future of the business, and she asked her son-in-law, Syd Karofsky, for help.
 ## The architect who sold wallpaper
 Syd had trained as an architect at MIT, and he was a chief designer with a promising career ahead of him. He set it aside. For several years he worked alongside his brother-in-law, Alvin Dulman, and together they opened more stores around Boston.
@@ -137,7 +137,7 @@ The third generation to advise other families.
 AK Adam Karofsky Consultant, TCG
 ## More than a century in family business
 ## The family store
-- c. 1912 Morris Dulman arrives from Odessa, Ukraine He works as a paperhanger. His wife, Anne, later opens B&D Wallpaper Co. so that he will always have work.
+- 1912 Morris Dulman arrives from Odessa, Ukraine He works as a paperhanger. His wife, Anne, later opens B&D Wallpaper Co. so that he will always have work.
 ## Building Northeastern
 - 1947 Syd launches Northeastern After several years in the family’s stores, Syd Karofsky starts Northeastern Wallpaper Corp., a wholesale distributor.
 - 1957 A second company Northeastern Wallcoverings, Inc. serves commercial customers, whose busy seasons fall when retail is slow. A few years later, Syd opens Walls Unlimited, a design showroom that Sylvia manages.
@@ -191,7 +191,7 @@ His interest in family business consulting was launched with his course work in 
 David joined his father, Paul, in Transition Consulting Group in 2009, and the father-son team are the authors of So You’re in the Family Business: A Guide to Sustainability . In addition, David was vice president of marketing for a software start-up where he helped launch the company and raise over $10 million in funding. David also served at EMC Corporation for eight years, holding various corporate roles, including managing operations for worldwide marketing.
 The recipient of multiple achievement awards, David has been a guest speaker internationally and is a mentor to current and former MBA students at Northeastern University’s Graduate School of Business and serves on the Marketing Career Track Advisory Board. He is a founding member and former chair of the Boston chapter of the Young Presidents’ Organization’s Young Adult Forum, Fellow of the Family Firm Institute, member of the Board of Directors of the Rogers Foam Corporation, and a former member of the Executive Board of Directors for the Men’s Associates at Hebrew Senior Life.
 ## Personal
-Married for 30 years, David and his wife, Jennifer, reside in Framingham, Massachusetts. In addition to being a proud husband and father, David enjoys hiking, pickleball, and is an avid golfer.
+David and his wife, Jennifer, have been married for 30 years and live in Massachusetts. Their daughter, Lily, lives in California, as do their son, Adam, and his wife, Ashley. In addition to being a proud husband and father, David enjoys hiking, pickleball, and is an avid golfer.
 David is a Principal at The Family Business Consulting Group and runs new consulting engagements through that firm.
 Education
 - B.A. in Anthropology, University of Massachusetts, Amherst
@@ -215,7 +215,7 @@ Together, David and Adam bring two generations’ perspectives to the families t
 Founder
 ## Paul Karofsky
 Paul founded Transition Consulting Group in 1991, drawing on two decades as a third-generation member of his own family’s business. After a strategic planning process convinced him that the business should serve the family, he sold it and, at 47, returned to graduate school to study family dynamics. He went on to serve for 14 years as Executive Director of Northeastern University’s Center for Family Business.
-Around 2009, Paul partnered with his son, David, to relaunch TCG as a father-son practice. A longtime leader in the Family Firm Institute, he chaired its Family Business Advisory Committee, hosted its Intelligence Matters interview series, and received its Barbara Hollander Award. He co-authored So You’re in the Family Business: A Guide to Sustainability with David, and retired in 2018.
+In 2009, Paul partnered with his son, David, to relaunch TCG as a father-son practice. A longtime leader in the Family Firm Institute, he chaired its Family Business Advisory Committee, hosted its Intelligence Matters interview series, and received its Barbara Hollander Award. He co-authored So You’re in the Family Business: A Guide to Sustainability with David, and retired in 2018.
 ## Start with a conversation.
 A confidential first call with TCG. No commitment, just a clearer view of the opportunities facing your family business.
 </page>
