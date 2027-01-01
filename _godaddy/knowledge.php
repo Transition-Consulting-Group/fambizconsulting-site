@@ -861,7 +861,7 @@ A confidential first call with TCG. No commitment, just a clearer view of the op
 </page>
 <page path="/services/communication/" title="Strengthening Family Communication">
 Services / Strengthening Family Communication
-## Have clearer conversations, before challenges arise.
+## Have clearer conversations, before challenges arise!
 Sometimes even the simplest conversation can be challenging in a family business. We help families build the skills, habits, and shared expectations that keep everyday business conversations clear, so small misunderstandings don’t grow into unnecessary conflict.
 Why it matters
 ## Most family business challenges start as conversations that never happened.

@@ -20,7 +20,7 @@ Steps for the Claude task that starts when Adam or David clicks **Update Live Si
    - Health Check statements and questions: also `forms/send.php` on `godaddy`.
 5. **Refresh Syd:** `python3 _tools/scripts/syd_content.py`. Review `git diff`: it should show only the approved wording. Commit.
 6. **Merge into `godaddy`** and run `python3 _godaddy/test.py` from the repo root. Every check must pass. When merging, keep the `godaddy` side of the form markup, the reCAPTCHA key, `forms.js`, and `LIVE = true`. Commit `_godaddy/knowledge.php`.
-7. **Publish:** push `site-edits` and `godaddy`. The site updates in about a minute; https://fambizconsulting.com/version.txt shows the live commit. Check each changed page with a fresh `?c=<commit>` on the address. If something is broken, push a revert at once and report a problem.
+7. **Publish:** push `site-edits` and `godaddy`. The site updates in about a minute; https://fambizconsulting.com/version.txt shows the live commit. Check each changed page with a fresh `?c=<commit>` on the address. Do these checks with `curl` in the shell, not WebFetch, which can ask for permission each time. Use WebFetch only if `curl` can't reach the site. If something is broken, push a revert at once and report a problem.
 8. **Update the editor's database.**
    - `history/<ms>` = {at, commit, changes: [{old, new, where, by, approvedBy}]}, with `where` in plain words, such as "Home, Services".
    - Delete the published `edits` documents.
