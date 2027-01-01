@@ -20,6 +20,7 @@ This folder is **not part of the website**. `_redirects` returns a 404 for any `
 
 - **Search titles and structured data:** `scripts/seo.py` holds the Google titles, descriptions, and JSON-LD for every page, and edits only each page's `<head>`. Change that wording there, then run it. **Also run it after rebuilding articles or the Multi-Roles Model page.** `og:title` keeps the page's own name, which `syd_content.py` reads.
 - **Ask Syd chatbot:** `scripts/syd_content.py` rebuilds `netlify/syd/content.mjs`, the site text Syd answers from. **Run it after any copy change**, or Syd will quote the old wording. Syd's rules are in `netlify/syd/prompt.mjs`, the live server script is `syd/ask.php` on the `godaddy` branch (`netlify/functions/ask-syd.mjs` was the preview's and is no longer used), and the chat window is `assets/js/ask-syd.js` (bump its `?v=` in every page when it changes; its `LIVE` flag is on only on `godaddy`).
+- **Website Copy Editor:** `scripts/copy_editor.py OUT_DIR` reads the live site (`origin/godaddy`; run `git fetch` first) and writes one JSON file per page for the "Website Copy Editor" artifact. Run it after every publish and load the files into the artifact's database; the steps are in the website handoff. If a page's markup changes, check that its lines still come through.
 
 ## Checks
 - `scripts/axe_all.py`: accessibility check (WCAG 2.1 AA) on every page; needs the local server; takes several minutes.
