@@ -24,7 +24,8 @@ Steps for the Claude task that starts when Adam or David clicks **Update Live Si
 8. **Update the editor's database.**
    - `history/<ms>` = {at, commit, changes: [{old, new, where, by, approvedBy}]}, with `where` in plain words, such as "Home, Services".
    - Delete the published `edits` documents.
-   - `git fetch`, run `python3 _tools/scripts/copy_editor.py OUT_DIR`, and set every changed `copy/<page>` and `meta/site` = {at, commit} with db_write_files. Each existing document needs its current version.
+   - `git fetch`, run `python3 _tools/scripts/copy_editor.py OUT_DIR`, and set every changed `copy/<page>` and `meta/site` = {at, commit} with db_write_files. Each existing document needs its current version. Each file holds the page's lines and its real layout (`html`), so set the whole document. If `assets/css/site.css` changed, also set `meta/css` from `OUT_DIR/_css.json`.
+   - If the script prints NEW PICTURES, or a picture's file changed, the editor needs a copy: publish each `assets/img/<name>` into the artifact as `site/<name>` (a `/` in the name becomes `-`) with publish_files, mode patch, and add new names to `_tools/scripts/copy_editor_images.txt`. Until then only that picture is blank in the editor, so this can wait for a chat; say so in the message.
 9. **Report:** merge {status: "done", finishedAt, commit, message} into the request. The message is one or two plain sentences for Adam and David: how many changes are live, and anything skipped and why. Delete older finished requests beyond the last ten.
 
 If any step fails before the push, publish nothing. Set status `problem` with a plain message that says what happened, that the site didn't change, and what to do next.
