@@ -90,7 +90,7 @@
     body.textContent = ''; again.hidden = !log.length;
     if (!log.length) {
       body.appendChild(el('p', { class: 'syd__hello', text: 'Hi, I’m Syd. What’s on your family’s mind?' }));
-      body.appendChild(el('p', { class: 'syd__intro', text: 'I’m an AI assistant named after Adam Karofsky’s great-grandfather, who ran his own family’s business. I can help you think a situation through and suggest ways David and Adam could address it.' }));
+      body.appendChild(el('p', { class: 'syd__intro', text: 'I’m an AI assistant named after Sydney Karofsky, the second generation in the Karofsky family’s five-generation family business history. I can help you search this site, or even think a situation through and suggest ways David and Adam could address it.' }));
       body.appendChild(el('button', { type: 'button', class: 'syd__link', text: WHO.q, on: function () { add(WHO.q, WHO.a); } }));
       body.appendChild(el('div', { class: 'syd__starters' }, STARTERS.map(function (q) {
         return el('button', { type: 'button', on: function () { ask(q); } }, [el('span', { text: q }), icon('M4 10h12M11 5l5 5-5 5')]);
