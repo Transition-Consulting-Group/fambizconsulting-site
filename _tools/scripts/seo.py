@@ -10,7 +10,7 @@ SITE = 'https://fambizconsulting.com'
 TCG = ' | Transition Consulting Group'
 # path: (search title or None to keep, description or None to keep)
 PAGES = {
- '/': (None, 'Third-generation family business consultants. We help families communicate, resolve conflict, and plan leadership and ownership transitions.'),
+ '/': (None, 'Third-generation family business consultants. We help families communicate, resolve conflict, plan leadership and ownership transitions and build governance structures.'),
  '/services/': ('Family Business Consulting Services'+TCG, 'Family business consulting for communication, conflict resolution, leadership transition, ownership succession, governance, and strategic planning.'),
  '/services/communication/': ('Family Business Communication'+TCG, 'We help families in business build the skills, habits, and shared expectations that keep everyday conversations clear, before challenges arise.'),
  '/services/conflict/': ('Family Business Conflict Resolution'+TCG, 'We help family businesses manage differing perspectives in a productive way, and learn to disagree without being disagreeable.'),
