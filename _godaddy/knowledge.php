@@ -625,7 +625,7 @@ A confidential first call with TCG. No commitment, just a clearer view of the op
 </page>
 <page path="/" title="Transition Consulting Group">
 Advising Families Since 1991
-## From our family business to yours.
+## From our family business to yours!
 Three generations of Karofskys helping family businesses communicate more effectively, build alignment, and create long-term sustainability.
 Your Family Business
 - Communication Enhancement
